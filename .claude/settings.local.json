@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(chown -R www:www /www/wwwroot/alnisf.group)",
+      "Bash(php artisan optimize:clear)",
+      "Bash(php artisan cache:table)",
+      "Bash(php artisan migrate)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

@@ -1,0 +1,180 @@
+<?php
+
+namespace App\Http\Controllers\SuperAdmin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Tenant;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
+
+class CompanyController extends Controller
+{
+    /**
+     * Display a listing of companies.
+     */
+    public function index(Request $request)
+    {
+        $superAdmin = auth('super_admin')->user();
+
+        $query = Tenant::with('domains')->latest();
+
+        // Filter based on super admin role
+        if (!$superAdmin->hasAccessToAllCompanies()) {
+            $query->whereIn('id', $superAdmin->tenants()->pluck('id'));
+        }
+
+        // Search functionality
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                  ->orWhere('email', 'like', "%{$search}%");
+            });
+        }
+
+        // Status filter
+        if ($request->filled('status')) {
+            $query->where('is_active', $request->status === 'active');
+        }
+
+        $companies = $query->paginate(15)->withQueryString();
+
+        return inertia('SuperAdmin/Companies/Index', [
+            'companies' => $companies,
+            'filters' => $request->only(['search', 'status']),
+        ]);
+    }
+
+    /**
+     * Show the form for creating a new company.
+     */
+    public function create()
+    {
+        return inertia('SuperAdmin/Companies/Create');
+    }
+
+    /**
+     * Store a newly created company with automatic subdomain.
+     * With your Cloudflare wildcard DNS (*.alnisf.group), the subdomain will work automatically!
+     */
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255'],
+            'phone' => ['nullable', 'string', 'max:20'],
+            'address' => ['nullable', 'string', 'max:500'],
+            'subdomain' => ['required', 'string', 'max:63', 'regex:/^[a-z0-9-]+$/', Rule::unique('domains', 'domain')],
+            'trial_ends_at' => ['nullable', 'date', 'after:today'],
+            'subscription_ends_at' => ['nullable', 'date', 'after:trial_ends_at'],
+        ]);
+
+        // Create tenant (database will be created automatically via event)
+        $tenant = Tenant::create([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'phone' => $validated['phone'] ?? null,
+            'address' => $validated['address'] ?? null,
+            'is_active' => true,
+            'trial_ends_at' => $validated['trial_ends_at'] ?? null,
+            'subscription_ends_at' => $validated['subscription_ends_at'] ?? null,
+        ]);
+
+        // Create subdomain - will work automatically with Cloudflare wildcard DNS!
+        $tenant->domains()->create([
+            'domain' => $validated['subdomain'],
+        ]);
+
+        return redirect()
+            ->route('super-admin.companies.index')
+            ->with('success', __('superadmin.company_created'));
+    }
+
+    /**
+     * Display the specified company.
+     */
+    public function show(Tenant $tenant)
+    {
+        $tenant->load(['domains', 'superAdmins']);
+
+        return inertia('SuperAdmin/Companies/Show', [
+            'company' => $tenant,
+        ]);
+    }
+
+    /**
+     * Show the form for editing the specified company.
+     */
+    public function edit(Tenant $tenant)
+    {
+        $tenant->load('domains');
+
+        return inertia('SuperAdmin/Companies/Edit', [
+            'company' => $tenant,
+        ]);
+    }
+
+    /**
+     * Update the specified company.
+     */
+    public function update(Request $request, Tenant $tenant)
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255'],
+            'phone' => ['nullable', 'string', 'max:20'],
+            'address' => ['nullable', 'string', 'max:500'],
+            'trial_ends_at' => ['nullable', 'date'],
+            'subscription_ends_at' => ['nullable', 'date', 'after:trial_ends_at'],
+        ]);
+
+        $tenant->update($validated);
+
+        return redirect()
+            ->route('super-admin.companies.index')
+            ->with('success', __('superadmin.company_updated'));
+    }
+
+    /**
+     * Remove the specified company (database will be deleted automatically via event).
+     */
+    public function destroy(Tenant $tenant)
+    {
+        $tenant->delete();
+
+        return redirect()
+            ->route('super-admin.companies.index')
+            ->with('success', __('superadmin.company_deleted'));
+    }
+
+    /**
+     * Toggle company status (active/inactive).
+     */
+    public function toggleStatus(Tenant $tenant)
+    {
+        $tenant->update([
+            'is_active' => !$tenant->is_active,
+        ]);
+
+        return back()->with('success', __('superadmin.company_status_updated'));
+    }
+
+    /**
+     * Impersonate a tenant admin (redirect to tenant domain).
+     */
+    public function impersonate(Tenant $tenant)
+    {
+        $primaryDomain = $tenant->domains()->first()?->domain;
+
+        if (!$primaryDomain) {
+            return back()->with('error', __('superadmin.no_domain_configured'));
+        }
+
+        // TODO: Implement tenant user selection for impersonation
+        $redirectUrl = '/dashboard';
+        $token = tenancy()->impersonate($tenant, 1, $redirectUrl); // User ID 1 for demo
+
+        return redirect("https://{$primaryDomain}.alnisf.group/impersonate/{$token->token}");
+    }
+}

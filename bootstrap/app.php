@@ -21,6 +21,12 @@ return Application::configure(basePath: dirname(__DIR__))
             HandleInertiaRequests::class,
             AddLinkHeadersForPreloadedAssets::class,
         ]);
+
+        // Register middleware aliases
+        $middleware->alias([
+            'super_admin.auth' => \App\Http\Middleware\SuperAdminAuth::class,
+            'universal' => [],
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

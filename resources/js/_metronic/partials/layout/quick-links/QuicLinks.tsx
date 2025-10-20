@@ -1,6 +1,6 @@
 
 import React, {FC} from 'react'
-import {Link} from 'react-router-dom'
+import {Link} from '@inertiajs/react'
 import {KTIcon, toAbsoluteUrl} from '../../../helpers'
 
 const QuickLinks: FC = () => (
@@ -58,7 +58,7 @@ const QuickLinks: FC = () => (
     </div>
 
     <div className='py-2 text-center border-top'>
-      <Link to='/crafted/pages/profile' className='btn btn-color-gray-600 btn-active-color-primary'>
+      <Link href='/crafted/pages/profile' className='btn btn-color-gray-600 btn-active-color-primary'>
         View All <KTIcon iconName='arrow-right' className='fs-5' />
       </Link>
     </div>

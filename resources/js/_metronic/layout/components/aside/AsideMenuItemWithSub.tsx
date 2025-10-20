@@ -1,6 +1,6 @@
 import {FC} from 'react'
 import clsx from 'clsx'
-import {useLocation} from 'react-router'
+import {usePage} from '@inertiajs/react'
 import {checkIsActive, KTIcon, WithChildren} from '../../../helpers'
 import {useLayout} from '../../core'
 
@@ -20,7 +20,7 @@ const AsideMenuItemWithSub: FC<Props & WithChildren> = ({
   fontIcon,
   hasBullet,
 }) => {
-  const {pathname} = useLocation()
+  const { url: pathname } = usePage()
   const isActive = checkIsActive(pathname, to)
   const {config} = useLayout()
   const {aside} = config

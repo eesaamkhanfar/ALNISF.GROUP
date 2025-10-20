@@ -18,9 +18,6 @@ return [
      */
     'central_domains' => [
         'alnisf.group',        // Main central domain
-        'admin.alnisf.group',  // Super admin domain
-        '127.0.0.1',
-        'localhost',
     ],
 
     /**

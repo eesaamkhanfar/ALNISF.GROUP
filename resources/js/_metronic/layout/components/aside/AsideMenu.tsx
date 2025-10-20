@@ -1,5 +1,5 @@
 import {useRef, useEffect, FC} from 'react'
-import {useLocation} from 'react-router'
+import {usePage} from '@inertiajs/react'
 import clsx from 'clsx'
 import {AsideMenuMain} from './AsideMenuMain'
 import {DrawerComponent, ScrollComponent, ToggleComponent} from '../../../assets/ts/components'
@@ -10,7 +10,7 @@ type Props = {
 
 const AsideMenu: FC<Props> = ({asideMenuCSSClasses}) => {
   const scrollRef = useRef<HTMLDivElement | null>(null)
-  const {pathname} = useLocation()
+  const { url: pathname } = usePage()
 
   useEffect(() => {
     setTimeout(() => {

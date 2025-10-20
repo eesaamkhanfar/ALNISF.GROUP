@@ -14,8 +14,13 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+// Redirect root to login
+Route::get('/', function () {
+    return redirect()->route('super-admin.login');
+});
+
 // Guest routes (not authenticated)
-Route::middleware('guest:super_admin')->group(function () {
+Route::middleware('super_admin.guest')->group(function () {
     Route::get('/login', [LoginController::class, 'showLoginForm'])->name('super-admin.login');
     Route::post('/login', [LoginController::class, 'login']);
 });

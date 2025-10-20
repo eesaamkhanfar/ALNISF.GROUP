@@ -18,7 +18,9 @@ class FortifyServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // Disable Fortify's automatic route registration
+        // We're using custom authentication for Super Admin and Tenant Admin
+        Fortify::ignoreRoutes();
     }
 
     /**

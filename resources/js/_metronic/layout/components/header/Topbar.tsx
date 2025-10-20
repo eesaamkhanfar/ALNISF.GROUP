@@ -9,6 +9,7 @@ import {
   Search,
   ThemeModeSwitcher,
 } from '../../../partials'
+import {TopbarLanguageSwitcher} from '@/components/TopbarLanguageSwitcher'
 
 const toolbarButtonMarginClass = 'ms-1 ms-lg-3',
   toolbarButtonHeightClass = 'btn-active-light-primary btn-custom w-30px h-30px w-md-40px h-md-40p',
@@ -92,6 +93,12 @@ const Topbar: FC = () => {
           <QuickLinks />
           {/* end::Menu wrapper */}
         </div>
+
+        {/* begin::Language Switcher */}
+        <div className={clsx('d-flex align-items-center', toolbarButtonMarginClass)}>
+          <TopbarLanguageSwitcher toggleBtnClass={toolbarButtonHeightClass} />
+        </div>
+        {/* end::Language Switcher */}
 
         {/* begin::Theme mode */}
         <div className={clsx('d-flex align-items-center', toolbarButtonMarginClass)}>

@@ -1,6 +1,6 @@
 
 import {FC} from 'react'
-import {Link} from 'react-router-dom'
+import {Link} from '@inertiajs/react'
 import {IconUserModel} from '../../../../app/modules/profile/ProfileModels'
 import {UsersList} from '../../../../app/modules/profile/components/UsersList'
 import {toAbsoluteUrl} from '../../../helpers'
@@ -32,7 +32,7 @@ const Card2: FC<Props> = ({
 }) => {
   return (
     <Link
-      to='/crafted/pages/profile/overview'
+      href='/crafted/pages/profile/overview'
       className='card border border-2 border-gray-300 border-hover'
     >
       <div className='card-header border-0 pt-9'>

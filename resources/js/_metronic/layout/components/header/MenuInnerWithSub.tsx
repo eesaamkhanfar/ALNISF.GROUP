@@ -1,5 +1,5 @@
 import React, {useEffect, useRef} from 'react'
-import {useLocation} from 'react-router'
+import {usePage} from '@inertiajs/react'
 import clsx from 'clsx'
 import {checkIsActive, KTIcon, WithChildren} from '../../../helpers'
 
@@ -28,7 +28,7 @@ const MenuInnerWithSub: React.FC<Props & WithChildren> = ({
   isMega = false,
 }) => {
   const menuItemRef = useRef<HTMLDivElement>(null)
-  const {pathname} = useLocation()
+  const { url: pathname } = usePage()
 
   useEffect(() => {
     if (menuItemRef.current && menuTrigger && menuPlacement) {

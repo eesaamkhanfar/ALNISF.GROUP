@@ -111,8 +111,25 @@ class TenancyServiceProvider extends ServiceProvider
     {
         $this->bootEvents();
         $this->mapRoutes();
+        $this->configureTenancyMiddleware();
 
         $this->makeTenancyMiddlewareHighestPriority();
+    }
+
+    protected function configureTenancyMiddleware()
+    {
+        // Configure InitializeTenancyByDomain to gracefully handle admin subdomain
+        // When it can't find a tenant for admin.alnisf.group, return 404 response
+        // This allows Laravel to try the next route match (admin routes from web.php)
+        Middleware\InitializeTenancyByDomain::$onFail = function ($exception, $request, $next) {
+            if ($request->getHost() === 'admin.alnisf.group') {
+                // Return a 404 response, but Laravel will try other routes
+                return response('', 404);
+            }
+
+            // For other domains, throw the exception (tenant not found)
+            throw $exception;
+        };
     }
 
     protected function bootEvents()
@@ -131,6 +148,11 @@ class TenancyServiceProvider extends ServiceProvider
     protected function mapRoutes()
     {
         $this->app->booted(function () {
+            // Don't register tenant routes for admin subdomain
+            if (request()->getHost() === 'admin.alnisf.group') {
+                return;
+            }
+
             if (file_exists(base_path('routes/tenant.php'))) {
                 Route::namespace(static::$controllerNamespace)
                     ->group(base_path('routes/tenant.php'));

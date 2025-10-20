@@ -1,7 +1,6 @@
 import {FC} from 'react'
 import clsx from 'clsx'
-import {Link} from 'react-router-dom'
-import {useLocation} from 'react-router'
+import {Link, usePage} from '@inertiajs/react'
 import {checkIsActive, KTIcon, WithChildren} from '../../../helpers'
 import {useLayout} from '../../core'
 
@@ -21,14 +20,14 @@ const AsideMenuItem: FC<Props & WithChildren> = ({
   fontIcon,
   hasBullet = false,
 }) => {
-  const {pathname} = useLocation()
+  const { url: pathname } = usePage()
   const isActive = checkIsActive(pathname, to)
   const {config} = useLayout()
   const {aside} = config
 
   return (
     <div className='menu-item'>
-      <Link className={clsx('menu-link without-sub', {active: isActive})} to={to}>
+      <Link className={clsx('menu-link without-sub', {active: isActive})} href={to}>
         {hasBullet && (
           <span className='menu-bullet'>
             <span className='bullet bullet-dot'></span>

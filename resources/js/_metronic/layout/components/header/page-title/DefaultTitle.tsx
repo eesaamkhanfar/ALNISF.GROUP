@@ -1,5 +1,5 @@
 import {FC} from 'react'
-import {Link} from 'react-router-dom'
+import {Link} from '@inertiajs/react'
 import {useLayout} from '../../../core/LayoutProvider'
 import {usePageData} from '../../../core/PageData'
 
@@ -30,7 +30,7 @@ const DefaultTitle: FC = () => {
             {Array.from(pageBreadcrumbs).map((item, index) => (
               <li className={'breadcrumb-item text-white opacity-75'} key={`${item.path}${index}`}>
                 {!item.isSeparator ? (
-                  <Link className='text-white text-hover-primary' to={item.path}>
+                  <Link className='text-white text-hover-primary' href={item.path}>
                     {item.title}
                   </Link>
                 ) : (

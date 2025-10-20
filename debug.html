@@ -1,0 +1,1308 @@
+<html lang="en" dir="ltr" class="dark" style="color-scheme: dark;" data-bs-theme="light"><div id="in-page-channel-node-id" data-channel-name="in_page_channel_GYARXT"></div><head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title inertia="">Super Admin Dashboard - Laravel</title>
+
+        <link rel="icon" href="/favicon.ico" sizes="any">
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+                <link rel="preload" as="style" href="https://admin.alnisf.group/build/assets/app-tOF-wb6j.css"><link rel="preload" as="style" href="https://admin.alnisf.group/build/assets/app-tn0RQdqM.css"><link rel="modulepreload" as="script" href="https://admin.alnisf.group/build/assets/app-CtpviuaH.js"><link rel="modulepreload" as="script" href="https://admin.alnisf.group/build/assets/Dashboard-CsqGZqr_.js"><link rel="modulepreload" as="script" href="https://admin.alnisf.group/build/assets/LanguageSwitcher-BKAPMCQo.js"><link rel="stylesheet" href="https://admin.alnisf.group/build/assets/app-tOF-wb6j.css"><link rel="stylesheet" href="https://admin.alnisf.group/build/assets/app-tn0RQdqM.css"><script type="module" src="https://admin.alnisf.group/build/assets/app-CtpviuaH.js"></script><script type="module" src="https://admin.alnisf.group/build/assets/Dashboard-CsqGZqr_.js"></script>
+            <link rel="modulepreload" as="script" crossorigin="" href="/build/assets/Dashboard-CsqGZqr_.js"><link rel="modulepreload" as="script" crossorigin="" href="/build/assets/LanguageSwitcher-BKAPMCQo.js"><link rel="stylesheet" crossorigin="" href="/build/assets/app-tn0RQdqM.css"><style>@keyframes slide-in-one-tap {
+  from {
+    transform: translateY(80px);
+  }
+  to {
+    transform: translateY(0px);
+  }
+}
+
+.trust-hide-gracefully {
+  opacity: 0;
+}
+
+.trust-wallet-one-tap .hidden {
+    display: none;
+  }
+
+.trust-wallet-one-tap .semibold {
+    font-weight: 500;
+  }
+
+.trust-wallet-one-tap .binance-plex {
+    font-family: 'Binance';
+  }
+
+.trust-wallet-one-tap .rounded-full {
+    border-radius: 50%;
+  }
+
+.trust-wallet-one-tap .flex {
+    display: flex;
+  }
+
+.trust-wallet-one-tap .flex-col {
+    flex-direction: column;
+  }
+
+.trust-wallet-one-tap .items-center {
+    align-items: center;
+  }
+
+.trust-wallet-one-tap .space-between {
+    justify-content: space-between;
+  }
+
+.trust-wallet-one-tap .justify-center {
+    justify-content: center;
+  }
+
+.trust-wallet-one-tap .w-full {
+    width: 100%;
+  }
+
+.trust-wallet-one-tap .box {
+    transition: all 0.5s cubic-bezier(0, 0, 0, 1.43);
+    animation: slide-in-one-tap 0.5s cubic-bezier(0, 0, 0, 1.43);
+    width: 384px;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.25);
+    position: fixed;
+    right: 30px;
+    bottom: 30px;
+    z-index: 1020;
+  }
+
+.trust-wallet-one-tap .header {
+    gap: 15px;
+    border-bottom: 1px solid #e6e6e6;
+    padding: 10px 18px;
+  }
+
+.trust-wallet-one-tap .header .left-items {
+      gap: 15px;
+    }
+
+.trust-wallet-one-tap .header .title {
+      color: #1e2329;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 28px;
+    }
+
+.trust-wallet-one-tap .header .subtitle {
+      color: #474d57;
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+.trust-wallet-one-tap .header .close {
+      color: #1e2329;
+      cursor: pointer;
+    }
+
+.trust-wallet-one-tap .body {
+    padding: 9px 18px;
+    gap: 10px;
+  }
+
+.trust-wallet-one-tap .body .right-items {
+      gap: 10px;
+      width: 100%;
+    }
+
+.trust-wallet-one-tap .body .right-items .wallet-title {
+        color: #1e2329;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 20px;
+      }
+
+.trust-wallet-one-tap .body .right-items .wallet-subtitle {
+        color: #474d57;
+        font-size: 14px;
+        line-height: 20px;
+      }
+
+.trust-wallet-one-tap .connect-indicator {
+    gap: 15px;
+    padding: 8px 0;
+  }
+
+.trust-wallet-one-tap .connect-indicator .flow-icon {
+      color: #474d57;
+    }
+
+.trust-wallet-one-tap .loading-color {
+    color: #fff;
+  }
+
+.trust-wallet-one-tap .button {
+    border-radius: 50px;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    background-color: rgb(5, 0, 255);
+    border-color: rgb(229, 231, 235);
+    cursor: pointer;
+    text-align: center;
+    height: 45px;
+  }
+
+.trust-wallet-one-tap .button .button-text {
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 20px;
+    }
+
+.trust-wallet-one-tap .footer {
+    margin: 20px 30px;
+  }
+
+.trust-wallet-one-tap .check-icon {
+    color: #fff;
+  }
+
+@font-face {
+  font-family: 'Binance';
+  src: url(chrome-extension://egjidjbpglichdcondbcbdnbeeppgdph/fonts/BinancePlex-Regular.otf) format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Binance';
+  src: url(chrome-extension://egjidjbpglichdcondbcbdnbeeppgdph/fonts/BinancePlex-Medium.otf) format('opentype');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Binance';
+  src: url(chrome-extension://egjidjbpglichdcondbcbdnbeeppgdph/fonts/BinancePlex-SemiBold.otf) format('opentype');
+  font-weight: 600;
+  font-style: normal;
+}
+
+/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbIndlYnBhY2s6Ly8uL2FwcC9zcmMvb25lVGFwL3N0eWxlLmNzcyJdLCJuYW1lcyI6W10sIm1hcHBpbmdzIjoiQUFBQTtFQUNFO0lBQ0UsMkJBQTJCO0VBQzdCO0VBQ0E7SUFDRSwwQkFBMEI7RUFDNUI7QUFDRjs7QUFFQTtFQUNFLFVBQVU7QUFDWjs7QUFHRTtJQUNFLGFBQWE7RUFDZjs7QUFFQTtJQUNFLGdCQUFnQjtFQUNsQjs7QUFFQTtJQUNFLHNCQUFzQjtFQUN4Qjs7QUFFQTtJQUNFLGtCQUFrQjtFQUNwQjs7QUFFQTtJQUNFLGFBQWE7RUFDZjs7QUFFQTtJQUNFLHNCQUFzQjtFQUN4Qjs7QUFFQTtJQUNFLG1CQUFtQjtFQUNyQjs7QUFFQTtJQUNFLDhCQUE4QjtFQUNoQzs7QUFFQTtJQUNFLHVCQUF1QjtFQUN6Qjs7QUFFQTtJQUNFLFdBQVc7RUFDYjs7QUFFQTtJQUNFLGdEQUFnRDtJQUNoRCw0REFBNEQ7SUFDNUQsWUFBWTtJQUNaLG1CQUFtQjtJQUNuQixnQkFBZ0I7SUFDaEIsK0NBQStDO0lBQy9DLGVBQWU7SUFDZixXQUFXO0lBQ1gsWUFBWTtJQUNaLGFBQWE7RUFDZjs7QUFFQTtJQUNFLFNBQVM7SUFDVCxnQ0FBZ0M7SUFDaEMsa0JBQWtCO0VBdUJwQjs7QUFyQkU7TUFDRSxTQUFTO0lBQ1g7O0FBRUE7TUFDRSxjQUFjO01BQ2QsZUFBZTtNQUNmLGdCQUFnQjtNQUNoQixpQkFBaUI7SUFDbkI7O0FBRUE7TUFDRSxjQUFjO01BQ2QsZUFBZTtNQUNmLGlCQUFpQjtJQUNuQjs7QUFFQTtNQUNFLGNBQWM7TUFDZCxlQUFlO0lBQ2pCOztBQUdGO0lBQ0UsaUJBQWlCO0lBQ2pCLFNBQVM7RUFtQlg7O0FBakJFO01BQ0UsU0FBUztNQUNULFdBQVc7SUFjYjs7QUFaRTtRQUNFLGNBQWM7UUFDZCxlQUFlO1FBQ2YsZ0JBQWdCO1FBQ2hCLGlCQUFpQjtNQUNuQjs7QUFFQTtRQUNFLGNBQWM7UUFDZCxlQUFlO1FBQ2YsaUJBQWlCO01BQ25COztBQUlKO0lBQ0UsU0FBUztJQUNULGNBQWM7RUFLaEI7O0FBSEU7TUFDRSxjQUFjO0lBQ2hCOztBQUdGO0lBQ0UsV0FBVztFQUNiOztBQUVBO0lBQ0UsbUJBQW1CO0lBQ25CLDhCQUE4QjtJQUM5QixtQkFBbUI7SUFDbkIsZ0NBQWdDO0lBQ2hDLGdDQUFnQztJQUNoQyxlQUFlO0lBQ2Ysa0JBQWtCO0lBQ2xCLFlBQVk7RUFRZDs7QUFORTtNQUNFLFdBQVc7TUFDWCxlQUFlO01BQ2YsZ0JBQWdCO01BQ2hCLGlCQUFpQjtJQUNuQjs7QUFHRjtJQUNFLGlCQUFpQjtFQUNuQjs7QUFFQTtJQUNFLFdBQVc7RUFDYjs7QUFHRjtFQUNFLHNCQUFzQjtFQUN0QiwrREFBMEU7RUFDMUUsZ0JBQWdCO0VBQ2hCLGtCQUFrQjtBQUNwQjs7QUFFQTtFQUNFLHNCQUFzQjtFQUN0QiwrREFBeUU7RUFDekUsZ0JBQWdCO0VBQ2hCLGtCQUFrQjtBQUNwQjs7QUFFQTtFQUNFLHNCQUFzQjtFQUN0QiwrREFBMkU7RUFDM0UsZ0JBQWdCO0VBQ2hCLGtCQUFrQjtBQUNwQiIsInNvdXJjZXNDb250ZW50IjpbIkBrZXlmcmFtZXMgc2xpZGUtaW4tb25lLXRhcCB7XG4gIGZyb20ge1xuICAgIHRyYW5zZm9ybTogdHJhbnNsYXRlWSg4MHB4KTtcbiAgfVxuICB0byB7XG4gICAgdHJhbnNmb3JtOiB0cmFuc2xhdGVZKDBweCk7XG4gIH1cbn1cblxuLnRydXN0LWhpZGUtZ3JhY2VmdWxseSB7XG4gIG9wYWNpdHk6IDA7XG59XG5cbi50cnVzdC13YWxsZXQtb25lLXRhcCB7XG4gIC5oaWRkZW4ge1xuICAgIGRpc3BsYXk6IG5vbmU7XG4gIH1cblxuICAuc2VtaWJvbGQge1xuICAgIGZvbnQtd2VpZ2h0OiA1MDA7XG4gIH1cblxuICAuYmluYW5jZS1wbGV4IHtcbiAgICBmb250LWZhbWlseTogJ0JpbmFuY2UnO1xuICB9XG5cbiAgLnJvdW5kZWQtZnVsbCB7XG4gICAgYm9yZGVyLXJhZGl1czogNTAlO1xuICB9XG5cbiAgLmZsZXgge1xuICAgIGRpc3BsYXk6IGZsZXg7XG4gIH1cblxuICAuZmxleC1jb2wge1xuICAgIGZsZXgtZGlyZWN0aW9uOiBjb2x1bW47XG4gIH1cblxuICAuaXRlbXMtY2VudGVyIHtcbiAgICBhbGlnbi1pdGVtczogY2VudGVyO1xuICB9XG5cbiAgLnNwYWNlLWJldHdlZW4ge1xuICAgIGp1c3RpZnktY29udGVudDogc3BhY2UtYmV0d2VlbjtcbiAgfVxuXG4gIC5qdXN0aWZ5LWNlbnRlciB7XG4gICAganVzdGlmeS1jb250ZW50OiBjZW50ZXI7XG4gIH1cblxuICAudy1mdWxsIHtcbiAgICB3aWR0aDogMTAwJTtcbiAgfVxuXG4gIC5ib3gge1xuICAgIHRyYW5zaXRpb246IGFsbCAwLjVzIGN1YmljLWJlemllcigwLCAwLCAwLCAxLjQzKTtcbiAgICBhbmltYXRpb246IHNsaWRlLWluLW9uZS10YXAgMC41cyBjdWJpYy1iZXppZXIoMCwgMCwgMCwgMS40Myk7XG4gICAgd2lkdGg6IDM4NHB4O1xuICAgIGJvcmRlci1yYWRpdXM6IDE1cHg7XG4gICAgYmFja2dyb3VuZDogI2ZmZjtcbiAgICBib3gtc2hhZG93OiAwcHggMnB4IDRweCAwcHggcmdiYSgwLCAwLCAwLCAwLjI1KTtcbiAgICBwb3NpdGlvbjogZml4ZWQ7XG4gICAgcmlnaHQ6IDMwcHg7XG4gICAgYm90dG9tOiAzMHB4O1xuICAgIHotaW5kZXg6IDEwMjA7XG4gIH1cblxuICAuaGVhZGVyIHtcbiAgICBnYXA6IDE1cHg7XG4gICAgYm9yZGVyLWJvdHRvbTogMXB4IHNvbGlkICNlNmU2ZTY7XG4gICAgcGFkZGluZzogMTBweCAxOHB4O1xuXG4gICAgLmxlZnQtaXRlbXMge1xuICAgICAgZ2FwOiAxNXB4O1xuICAgIH1cblxuICAgIC50aXRsZSB7XG4gICAgICBjb2xvcjogIzFlMjMyOTtcbiAgICAgIGZvbnQtc2l6ZTogMThweDtcbiAgICAgIGZvbnQtd2VpZ2h0OiA2MDA7XG4gICAgICBsaW5lLWhlaWdodDogMjhweDtcbiAgICB9XG5cbiAgICAuc3VidGl0bGUge1xuICAgICAgY29sb3I6ICM0NzRkNTc7XG4gICAgICBmb250LXNpemU6IDE0cHg7XG4gICAgICBsaW5lLWhlaWdodDogMjBweDtcbiAgICB9XG5cbiAgICAuY2xvc2Uge1xuICAgICAgY29sb3I6ICMxZTIzMjk7XG4gICAgICBjdXJzb3I6IHBvaW50ZXI7XG4gICAgfVxuICB9XG5cbiAgLmJvZHkge1xuICAgIHBhZGRpbmc6IDlweCAxOHB4O1xuICAgIGdhcDogMTBweDtcblxuICAgIC5yaWdodC1pdGVtcyB7XG4gICAgICBnYXA6IDEwcHg7XG4gICAgICB3aWR0aDogMTAwJTtcblxuICAgICAgLndhbGxldC10aXRsZSB7XG4gICAgICAgIGNvbG9yOiAjMWUyMzI5O1xuICAgICAgICBmb250LXNpemU6IDE2cHg7XG4gICAgICAgIGZvbnQtd2VpZ2h0OiA2MDA7XG4gICAgICAgIGxpbmUtaGVpZ2h0OiAyMHB4O1xuICAgICAgfVxuXG4gICAgICAud2FsbGV0LXN1YnRpdGxlIHtcbiAgICAgICAgY29sb3I6ICM0NzRkNTc7XG4gICAgICAgIGZvbnQtc2l6ZTogMTRweDtcbiAgICAgICAgbGluZS1oZWlnaHQ6IDIwcHg7XG4gICAgICB9XG4gICAgfVxuICB9XG5cbiAgLmNvbm5lY3QtaW5kaWNhdG9yIHtcbiAgICBnYXA6IDE1cHg7XG4gICAgcGFkZGluZzogOHB4IDA7XG5cbiAgICAuZmxvdy1pY29uIHtcbiAgICAgIGNvbG9yOiAjNDc0ZDU3O1xuICAgIH1cbiAgfVxuXG4gIC5sb2FkaW5nLWNvbG9yIHtcbiAgICBjb2xvcjogI2ZmZjtcbiAgfVxuXG4gIC5idXR0b24ge1xuICAgIGJvcmRlci1yYWRpdXM6IDUwcHg7XG4gICAgb3V0bGluZTogMnB4IHNvbGlkIHRyYW5zcGFyZW50O1xuICAgIG91dGxpbmUtb2Zmc2V0OiAycHg7XG4gICAgYmFja2dyb3VuZC1jb2xvcjogcmdiKDUsIDAsIDI1NSk7XG4gICAgYm9yZGVyLWNvbG9yOiByZ2IoMjI5LCAyMzEsIDIzNSk7XG4gICAgY3Vyc29yOiBwb2ludGVyO1xuICAgIHRleHQtYWxpZ246IGNlbnRlcjtcbiAgICBoZWlnaHQ6IDQ1cHg7XG5cbiAgICAuYnV0dG9uLXRleHQge1xuICAgICAgY29sb3I6ICNmZmY7XG4gICAgICBmb250LXNpemU6IDE2cHg7XG4gICAgICBmb250LXdlaWdodDogNjAwO1xuICAgICAgbGluZS1oZWlnaHQ6IDIwcHg7XG4gICAgfVxuICB9XG5cbiAgLmZvb3RlciB7XG4gICAgbWFyZ2luOiAyMHB4IDMwcHg7XG4gIH1cblxuICAuY2hlY2staWNvbiB7XG4gICAgY29sb3I6ICNmZmY7XG4gIH1cbn1cblxuQGZvbnQtZmFjZSB7XG4gIGZvbnQtZmFtaWx5OiAnQmluYW5jZSc7XG4gIHNyYzogdXJsKCcuL2ZvbnRzL2JpbmFuY2VQbGV4L0JpbmFuY2VQbGV4LVJlZ3VsYXIub3RmJykgZm9ybWF0KCdvcGVudHlwZScpO1xuICBmb250LXdlaWdodDogNDAwO1xuICBmb250LXN0eWxlOiBub3JtYWw7XG59XG5cbkBmb250LWZhY2Uge1xuICBmb250LWZhbWlseTogJ0JpbmFuY2UnO1xuICBzcmM6IHVybCgnLi9mb250cy9iaW5hbmNlUGxleC9CaW5hbmNlUGxleC1NZWRpdW0ub3RmJykgZm9ybWF0KCdvcGVudHlwZScpO1xuICBmb250LXdlaWdodDogNTAwO1xuICBmb250LXN0eWxlOiBub3JtYWw7XG59XG5cbkBmb250LWZhY2Uge1xuICBmb250LWZhbWlseTogJ0JpbmFuY2UnO1xuICBzcmM6IHVybCgnLi9mb250cy9iaW5hbmNlUGxleC9CaW5hbmNlUGxleC1TZW1pQm9sZC5vdGYnKSBmb3JtYXQoJ29wZW50eXBlJyk7XG4gIGZvbnQtd2VpZ2h0OiA2MDA7XG4gIGZvbnQtc3R5bGU6IG5vcm1hbDtcbn1cbiJdLCJzb3VyY2VSb290IjoiIn0= */</style><style>
+    #nprogress {
+      pointer-events: none;
+    }
+
+    #nprogress .bar {
+      background: #009ef7;
+
+      position: fixed;
+      z-index: 1031;
+      top: 0;
+      left: 0;
+
+      width: 100%;
+      height: 2px;
+    }
+
+    #nprogress .peg {
+      display: block;
+      position: absolute;
+      right: 0px;
+      width: 100px;
+      height: 100%;
+      box-shadow: 0 0 10px #009ef7, 0 0 5px #009ef7;
+      opacity: 1.0;
+
+      transform: rotate(3deg) translate(0px, -4px);
+    }
+
+    #nprogress .spinner {
+      display: block;
+      position: fixed;
+      z-index: 1031;
+      top: 15px;
+      right: 15px;
+    }
+
+    #nprogress .spinner-icon {
+      width: 18px;
+      height: 18px;
+      box-sizing: border-box;
+
+      border: solid 2px transparent;
+      border-top-color: #009ef7;
+      border-left-color: #009ef7;
+      border-radius: 50%;
+
+      animation: nprogress-spinner 400ms linear infinite;
+    }
+
+    .nprogress-custom-parent {
+      overflow: hidden;
+      position: relative;
+    }
+
+    .nprogress-custom-parent #nprogress .spinner,
+    .nprogress-custom-parent #nprogress .bar {
+      position: absolute;
+    }
+
+    @keyframes nprogress-spinner {
+      0%   { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style><style id="apexcharts-css">@keyframes opaque {
+  0% {
+    opacity: 0
+  }
+
+  to {
+    opacity: 1
+  }
+}
+
+@keyframes resizeanim {
+
+  0%,
+  to {
+    opacity: 0
+  }
+}
+
+.apexcharts-canvas {
+  position: relative;
+  direction: ltr !important;
+  user-select: none
+}
+
+.apexcharts-canvas ::-webkit-scrollbar {
+  -webkit-appearance: none;
+  width: 6px
+}
+
+.apexcharts-canvas ::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background-color: rgba(0, 0, 0, .5);
+  box-shadow: 0 0 1px rgba(255, 255, 255, .5);
+  -webkit-box-shadow: 0 0 1px rgba(255, 255, 255, .5)
+}
+
+.apexcharts-inner {
+  position: relative
+}
+
+.apexcharts-text tspan {
+  font-family: inherit
+}
+
+rect.legend-mouseover-inactive,
+.legend-mouseover-inactive rect,
+.legend-mouseover-inactive path,
+.legend-mouseover-inactive circle,
+.legend-mouseover-inactive line,
+.legend-mouseover-inactive text.apexcharts-yaxis-title-text,
+.legend-mouseover-inactive text.apexcharts-yaxis-label {
+  transition: .15s ease all;
+  opacity: .2
+}
+
+.apexcharts-legend-text {
+  padding-left: 15px;
+  margin-left: -15px;
+}
+
+.apexcharts-series-collapsed {
+  opacity: 0
+}
+
+.apexcharts-tooltip {
+  border-radius: 5px;
+  box-shadow: 2px 2px 6px -4px #999;
+  cursor: default;
+  font-size: 14px;
+  left: 62px;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  white-space: nowrap;
+  z-index: 12;
+  transition: .15s ease all
+}
+
+.apexcharts-tooltip.apexcharts-active {
+  opacity: 1;
+  transition: .15s ease all
+}
+
+.apexcharts-tooltip.apexcharts-theme-light {
+  border: 1px solid #e3e3e3;
+  background: rgba(255, 255, 255, .96)
+}
+
+.apexcharts-tooltip.apexcharts-theme-dark {
+  color: #fff;
+  background: rgba(30, 30, 30, .8)
+}
+
+.apexcharts-tooltip * {
+  font-family: inherit
+}
+
+.apexcharts-tooltip-title {
+  padding: 6px;
+  font-size: 15px;
+  margin-bottom: 4px
+}
+
+.apexcharts-tooltip.apexcharts-theme-light .apexcharts-tooltip-title {
+  background: #eceff1;
+  border-bottom: 1px solid #ddd
+}
+
+.apexcharts-tooltip.apexcharts-theme-dark .apexcharts-tooltip-title {
+  background: rgba(0, 0, 0, .7);
+  border-bottom: 1px solid #333
+}
+
+.apexcharts-tooltip-text-goals-value,
+.apexcharts-tooltip-text-y-value,
+.apexcharts-tooltip-text-z-value {
+  display: inline-block;
+  margin-left: 5px;
+  font-weight: 600
+}
+
+.apexcharts-tooltip-text-goals-label:empty,
+.apexcharts-tooltip-text-goals-value:empty,
+.apexcharts-tooltip-text-y-label:empty,
+.apexcharts-tooltip-text-y-value:empty,
+.apexcharts-tooltip-text-z-value:empty,
+.apexcharts-tooltip-title:empty {
+  display: none
+}
+
+.apexcharts-tooltip-text-goals-label,
+.apexcharts-tooltip-text-goals-value {
+  padding: 6px 0 5px
+}
+
+.apexcharts-tooltip-goals-group,
+.apexcharts-tooltip-text-goals-label,
+.apexcharts-tooltip-text-goals-value {
+  display: flex
+}
+
+.apexcharts-tooltip-text-goals-label:not(:empty),
+.apexcharts-tooltip-text-goals-value:not(:empty) {
+  margin-top: -6px
+}
+
+.apexcharts-tooltip-marker {
+  display: inline-block;
+  position: relative;
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+  line-height: 16px;
+  margin-right: 4px;
+  text-align: center;
+  vertical-align: middle;
+  color: inherit;
+}
+
+.apexcharts-tooltip-marker::before {
+  content: "";
+  display: inline-block;
+  width: 100%;
+  text-align: center;
+  color: currentcolor;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  font-size: 26px;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 14px;
+  font-weight: 900;
+}
+
+.apexcharts-tooltip-marker[shape="circle"]::before {
+  content: "\25CF";
+}
+
+.apexcharts-tooltip-marker[shape="square"]::before,
+.apexcharts-tooltip-marker[shape="rect"]::before {
+  content: "\25A0";
+  transform: translate(-1px, -2px);
+}
+
+.apexcharts-tooltip-marker[shape="line"]::before {
+  content: "\2500";
+}
+
+.apexcharts-tooltip-marker[shape="diamond"]::before {
+  content: "\25C6";
+  font-size: 28px;
+}
+
+.apexcharts-tooltip-marker[shape="triangle"]::before {
+  content: "\25B2";
+  font-size: 22px;
+}
+
+.apexcharts-tooltip-marker[shape="cross"]::before {
+  content: "\2715";
+  font-size: 18px;
+}
+
+.apexcharts-tooltip-marker[shape="plus"]::before {
+  content: "\2715";
+  transform: rotate(45deg) translate(-1px, -1px);
+  font-size: 18px;
+}
+
+.apexcharts-tooltip-marker[shape="star"]::before {
+  content: "\2605";
+  font-size: 18px;
+}
+
+.apexcharts-tooltip-marker[shape="sparkle"]::before {
+  content: "\2726";
+  font-size: 20px;
+}
+
+.apexcharts-tooltip-series-group {
+  padding: 0 10px;
+  display: none;
+  text-align: left;
+  justify-content: left;
+  align-items: center
+}
+
+.apexcharts-tooltip-series-group.apexcharts-active .apexcharts-tooltip-marker {
+  opacity: 1
+}
+
+.apexcharts-tooltip-series-group.apexcharts-active,
+.apexcharts-tooltip-series-group:last-child {
+  padding-bottom: 4px
+}
+
+.apexcharts-tooltip-y-group {
+  padding: 6px 0 5px
+}
+
+.apexcharts-custom-tooltip,
+.apexcharts-tooltip-box {
+  padding: 4px 8px
+}
+
+.apexcharts-tooltip-boxPlot {
+  display: flex;
+  flex-direction: column-reverse
+}
+
+.apexcharts-tooltip-box>div {
+  margin: 4px 0
+}
+
+.apexcharts-tooltip-box span.value {
+  font-weight: 700
+}
+
+.apexcharts-tooltip-rangebar {
+  padding: 5px 8px
+}
+
+.apexcharts-tooltip-rangebar .category {
+  font-weight: 600;
+  color: #777
+}
+
+.apexcharts-tooltip-rangebar .series-name {
+  font-weight: 700;
+  display: block;
+  margin-bottom: 5px
+}
+
+.apexcharts-xaxistooltip,
+.apexcharts-yaxistooltip {
+  opacity: 0;
+  pointer-events: none;
+  color: #373d3f;
+  font-size: 13px;
+  text-align: center;
+  border-radius: 2px;
+  position: absolute;
+  z-index: 10;
+  background: #eceff1;
+  border: 1px solid #90a4ae
+}
+
+.apexcharts-xaxistooltip {
+  padding: 9px 10px;
+  transition: .15s ease all
+}
+
+.apexcharts-xaxistooltip.apexcharts-theme-dark {
+  background: rgba(0, 0, 0, .7);
+  border: 1px solid rgba(0, 0, 0, .5);
+  color: #fff
+}
+
+.apexcharts-xaxistooltip:after,
+.apexcharts-xaxistooltip:before {
+  left: 50%;
+  border: solid transparent;
+  content: " ";
+  height: 0;
+  width: 0;
+  position: absolute;
+  pointer-events: none
+}
+
+.apexcharts-xaxistooltip:after {
+  border-color: transparent;
+  border-width: 6px;
+  margin-left: -6px
+}
+
+.apexcharts-xaxistooltip:before {
+  border-color: transparent;
+  border-width: 7px;
+  margin-left: -7px
+}
+
+.apexcharts-xaxistooltip-bottom:after,
+.apexcharts-xaxistooltip-bottom:before {
+  bottom: 100%
+}
+
+.apexcharts-xaxistooltip-top:after,
+.apexcharts-xaxistooltip-top:before {
+  top: 100%
+}
+
+.apexcharts-xaxistooltip-bottom:after {
+  border-bottom-color: #eceff1
+}
+
+.apexcharts-xaxistooltip-bottom:before {
+  border-bottom-color: #90a4ae
+}
+
+.apexcharts-xaxistooltip-bottom.apexcharts-theme-dark:after,
+.apexcharts-xaxistooltip-bottom.apexcharts-theme-dark:before {
+  border-bottom-color: rgba(0, 0, 0, .5)
+}
+
+.apexcharts-xaxistooltip-top:after {
+  border-top-color: #eceff1
+}
+
+.apexcharts-xaxistooltip-top:before {
+  border-top-color: #90a4ae
+}
+
+.apexcharts-xaxistooltip-top.apexcharts-theme-dark:after,
+.apexcharts-xaxistooltip-top.apexcharts-theme-dark:before {
+  border-top-color: rgba(0, 0, 0, .5)
+}
+
+.apexcharts-xaxistooltip.apexcharts-active {
+  opacity: 1;
+  transition: .15s ease all
+}
+
+.apexcharts-yaxistooltip {
+  padding: 4px 10px
+}
+
+.apexcharts-yaxistooltip.apexcharts-theme-dark {
+  background: rgba(0, 0, 0, .7);
+  border: 1px solid rgba(0, 0, 0, .5);
+  color: #fff
+}
+
+.apexcharts-yaxistooltip:after,
+.apexcharts-yaxistooltip:before {
+  top: 50%;
+  border: solid transparent;
+  content: " ";
+  height: 0;
+  width: 0;
+  position: absolute;
+  pointer-events: none
+}
+
+.apexcharts-yaxistooltip:after {
+  border-color: transparent;
+  border-width: 6px;
+  margin-top: -6px
+}
+
+.apexcharts-yaxistooltip:before {
+  border-color: transparent;
+  border-width: 7px;
+  margin-top: -7px
+}
+
+.apexcharts-yaxistooltip-left:after,
+.apexcharts-yaxistooltip-left:before {
+  left: 100%
+}
+
+.apexcharts-yaxistooltip-right:after,
+.apexcharts-yaxistooltip-right:before {
+  right: 100%
+}
+
+.apexcharts-yaxistooltip-left:after {
+  border-left-color: #eceff1
+}
+
+.apexcharts-yaxistooltip-left:before {
+  border-left-color: #90a4ae
+}
+
+.apexcharts-yaxistooltip-left.apexcharts-theme-dark:after,
+.apexcharts-yaxistooltip-left.apexcharts-theme-dark:before {
+  border-left-color: rgba(0, 0, 0, .5)
+}
+
+.apexcharts-yaxistooltip-right:after {
+  border-right-color: #eceff1
+}
+
+.apexcharts-yaxistooltip-right:before {
+  border-right-color: #90a4ae
+}
+
+.apexcharts-yaxistooltip-right.apexcharts-theme-dark:after,
+.apexcharts-yaxistooltip-right.apexcharts-theme-dark:before {
+  border-right-color: rgba(0, 0, 0, .5)
+}
+
+.apexcharts-yaxistooltip.apexcharts-active {
+  opacity: 1
+}
+
+.apexcharts-yaxistooltip-hidden {
+  display: none
+}
+
+.apexcharts-xcrosshairs,
+.apexcharts-ycrosshairs {
+  pointer-events: none;
+  opacity: 0;
+  transition: .15s ease all
+}
+
+.apexcharts-xcrosshairs.apexcharts-active,
+.apexcharts-ycrosshairs.apexcharts-active {
+  opacity: 1;
+  transition: .15s ease all
+}
+
+.apexcharts-ycrosshairs-hidden {
+  opacity: 0
+}
+
+.apexcharts-selection-rect {
+  cursor: move
+}
+
+.svg_select_shape {
+  stroke-width: 1;
+  stroke-dasharray: 10 10;
+  stroke: black;
+  stroke-opacity: 0.1;
+  pointer-events: none;
+  fill: none;
+}
+
+.svg_select_handle {
+  stroke-width: 3;
+  stroke: black;
+  fill: none;
+}
+
+.svg_select_handle_r {
+  cursor: e-resize;
+}
+
+.svg_select_handle_l {
+  cursor: w-resize;
+}
+
+.apexcharts-svg.apexcharts-zoomable.hovering-zoom {
+  cursor: crosshair
+}
+
+.apexcharts-svg.apexcharts-zoomable.hovering-pan {
+  cursor: move
+}
+
+.apexcharts-menu-icon,
+.apexcharts-pan-icon,
+.apexcharts-reset-icon,
+.apexcharts-selection-icon,
+.apexcharts-toolbar-custom-icon,
+.apexcharts-zoom-icon,
+.apexcharts-zoomin-icon,
+.apexcharts-zoomout-icon {
+  cursor: pointer;
+  width: 20px;
+  height: 20px;
+  line-height: 24px;
+  color: #6e8192;
+  text-align: center
+}
+
+.apexcharts-menu-icon svg,
+.apexcharts-reset-icon svg,
+.apexcharts-zoom-icon svg,
+.apexcharts-zoomin-icon svg,
+.apexcharts-zoomout-icon svg {
+  fill: #6e8192
+}
+
+.apexcharts-selection-icon svg {
+  fill: #444;
+  transform: scale(.76)
+}
+
+.apexcharts-theme-dark .apexcharts-menu-icon svg,
+.apexcharts-theme-dark .apexcharts-pan-icon svg,
+.apexcharts-theme-dark .apexcharts-reset-icon svg,
+.apexcharts-theme-dark .apexcharts-selection-icon svg,
+.apexcharts-theme-dark .apexcharts-toolbar-custom-icon svg,
+.apexcharts-theme-dark .apexcharts-zoom-icon svg,
+.apexcharts-theme-dark .apexcharts-zoomin-icon svg,
+.apexcharts-theme-dark .apexcharts-zoomout-icon svg {
+  fill: #f3f4f5
+}
+
+.apexcharts-canvas .apexcharts-reset-zoom-icon.apexcharts-selected svg,
+.apexcharts-canvas .apexcharts-selection-icon.apexcharts-selected svg,
+.apexcharts-canvas .apexcharts-zoom-icon.apexcharts-selected svg {
+  fill: #008ffb
+}
+
+.apexcharts-theme-light .apexcharts-menu-icon:hover svg,
+.apexcharts-theme-light .apexcharts-reset-icon:hover svg,
+.apexcharts-theme-light .apexcharts-selection-icon:not(.apexcharts-selected):hover svg,
+.apexcharts-theme-light .apexcharts-zoom-icon:not(.apexcharts-selected):hover svg,
+.apexcharts-theme-light .apexcharts-zoomin-icon:hover svg,
+.apexcharts-theme-light .apexcharts-zoomout-icon:hover svg {
+  fill: #333
+}
+
+.apexcharts-menu-icon,
+.apexcharts-selection-icon {
+  position: relative
+}
+
+.apexcharts-reset-icon {
+  margin-left: 5px
+}
+
+.apexcharts-menu-icon,
+.apexcharts-reset-icon,
+.apexcharts-zoom-icon {
+  transform: scale(.85)
+}
+
+.apexcharts-zoomin-icon,
+.apexcharts-zoomout-icon {
+  transform: scale(.7)
+}
+
+.apexcharts-zoomout-icon {
+  margin-right: 3px
+}
+
+.apexcharts-pan-icon {
+  transform: scale(.62);
+  position: relative;
+  left: 1px;
+  top: 0
+}
+
+.apexcharts-pan-icon svg {
+  fill: #fff;
+  stroke: #6e8192;
+  stroke-width: 2
+}
+
+.apexcharts-pan-icon.apexcharts-selected svg {
+  stroke: #008ffb
+}
+
+.apexcharts-pan-icon:not(.apexcharts-selected):hover svg {
+  stroke: #333
+}
+
+.apexcharts-toolbar {
+  position: absolute;
+  z-index: 11;
+  max-width: 176px;
+  text-align: right;
+  border-radius: 3px;
+  padding: 0 6px 2px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center
+}
+
+.apexcharts-menu {
+  background: #fff;
+  position: absolute;
+  top: 100%;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  padding: 3px;
+  right: 10px;
+  opacity: 0;
+  min-width: 110px;
+  transition: .15s ease all;
+  pointer-events: none
+}
+
+.apexcharts-menu.apexcharts-menu-open {
+  opacity: 1;
+  pointer-events: all;
+  transition: .15s ease all
+}
+
+.apexcharts-menu-item {
+  padding: 6px 7px;
+  font-size: 12px;
+  cursor: pointer
+}
+
+.apexcharts-theme-light .apexcharts-menu-item:hover {
+  background: #eee
+}
+
+.apexcharts-theme-dark .apexcharts-menu {
+  background: rgba(0, 0, 0, .7);
+  color: #fff
+}
+
+@media screen and (min-width:768px) {
+  .apexcharts-canvas:hover .apexcharts-toolbar {
+    opacity: 1
+  }
+}
+
+.apexcharts-canvas .apexcharts-element-hidden,
+.apexcharts-datalabel.apexcharts-element-hidden,
+.apexcharts-hide .apexcharts-series-points {
+  opacity: 0;
+}
+
+.apexcharts-hidden-element-shown {
+  opacity: 1;
+  transition: 0.25s ease all;
+}
+
+.apexcharts-datalabel,
+.apexcharts-datalabel-label,
+.apexcharts-datalabel-value,
+.apexcharts-datalabels,
+.apexcharts-pie-label {
+  cursor: default;
+  pointer-events: none
+}
+
+.apexcharts-pie-label-delay {
+  opacity: 0;
+  animation-name: opaque;
+  animation-duration: .3s;
+  animation-fill-mode: forwards;
+  animation-timing-function: ease
+}
+
+.apexcharts-radialbar-label {
+  cursor: pointer;
+}
+
+.apexcharts-annotation-rect,
+.apexcharts-area-series .apexcharts-area,
+.apexcharts-gridline,
+.apexcharts-line,
+.apexcharts-point-annotation-label,
+.apexcharts-radar-series path:not(.apexcharts-marker),
+.apexcharts-radar-series polygon,
+.apexcharts-toolbar svg,
+.apexcharts-tooltip .apexcharts-marker,
+.apexcharts-xaxis-annotation-label,
+.apexcharts-yaxis-annotation-label,
+.apexcharts-zoom-rect,
+.no-pointer-events {
+  pointer-events: none
+}
+
+.apexcharts-tooltip-active .apexcharts-marker {
+  transition: .15s ease all
+}
+
+.apexcharts-radar-series .apexcharts-yaxis {
+  pointer-events: none;
+}
+
+.resize-triggers {
+  animation: 1ms resizeanim;
+  visibility: hidden;
+  opacity: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden
+}
+
+.contract-trigger:before,
+.resize-triggers,
+.resize-triggers>div {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0
+}
+
+.resize-triggers>div {
+  height: 100%;
+  width: 100%;
+  background: #eee;
+  overflow: auto
+}
+
+.contract-trigger:before {
+  overflow: hidden;
+  width: 200%;
+  height: 200%
+}
+
+.apexcharts-bar-goals-markers {
+  pointer-events: none
+}
+
+.apexcharts-bar-shadows {
+  pointer-events: none
+}
+
+.apexcharts-rangebar-goals-markers {
+  pointer-events: none
+}
+
+.apexcharts-disable-transitions * {
+  transition: none !important;
+}</style></head>
+    <body class="dark-skin header-fixed header-tablet-and-mobile-fixed toolbar-enabled toolbar-fixed toolbar-tablet-and-mobile-fixed" style="--bs-toolbar-height: 55px; --bs-toolbar-height-tablet-and-mobile: 55px; background-image: url(&quot;/build/media/patterns/header-bg.jpg&quot;);">
+        <div id="app" data-page="{&quot;component&quot;:&quot;SuperAdmin\/Dashboard&quot;,&quot;props&quot;:{&quot;errors&quot;:{},&quot;name&quot;:&quot;Laravel&quot;,&quot;quote&quot;:{&quot;message&quot;:&quot;Do what you can, with what you have, where you are.&quot;,&quot;author&quot;:&quot;Theodore Roosevelt&quot;},&quot;auth&quot;:{&quot;user&quot;:null},&quot;sidebarOpen&quot;:true,&quot;locale&quot;:&quot;en&quot;,&quot;superAdmin&quot;:{&quot;id&quot;:1,&quot;name&quot;:&quot;Super Administrator&quot;,&quot;email&quot;:&quot;superadmin@gmail.com&quot;,&quot;email_verified_at&quot;:null,&quot;is_active&quot;:true,&quot;role_type&quot;:&quot;all_companies&quot;,&quot;created_at&quot;:&quot;2025-10-19T22:53:58.000000Z&quot;,&quot;updated_at&quot;:&quot;2025-10-19T22:53:58.000000Z&quot;},&quot;stats&quot;:{&quot;total_tenants&quot;:0,&quot;active_tenants&quot;:0,&quot;total_super_admins&quot;:1},&quot;recent_tenants&quot;:[]},&quot;url&quot;:&quot;\/dashboard&quot;,&quot;version&quot;:&quot;f8229b268bb90b32b206626986958c5c&quot;,&quot;clearHistory&quot;:false,&quot;encryptHistory&quot;:false}"><div class="page d-flex flex-row flex-column-fluid"><div class="wrapper d-flex flex-column flex-row-fluid" id="kt_wrapper"><div id="kt_header" class="header align-items-stretch" data-kt-sticky="true" data-kt-sticky-name="header" data-kt-sticky-offset="{default: '200px', lg: '300px'}"><div class="d-flex align-items-center"><div class="d-flex topbar align-items-center d-lg-none ms-n2 me-3" title="Show aside menu"><div class="btn btn-icon btn-active-light-primary btn-custom w-30px h-30px w-md-40px h-md-40px" id="kt_header_menu_mobile_toggle"><i class="ki-duotone ki-abstract-14 fs-2x"><span class="path1"></span><span class="path2"></span></i></div></div><div class="header-logo me-5 me-md-10 flex-grow-1 flex-lg-grow-0"><a href="/"><img alt="Logo" class="logo-default h-35px" src="/logo.svg"><img alt="Logo" class="logo-sticky h-35px" src="/logo.svg"></a></div><div class="d-flex align-items-stretch justify-content-between flex-lg-grow-1"><div class="d-flex align-items-stretch" id="kt_header_nav"><div id="kt_header_menu" class="header-menu align-items-stretch" data-kt-drawer="true" data-kt-drawer-name="header-menu" data-kt-drawer-activate="{default: true, lg: false}" data-kt-drawer-overlay="true" data-kt-drawer-width="{default:'200px', '300px': '250px'}" data-kt-drawer-direction="end" data-kt-drawer-toggle="#kt_header_menu_mobile_toggle" data-kt-swapper="true" data-kt-swapper-mode="prepend" data-kt-swapper-parent="{default: '#kt_body', lg: '#kt_header_nav'}"><div class="menu menu-lg-rounded menu-column menu-lg-row menu-state-bg menu-title-gray-700 menu-state-title-primary menu-state-icon-primary menu-state-bullet-primary menu-arrow-gray-500 fw-bold my-5 my-lg-0 align-items-stretch" id="#kt_header_menu" data-kt-menu="true"><div class="menu-item me-lg-1"><a class="menu-link py-3 active" href="/dashboard"><span class="menu-title">Dashboard</span></a></div><div class="menu-item menu-lg-down-accordion me-lg-1" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-start"><span class="menu-link py-3"><span class="menu-title">Companies</span></span><div class="menu-sub menu-sub-lg-down-accordion menu-sub-lg-dropdown menu-rounded-0 py-lg-4 w-lg-225px" data-kt-menu-dismiss="true"><div class="menu-item me-lg-1"><a class="menu-link py-3" href="/companies"><span class="menu-icon"><i class="ki-duotone ki-office-bag fs-2"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span></i></span><span class="menu-title">All Companies</span></a></div><div class="menu-item me-lg-1"><a class="menu-link py-3" href="/companies/create"><span class="menu-icon"><i class="ki-duotone ki-plus-square fs-2"><span class="path1"></span><span class="path2"></span><span class="path3"></span></i></span><span class="menu-title">Create Company</span></a></div></div></div><div class="menu-item menu-lg-down-accordion me-lg-1" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-start"><span class="menu-link py-3"><span class="menu-title">Access Control</span></span><div class="menu-sub menu-sub-lg-down-accordion menu-sub-lg-dropdown menu-rounded-0 py-lg-4 w-lg-225px" data-kt-menu-dismiss="true"><div class="menu-item me-lg-1"><a class="menu-link py-3" href="/roles"><span class="menu-icon"><i class="ki-duotone ki-shield-tick fs-2"><span class="path1"></span><span class="path2"></span></i></span><span class="menu-title">Roles</span></a></div><div class="menu-item me-lg-1"><a class="menu-link py-3" href="/permissions"><span class="menu-icon"><i class="ki-duotone ki-security-user fs-2"><span class="path1"></span><span class="path2"></span></i></span><span class="menu-title">Permissions</span></a></div></div></div><div class="menu-item me-lg-1"><a class="menu-link py-3" href="/audit-logs"><span class="menu-icon"><i class="ki-duotone ki-menu fs-2"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span></i></span><span class="menu-title">Audit Logs</span></a></div><div class="menu-item menu-lg-down-accordion me-lg-1" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-start"><span class="menu-link py-3"><span class="menu-title">Settings</span></span><div class="menu-sub menu-sub-lg-down-accordion menu-sub-lg-dropdown menu-rounded-0 py-lg-4 w-lg-225px" data-kt-menu-dismiss="true"><div class="menu-item me-lg-1"><a class="menu-link py-3" href="/settings/profile"><span class="menu-icon"><i class="ki-duotone ki-profile-circle fs-2"><span class="path1"></span><span class="path2"></span><span class="path3"></span></i></span><span class="menu-title">Profile</span></a></div><div class="menu-item me-lg-1"><a class="menu-link py-3" href="/settings/security"><span class="menu-icon"><i class="ki-duotone ki-security-user fs-2"><span class="path1"></span><span class="path2"></span></i></span><span class="menu-title">Security</span></a></div><div class="menu-item me-lg-1"><a class="menu-link py-3" href="/settings/preferences"><span class="menu-icon"><i class="ki-duotone ki-setting-2 fs-2"><span class="path1"></span><span class="path2"></span></i></span><span class="menu-title">Preferences</span></a></div></div></div></div></div></div><div class="d-flex align-items-stretch flex-shrink-0"><div class="d-flex align-items-stretch flex-shrink-0"><div class="topbar d-flex align-items-stretch flex-shrink-0"><div class="d-flex align-items-stretch ms-1 ms-lg-3"><div id="kt_header_search" class="d-flex align-items-stretch" data-kt-search-keypress="true" data-kt-search-min-length="2" data-kt-search-enter="enter" data-kt-search-layout="menu" data-kt-menu-trigger="auto" data-kt-menu-overflow="false" data-kt-menu-permanent="true" data-kt-menu-placement="bottom-end"><div class="d-flex align-items-center" data-kt-search-element="toggle" id="kt_header_search_toggle"><div class="btn btn-icon btn-active-light-primary btn-custom w-30px h-30px w-md-40px h-md-40px"><i class="ki-duotone ki-magnifier fs-1"><span class="path1"></span><span class="path2"></span></i></div></div><div data-kt-search-element="content" class="menu menu-sub menu-sub-dropdown p-7 w-325px w-md-375px"><div class="" data-kt-search-element="wrapper"><form data-kt-search-element="form" class="w-100 position-relative mb-3" autocomplete="off"><i class="ki-duotone ki-magnifier fs-2 text-lg-1 text-gray-500 position-absolute top-50 translate-middle-y ms-0"><span class="path1"></span><span class="path2"></span></i><input class="form-control form-control-flush ps-10" placeholder="Search..." data-kt-search-element="input" type="text" name="search"><span class="position-absolute top-50 end-0 translate-middle-y lh-0 d-none me-1" data-kt-search-element="spinner"><span class="spinner-border h-15px w-15px align-middle text-gray-500"></span></span><span class="btn btn-flush btn-active-color-primary position-absolute top-50 end-0 translate-middle-y lh-0 d-none" data-kt-search-element="clear"><i class="ki-duotone ki-cross fs-2 text-lg-1 me-0"><span class="path1"></span><span class="path2"></span></i></span><div class="position-absolute top-50 end-0 translate-middle-y" data-kt-search-element="toolbar"><div data-kt-search-element="preferences-show" class="btn btn-icon w-20px btn-sm btn-active-color-primary me-1" data-bs-toggle="tooltip" title="Show search preferences"><i class="ki-duotone ki-setting-2 fs-1"><span class="path1"></span><span class="path2"></span></i></div><div data-kt-search-element="advanced-options-form-show" class="btn btn-icon w-20px btn-sm btn-active-color-primary" data-bs-toggle="tooltip" title="Show more search options"><i class="ki-duotone ki-down fs-2"></i></div></div></form><div data-kt-search-element="results" class="d-none"><div class="scroll-y mh-200px mh-lg-350px"><h3 class="fs-5 text-muted m-0 pb-5" data-kt-search-element="category-title">Users</h3><a href="/#" class="d-flex text-gray-900 text-hover-primary align-items-center mb-5"><div class="symbol symbol-40px me-4"><img alt="" src="/build/media/avatars/300-6.jpg"></div><div class="d-flex flex-column justify-content-start fw-semibold"><span class="fs-6 fw-semibold">Karina Clark</span><span class="fs-7 fw-semibold text-muted">Marketing Manager</span></div></a><a href="/#" class="d-flex text-gray-900 text-hover-primary align-items-center mb-5"><div class="symbol symbol-40px me-4"><img alt="" src="/build/media/avatars/300-2.jpg"></div><div class="d-flex flex-column justify-content-start fw-semibold"><span class="fs-6 fw-semibold">Olivia Bold</span><span class="fs-7 fw-semibold text-muted">Software Engineer</span></div></a><a href="/#" class="d-flex text-gray-900 text-hover-primary align-items-center mb-5"><div class="symbol symbol-40px me-4"><img alt="" src="/build/media/avatars/300-9.jpg"></div><div class="d-flex flex-column justify-content-start fw-semibold"><span class="fs-6 fw-semibold">Ana Clark</span><span class="fs-7 fw-semibold text-muted">UI/UX Designer</span></div></a><a href="/#" class="d-flex text-gray-900 text-hover-primary align-items-center mb-5"><div class="symbol symbol-40px me-4"><img alt="" src="/build/media/avatars/300-14.jpg"></div><div class="d-flex flex-column justify-content-start fw-semibold"><span class="fs-6 fw-semibold">Nick Pitola</span><span class="fs-7 fw-semibold text-muted">Art Director</span></div></a><a href="/#" class="d-flex text-gray-900 text-hover-primary align-items-center mb-5"><div class="symbol symbol-40px me-4"><img alt="" src="/build/media/avatars/300-11.jpg"></div><div class="d-flex flex-column justify-content-start fw-semibold"><span class="fs-6 fw-semibold">Edward Kulnic</span><span class="fs-7 fw-semibold text-muted">System Administrator</span></div></a><h3 class="fs-5 text-muted m-0 pt-5 pb-5" data-kt-search-element="category-title">Customers</h3><a href="/#" class="d-flex text-gray-900 text-hover-primary align-items-center mb-5"><div class="symbol symbol-40px me-4"><span class="symbol-label bg-light"><img class="w-20px h-20px" alt="" src="/build/media/svg/brand-logos/volicity-9.svg"></span></div><div class="d-flex flex-column justify-content-start fw-semibold"><span class="fs-6 fw-semibold">Company Rbranding</span><span class="fs-7 fw-semibold text-muted">UI Design</span></div></a><a href="/#" class="d-flex text-gray-900 text-hover-primary align-items-center mb-5"><div class="symbol symbol-40px me-4"><span class="symbol-label bg-light"><img class="w-20px h-20px" alt="" src="/build/media/svg/brand-logos/tvit.svg"></span></div><div class="d-flex flex-column justify-content-start fw-semibold"><span class="fs-6 fw-semibold">Company Re-branding</span><span class="fs-7 fw-semibold text-muted">Web Development</span></div></a><a href="/#" class="d-flex text-gray-900 text-hover-primary align-items-center mb-5"><div class="symbol symbol-40px me-4"><span class="symbol-label bg-light"><img class="w-20px h-20px" alt="" src="/build/media/svg/misc/infography.svg"></span></div><div class="d-flex flex-column justify-content-start fw-semibold"><span class="fs-6 fw-semibold">Business Analytics App</span><span class="fs-7 fw-semibold text-muted">Administration</span></div></a><a href="/#" class="d-flex text-gray-900 text-hover-primary align-items-center mb-5"><div class="symbol symbol-40px me-4"><span class="symbol-label bg-light"><img class="w-20px h-20px" alt="" src="/build/media/svg/brand-logos/leaf.svg"></span></div><div class="d-flex flex-column justify-content-start fw-semibold"><span class="fs-6 fw-semibold">EcoLeaf App Launch</span><span class="fs-7 fw-semibold text-muted">Marketing</span></div></a><a href="/#" class="d-flex text-gray-900 text-hover-primary align-items-center mb-5"><div class="symbol symbol-40px me-4"><span class="symbol-label bg-light"><img class="w-20px h-20px" alt="" src="/build/media/svg/brand-logos/tower.svg"></span></div><div class="d-flex flex-column justify-content-start fw-semibold"><span class="fs-6 fw-semibold">Tower Group Website</span><span class="fs-7 fw-semibold text-muted">Google Adwords</span></div></a><h3 class="fs-5 text-muted m-0 pt-5 pb-5" data-kt-search-element="category-title">Projects</h3><a href="/#" class="d-flex text-gray-900 text-hover-primary align-items-center mb-5"><div class="symbol symbol-40px me-4"><span class="symbol-label bg-light"><i class="ki-duotone ki-document fs-2 text-primary"><span class="path1"></span><span class="path2"></span></i></span></div><div class="d-flex flex-column"><span class="fs-6 fw-semibold">Si-Fi Project by AU Themes</span><span class="fs-7 fw-semibold text-muted">#45670</span></div></a><a href="/#" class="d-flex text-gray-900 text-hover-primary align-items-center mb-5"><div class="symbol symbol-40px me-4"><span class="symbol-label bg-light"><i class="ki-duotone ki-chart-simple fs-2 text-primary"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span></i></span></div><div class="d-flex flex-column"><span class="fs-6 fw-semibold">Shopix Mobile App Planning</span><span class="fs-7 fw-semibold text-muted">#45690</span></div></a><a href="/#" class="d-flex text-gray-900 text-hover-primary align-items-center mb-5"><div class="symbol symbol-40px me-4"><span class="symbol-label bg-light"><i class="ki-duotone ki-message-text-2 fs-2 text-primary"><span class="path1"></span><span class="path2"></span><span class="path3"></span></i></span></div><div class="d-flex flex-column"><span class="fs-6 fw-semibold">Finance Monitoring SAAS Discussion</span><span class="fs-7 fw-semibold text-muted">#21090</span></div></a><a href="/#" class="d-flex text-gray-900 text-hover-primary align-items-center mb-5"><div class="symbol symbol-40px me-4"><span class="symbol-label bg-light"><i class="ki-duotone ki-profile-circle fs-2 text-primary"><span class="path1"></span><span class="path2"></span><span class="path3"></span></i></span></div><div class="d-flex flex-column"><span class="fs-6 fw-semibold">Dashboard Analitics Launch</span><span class="fs-7 fw-semibold text-muted">#34560</span></div></a></div></div><div class="mb-4" data-kt-search-element="main"><div class="d-flex flex-stack fw-semibold mb-4"><span class="text-muted fs-6 me-2">Recently Searched:</span></div><div class="scroll-y mh-200px mh-lg-325px"><div class="d-flex align-items-center mb-5"><div class="symbol symbol-40px me-4"><span class="symbol-label bg-light"><i class="ki-duotone ki-phone fs-2 text-primary"><span class="path1"></span><span class="path2"></span></i></span></div><div class="d-flex flex-column"><a href="/#" class="fs-6 text-gray-800 text-hover-primary fw-semibold">BoomApp by Keenthemes</a><span class="fs-7 text-muted fw-semibold">#45789</span></div></div><div class="d-flex align-items-center mb-5"><div class="symbol symbol-40px me-4"><span class="symbol-label bg-light"><i class="ki-duotone ki-chart-simple fs-2 text-primary"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span></i></span></div><div class="d-flex flex-column"><a href="/#" class="fs-6 text-gray-800 text-hover-primary fw-semibold">"Kept API Project Meeting</a><span class="fs-7 text-muted fw-semibold">#84050</span></div></div><div class="d-flex align-items-center mb-5"><div class="symbol symbol-40px me-4"><span class="symbol-label bg-light"><i class="ki-duotone ki-chart fs-2 text-primary"><span class="path1"></span><span class="path2"></span></i></span></div><div class="d-flex flex-column"><a href="/#" class="fs-6 text-gray-800 text-hover-primary fw-semibold">"KPI Monitoring App Launch</a><span class="fs-7 text-muted fw-semibold">#84250</span></div></div><div class="d-flex align-items-center mb-5"><div class="symbol symbol-40px me-4"><span class="symbol-label bg-light"><i class="ki-duotone ki-chart-simple-3 fs-2 text-primary"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span></i></span></div><div class="d-flex flex-column"><a href="/#" class="fs-6 text-gray-800 text-hover-primary fw-semibold">Project Reference FAQ</a><span class="fs-7 text-muted fw-semibold">#67945</span></div></div><div class="d-flex align-items-center mb-5"><div class="symbol symbol-40px me-4"><span class="symbol-label bg-light"><i class="ki-duotone ki-sms fs-2 text-primary"><span class="path1"></span><span class="path2"></span></i></span></div><div class="d-flex flex-column"><a href="/#" class="fs-6 text-gray-800 text-hover-primary fw-semibold">"FitPro App Development</a><span class="fs-7 text-muted fw-semibold">#84250</span></div></div><div class="d-flex align-items-center mb-5"><div class="symbol symbol-40px me-4"><span class="symbol-label bg-light"><i class="ki-duotone ki-bank fs-2 text-primary"><span class="path1"></span><span class="path2"></span></i></span></div><div class="d-flex flex-column"><a href="/#" class="fs-6 text-gray-800 text-hover-primary fw-semibold">Shopix Mobile App</a><span class="fs-7 text-muted fw-semibold">#45690</span></div></div><div class="d-flex align-items-center mb-5"><div class="symbol symbol-40px me-4"><span class="symbol-label bg-light"><i class="ki-duotone ki-chart-simple-3 fs-2 text-primary"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span></i></span></div><div class="d-flex flex-column"><a href="/#" class="fs-6 text-gray-800 text-hover-primary fw-semibold">"Landing UI Design" Launch</a><span class="fs-7 text-muted fw-semibold">#24005</span></div></div></div></div><div data-kt-search-element="empty" class="text-center d-none"><div class="pt-10 pb-10"><i class="ki-duotone ki-search-list fs-4x opacity-50"><span class="path1"></span><span class="path2"></span><span class="path3"></span></i></div><div class="pb-15 fw-semibold"><h3 class="text-gray-600 fs-5 mb-2">No result found</h3><div class="text-muted fs-7">Please try again with a different query</div></div></div></div><form class="pt-1 d-none"><h3 class="fw-semibold text-gray-900 mb-7">Advanced Search</h3><div class="mb-5"><input class="form-control form-control-sm form-control-solid" placeholder="Contains the word" type="text" name="query"></div><div class="mb-5"><div class="nav-group nav-group-fluid"><label><input class="btn-check" type="radio" value="has" checked="" name="type"><span class="btn btn-sm btn-color-muted btn-active btn-active-primary">All</span></label><label><input class="btn-check" type="radio" value="users" name="type"><span class="btn btn-sm btn-color-muted btn-active btn-active-primary px-4">Users</span></label><label><input class="btn-check" type="radio" value="orders" name="type"><span class="btn btn-sm btn-color-muted btn-active btn-active-primary px-4">Orders</span></label><label><input class="btn-check" type="radio" value="projects" name="type"><span class="btn btn-sm btn-color-muted btn-active btn-active-primary px-4">Projects</span></label></div></div><div class="mb-5"><input class="form-control form-control-sm form-control-solid" placeholder="Assigned to" type="text" name="assignedto"></div><div class="mb-5"><input class="form-control form-control-sm form-control-solid" placeholder="Collaborators" type="text" name="collaborators"></div><div class="mb-5"><div class="nav-group nav-group-fluid"><label><input class="btn-check" type="radio" value="has" checked="" name="attachment"><span class="btn btn-sm btn-color-muted btn-active btn-active-primary">Has attachment</span></label><label><input class="btn-check" type="radio" value="any" name="attachment"><span class="btn btn-sm btn-color-muted btn-active btn-active-primary px-4">Any</span></label></div></div><div class="mb-5"><select name="timezone" aria-label="Select a Timezone" data-control="select2" data-placeholder="date_period" class="form-select form-select-sm form-select-solid"><option value="next">Within the next</option><option value="last">Within the last</option><option value="between">Between</option><option value="on">On</option></select></div><div class="row mb-8"><div class="col-6"><input class="form-control form-control-sm form-control-solid" placeholder="Lenght" type="number" name="date_number"></div><div class="col-6"><select name="date_typer" aria-label="Select a Timezone" data-control="select2" data-placeholder="Period" class="form-select form-select-sm form-select-solid"><option value="days">Days</option><option value="weeks">Weeks</option><option value="months">Months</option><option value="years">Years</option></select></div></div><div class="d-flex justify-content-end"><button class="btn btn-sm btn-light fw-bold btn-active-light-primary me-2">Cancel</button><a href="/#" class="btn btn-sm fw-bold btn-primary" data-kt-search-element="advanced-options-form-search">Search</a></div></form><form class="pt-1 d-none"><h3 class="fw-semibold text-gray-900 mb-7">Search Preferences</h3><div class="pb-4 border-bottom"><label class="form-check form-switch form-switch-sm form-check-custom form-check-solid flex-stack"><span class="form-check-label text-gray-700 fs-6 fw-semibold ms-0 me-2">Projects</span><input class="form-check-input" type="checkbox" value="1" checked=""></label></div><div class="py-4 border-bottom"><label class="form-check form-switch form-switch-sm form-check-custom form-check-solid flex-stack"><span class="form-check-label text-gray-700 fs-6 fw-semibold ms-0 me-2">Targets</span><input class="form-check-input" type="checkbox" value="1" checked=""></label></div><div class="py-4 border-bottom"><label class="form-check form-switch form-switch-sm form-check-custom form-check-solid flex-stack"><span class="form-check-label text-gray-700 fs-6 fw-semibold ms-0 me-2">Affiliate Programs</span><input class="form-check-input" type="checkbox" value="1"></label></div><div class="py-4 border-bottom"><label class="form-check form-switch form-switch-sm form-check-custom form-check-solid flex-stack"><span class="form-check-label text-gray-700 fs-6 fw-semibold ms-0 me-2">Referrals</span><input class="form-check-input" type="checkbox" value="1" checked=""></label></div><div class="py-4 border-bottom"><label class="form-check form-switch form-switch-sm form-check-custom form-check-solid flex-stack"><span class="form-check-label text-gray-700 fs-6 fw-semibold ms-0 me-2">Users</span><input class="form-check-input" type="checkbox"></label></div><div class="d-flex justify-content-end pt-7"><button class="btn btn-sm btn-light fw-bold btn-active-light-primary me-2">Cancel</button><button class="btn btn-sm fw-bold btn-primary">Save Changes</button></div></form></div></div></div><div class="d-flex align-items-center  ms-1 ms-lg-3"><div class="btn btn-icon btn-active-light-primary btn-custom btn-active-light-primary btn-custom w-30px h-30px w-md-40px h-md-40p" id="kt_activities_toggle"><i class="ki-duotone ki-chart-simple fs-1"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span></i></div></div><div class="d-flex align-items-center ms-1 ms-lg-3"><div class="btn btn-icon btn-active-light-primary btn-custom btn-active-light-primary btn-custom w-30px h-30px w-md-40px h-md-40p" data-kt-menu-trigger="click" data-kt-menu-attach="parent" data-kt-menu-placement="bottom-end" data-kt-menu-flip="bottom"><i class="ki-duotone ki-element-plus fs-1"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span><span class="path5"></span></i></div><div class="menu menu-sub menu-sub-dropdown menu-column w-350px w-lg-375px" data-kt-menu="true"><div class="d-flex flex-column bgi-no-repeat rounded-top" style="background-image: url(&quot;/build/media/misc/menu-header-bg.jpg&quot;);"><h3 class="text-white fw-semibold px-9 mt-10 mb-6">Notifications <span class="fs-8 opacity-75 ps-3">24 reports</span></h3><ul class="nav nav-line-tabs nav-line-tabs-2x nav-stretch fw-semibold px-9" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link text-white opacity-75 opacity-state-100 pb-4" data-bs-toggle="tab" href="#kt_topbar_notifications_1" aria-selected="false" tabindex="-1" role="tab">Alerts</a></li><li class="nav-item" role="presentation"><a class="nav-link text-white opacity-75 opacity-state-100 pb-4 active" data-bs-toggle="tab" href="#kt_topbar_notifications_2" aria-selected="true" role="tab">Updates</a></li><li class="nav-item" role="presentation"><a class="nav-link text-white opacity-75 opacity-state-100 pb-4" data-bs-toggle="tab" href="#kt_topbar_notifications_3" aria-selected="false" tabindex="-1" role="tab">Logs</a></li></ul></div><div class="tab-content"><div class="tab-pane fade" id="kt_topbar_notifications_1" role="tabpanel"><div class="scroll-y mh-325px my-5 px-8"><div class="d-flex flex-stack py-4"><div class="d-flex align-items-center"><div class="symbol symbol-35px me-4"><span class="symbol-label bg-light-primary"> <i class="ki-duotone ki-technology-2 fs-2 text-primary"><span class="path1"></span><span class="path2"></span></i></span></div><div class="mb-0 me-2"><a href="#" class="fs-6 text-gray-800 text-hover-primary fw-bold">Project Alice</a><div class="text-gray-500 fs-7">Phase 1 development</div></div></div><span class="badge badge-light fs-8">1 hr</span></div><div class="d-flex flex-stack py-4"><div class="d-flex align-items-center"><div class="symbol symbol-35px me-4"><span class="symbol-label bg-light-danger"> <i class="ki-duotone ki-information-5 fs-2 text-danger"><span class="path1"></span><span class="path2"></span><span class="path3"></span></i></span></div><div class="mb-0 me-2"><a href="#" class="fs-6 text-gray-800 text-hover-primary fw-bold">HR Confidential</a><div class="text-gray-500 fs-7">Confidential staff documents</div></div></div><span class="badge badge-light fs-8">2 hrs</span></div><div class="d-flex flex-stack py-4"><div class="d-flex align-items-center"><div class="symbol symbol-35px me-4"><span class="symbol-label bg-light-warning"> <i class="ki-duotone ki-map001 fs-2 text-warning"><span class="path1"></span></i></span></div><div class="mb-0 me-2"><a href="#" class="fs-6 text-gray-800 text-hover-primary fw-bold">Company HR</a><div class="text-gray-500 fs-7">Corporeate staff profiles</div></div></div><span class="badge badge-light fs-8">5 hrs</span></div><div class="d-flex flex-stack py-4"><div class="d-flex align-items-center"><div class="symbol symbol-35px me-4"><span class="symbol-label bg-light-success"> <i class="ki-duotone ki-cloud-change fs-2 text-success"><span class="path1"></span><span class="path2"></span><span class="path3"></span></i></span></div><div class="mb-0 me-2"><a href="#" class="fs-6 text-gray-800 text-hover-primary fw-bold">Project Red</a><div class="text-gray-500 fs-7">New frontend admin theme</div></div></div><span class="badge badge-light fs-8">2 days</span></div><div class="d-flex flex-stack py-4"><div class="d-flex align-items-center"><div class="symbol symbol-35px me-4"><span class="symbol-label bg-light-primary"> <i class="ki-duotone ki-compass fs-2 text-primary"><span class="path1"></span><span class="path2"></span></i></span></div><div class="mb-0 me-2"><a href="#" class="fs-6 text-gray-800 text-hover-primary fw-bold">Project Breafing</a><div class="text-gray-500 fs-7">Product launch status update</div></div></div><span class="badge badge-light fs-8">21 Jan</span></div><div class="d-flex flex-stack py-4"><div class="d-flex align-items-center"><div class="symbol symbol-35px me-4"><span class="symbol-label bg-light-info"> <i class="ki-duotone ki-graph-3 fs-2 text-info"><span class="path1"></span><span class="path2"></span></i></span></div><div class="mb-0 me-2"><a href="#" class="fs-6 text-gray-800 text-hover-primary fw-bold">Banner Assets</a><div class="text-gray-500 fs-7">Collection of banner images</div></div></div><span class="badge badge-light fs-8">21 Jan</span></div><div class="d-flex flex-stack py-4"><div class="d-flex align-items-center"><div class="symbol symbol-35px me-4"><span class="symbol-label bg-light-warning"> <i class="ki-duotone ki-color-swatch fs-2 text-warning"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span><span class="path5"></span><span class="path6"></span><span class="path7"></span><span class="path8"></span><span class="path9"></span><span class="path10"></span><span class="path11"></span><span class="path12"></span><span class="path13"></span><span class="path14"></span><span class="path15"></span><span class="path16"></span><span class="path17"></span><span class="path18"></span><span class="path19"></span><span class="path20"></span><span class="path21"></span></i></span></div><div class="mb-0 me-2"><a href="#" class="fs-6 text-gray-800 text-hover-primary fw-bold">Icon Assets</a><div class="text-gray-500 fs-7">Collection of SVG icons</div></div></div><span class="badge badge-light fs-8">20 March</span></div></div><div class="py-3 text-center border-top"><a class="btn btn-color-gray-600 btn-active-color-primary" href="/crafted/pages/profile">View All <i class="ki-duotone ki-arrow-right fs-5"><span class="path1"></span><span class="path2"></span></i></a></div></div><div class="tab-pane fade show active" id="kt_topbar_notifications_2" role="tabpanel"><div class="d-flex flex-column px-9"><div class="pt-10 pb-0"><h3 class="text-gray-900 text-center fw-bold">Get Pro Access</h3><div class="text-center text-gray-600 fw-semibold pt-1">Outlines keep you honest. They stoping you from amazing poorly about drive</div><div class="text-center mt-5 mb-9"><a href="#" class="btn btn-sm btn-primary px-6" data-bs-toggle="modal" data-bs-target="#kt_modal_upgrade_plan">Upgrade</a></div></div><div class="text-center px-4"><img class="mw-100 mh-200px" alt="metronic" src="/build/media/illustrations/sketchy-1/1.png"></div></div></div><div class="tab-pane fade" id="kt_topbar_notifications_3" role="tabpanel"><div class="scroll-y mh-325px my-5 px-8"><div class="d-flex flex-stack py-4"><div class="d-flex align-items-center me-2"><span class="w-70px badge badge-light-success me-4">200 OK</span><a href="#" class="text-gray-800 text-hover-primary fw-semibold">New order</a><span class="badge badge-light fs-8">Just now</span></div></div><div class="d-flex flex-stack py-4"><div class="d-flex align-items-center me-2"><span class="w-70px badge badge-light-danger me-4">500 ERR</span><a href="#" class="text-gray-800 text-hover-primary fw-semibold">New customer</a><span class="badge badge-light fs-8">2 hrs</span></div></div><div class="d-flex flex-stack py-4"><div class="d-flex align-items-center me-2"><span class="w-70px badge badge-light-success me-4">200 OK</span><a href="#" class="text-gray-800 text-hover-primary fw-semibold">Payment process</a><span class="badge badge-light fs-8">5 hrs</span></div></div><div class="d-flex flex-stack py-4"><div class="d-flex align-items-center me-2"><span class="w-70px badge badge-light-warning me-4">300 WRN</span><a href="#" class="text-gray-800 text-hover-primary fw-semibold">Search query</a><span class="badge badge-light fs-8">2 days</span></div></div><div class="d-flex flex-stack py-4"><div class="d-flex align-items-center me-2"><span class="w-70px badge badge-light-success me-4">200 OK</span><a href="#" class="text-gray-800 text-hover-primary fw-semibold">API connection</a><span class="badge badge-light fs-8">1 week</span></div></div><div class="d-flex flex-stack py-4"><div class="d-flex align-items-center me-2"><span class="w-70px badge badge-light-success me-4">200 OK</span><a href="#" class="text-gray-800 text-hover-primary fw-semibold">Database restore</a><span class="badge badge-light fs-8">Mar 5</span></div></div><div class="d-flex flex-stack py-4"><div class="d-flex align-items-center me-2"><span class="w-70px badge badge-light-warning me-4">300 WRN</span><a href="#" class="text-gray-800 text-hover-primary fw-semibold">System update</a><span class="badge badge-light fs-8">May 15</span></div></div><div class="d-flex flex-stack py-4"><div class="d-flex align-items-center me-2"><span class="w-70px badge badge-light-warning me-4">300 WRN</span><a href="#" class="text-gray-800 text-hover-primary fw-semibold">Server OS update</a><span class="badge badge-light fs-8">Apr 3</span></div></div><div class="d-flex flex-stack py-4"><div class="d-flex align-items-center me-2"><span class="w-70px badge badge-light-warning me-4">300 WRN</span><a href="#" class="text-gray-800 text-hover-primary fw-semibold">API rollback</a><span class="badge badge-light fs-8">Jun 30</span></div></div><div class="d-flex flex-stack py-4"><div class="d-flex align-items-center me-2"><span class="w-70px badge badge-light-danger me-4">500 ERR</span><a href="#" class="text-gray-800 text-hover-primary fw-semibold">Refund process</a><span class="badge badge-light fs-8">Jul 10</span></div></div><div class="d-flex flex-stack py-4"><div class="d-flex align-items-center me-2"><span class="w-70px badge badge-light-danger me-4">500 ERR</span><a href="#" class="text-gray-800 text-hover-primary fw-semibold">Withdrawal process</a><span class="badge badge-light fs-8">Sep 10</span></div></div><div class="d-flex flex-stack py-4"><div class="d-flex align-items-center me-2"><span class="w-70px badge badge-light-danger me-4">500 ERR</span><a href="#" class="text-gray-800 text-hover-primary fw-semibold">Mail tasks</a><span class="badge badge-light fs-8">Dec 10</span></div></div></div><div class="py-3 text-center border-top"><a class="btn btn-color-gray-600 btn-active-color-primary" href="/crafted/pages/profile">View All <i class="ki-duotone ki-arrow-right fs-5"><span class="path1"></span><span class="path2"></span></i></a></div></div></div></div></div><div class="d-flex align-items-center ms-1 ms-lg-3"><div class="btn btn-icon btn-active-light-primary btn-custom position-relative btn-active-light-primary btn-custom w-30px h-30px w-md-40px h-md-40p" id="kt_drawer_chat_toggle"><i class="ki-duotone ki-message-text-2 fs-1"><span class="path1"></span><span class="path2"></span><span class="path3"></span></i><span class="bullet bullet-dot bg-success h-6px w-6px position-absolute translate-middle top-0 start-50 animation-blink"></span></div></div><div class="d-flex align-items-center ms-1 ms-lg-3"><div class="btn btn-icon btn-active-light-primary btn-custom btn-active-light-primary btn-custom w-30px h-30px w-md-40px h-md-40p" data-kt-menu-trigger="click" data-kt-menu-attach="parent" data-kt-menu-placement="bottom-end" data-kt-menu-flip="bottom"><i class="ki-duotone ki-element-11 fs-1"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span></i></div><div class="menu menu-sub menu-sub-dropdown menu-column w-250px w-lg-325px" data-kt-menu="true"><div class="d-flex flex-column flex-center bgi-no-repeat rounded-top px-9 py-10" style="background-image: url(&quot;/build/media/misc/menu-header-bg.jpg&quot;);"><h3 class="text-white fw-semibold mb-3">Quick Links</h3><span class="badge bg-primary py-2 px-3">25 pending tasks</span></div><div class="row g-0"><div class="col-6"><a href="#" class="d-flex flex-column flex-center h-100 p-6 bg-hover-light border-end border-bottom"><i class="ki-duotone ki-euro fs-3x text-primary mb-2"><span class="path1"></span><span class="path2"></span><span class="path3"></span></i><span class="fs-5 fw-semibold text-gray-800 mb-0">Accounting</span><span class="fs-7 text-gray-500">eCommerce</span></a></div><div class="col-6"><a href="#" class="d-flex flex-column flex-center h-100 p-6 bg-hover-light border-bottom"><i class="ki-duotone ki-sms fs-3x text-primary mb-2"><span class="path1"></span><span class="path2"></span></i><span class="fs-5 fw-semibold text-gray-800 mb-0">Administration</span><span class="fs-7 text-gray-500">Console</span></a></div><div class="col-6"><a href="#" class="d-flex flex-column flex-center h-100 p-6 bg-hover-light border-end"><i class="ki-duotone ki-abstract-41 fs-3x text-primary mb-2"><span class="path1"></span><span class="path2"></span></i><span class="fs-5 fw-semibold text-gray-800 mb-0">Projects</span><span class="fs-7 text-gray-500">Pending Tasks</span></a></div><div class="col-6"><a href="#" class="d-flex flex-column flex-center h-100 p-6 bg-hover-light"><i class="ki-duotone ki-briefcase fs-3x text-primary mb-2"><span class="path1"></span><span class="path2"></span></i><span class="fs-5 fw-semibold text-gray-800 mb-0">Customers</span><span class="fs-7 text-gray-500">Latest cases</span></a></div></div><div class="py-2 text-center border-top"><a class="btn btn-color-gray-600 btn-active-color-primary" href="/crafted/pages/profile">View All <i class="ki-duotone ki-arrow-right fs-5"><span class="path1"></span><span class="path2"></span></i></a></div></div></div><div class="d-flex align-items-center ms-1 ms-lg-3"><div class="btn btn-icon btn-active-light-primary btn-custom btn-active-light-primary btn-custom w-30px h-30px w-md-40px h-md-40p" data-kt-menu-trigger="click" data-kt-menu-attach="parent" data-kt-menu-placement="bottom-end" data-kt-menu-flip="bottom"><img class="w-20px h-20px rounded-1" alt="English" src="/build/media/flags/united-states.svg"></div><div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-800 menu-state-bg menu-state-primary fw-bold py-4 fs-6 w-200px" data-kt-menu="true"><div class="menu-item px-3"><div class="menu-content d-flex align-items-center px-3"><div class="symbol symbol-50px me-5"><img alt="Logo" src="/build/media/flags/united-states.svg"></div><div class="d-flex flex-column"><div class="fw-bolder d-flex align-items-center fs-5">English</div><span class="fw-bold text-muted text-hover-primary fs-7">Current Language</span></div></div></div><div class="separator my-2"></div><div class="menu-item px-5"><a href="#" class="menu-link px-5 active"><span class="symbol symbol-20px me-4"><img class="rounded-1" alt="English" src="/build/media/flags/united-states.svg"></span>English</a></div><div class="menu-item px-5"><a href="#" class="menu-link px-5"><span class="symbol symbol-20px me-4"><img class="rounded-1" alt="العربية" src="/build/media/flags/saudi-arabia.svg"></span>العربية</a></div></div></div><div class="d-flex align-items-center ms-1 ms-lg-3"><a href="#" class="btn btn-icon  btn-active-light-primary btn-custom w-30px h-30px w-md-40px h-md-40p" data-kt-menu-trigger="{default: 'click', lg: 'hover'}" data-kt-menu-attach="parent" data-kt-menu-placement="bottom-end"><i class="ki-duotone ki-night-day theme-dark-hide fs-1"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span><span class="path5"></span><span class="path6"></span><span class="path7"></span><span class="path8"></span><span class="path9"></span><span class="path10"></span></i></a><div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-title-gray-700 menu-icon-muted menu-active-bg menu-state-primary fw-semibold py-4 fs-base w-175px" data-kt-menu="true"><div class="menu-item px-3 my-0"><a href="#" class="menu-link px-3 py-2"><span class="menu-icon" data-kt-element="icon"><i class="ki-duotone ki-night-day fs-1"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span><span class="path5"></span><span class="path6"></span><span class="path7"></span><span class="path8"></span><span class="path9"></span><span class="path10"></span></i></span><span class="menu-title">Light</span></a></div><div class="menu-item px-3 my-0"><a href="#" class="menu-link px-3 py-2"><span class="menu-icon" data-kt-element="icon"><i class="ki-duotone ki-moon fs-1"><span class="path1"></span><span class="path2"></span></i></span><span class="menu-title">Dark</span></a></div><div class="menu-item px-3 my-0"><a href="#" class="menu-link px-3 py-2 active"><span class="menu-icon" data-kt-element="icon"><i class="ki-duotone ki-screen fs-1"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span></i></span><span class="menu-title">System</span></a></div></div></div><div class="d-flex align-items-center ms-1 ms-lg-3" id="kt_header_user_menu_toggle"><div class="cursor-pointer symbol symbol-30px symbol-md-40px" data-kt-menu-trigger="click" data-kt-menu-attach="parent" data-kt-menu-placement="bottom-end" data-kt-menu-flip="bottom"><img class="h-30px w-30px rounded" alt="metronic" src="/build/media/avatars/300-2.jpg"></div><div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg menu-state-primary fw-semibold py-4 fs-6 w-275px" data-kt-menu="true"><div class="menu-item px-3"><div class="menu-content d-flex align-items-center px-3"><div class="symbol symbol-50px me-5"><img alt="Logo" src="/build/media/avatars/300-2.jpg"></div><div class="d-flex flex-column"><div class="fw-bold d-flex align-items-center fs-5">Guest</div><a href="#" class="fw-semibold text-muted text-hover-primary fs-7"></a></div></div></div><div class="separator my-2"></div><div class="menu-item px-5"><a href="#" class="menu-link px-5">My Profile</a></div><div class="menu-item px-5"><a href="#" class="menu-link px-5"><span class="menu-text">My Projects</span><span class="menu-badge"><span class="badge badge-light-danger badge-circle fw-bold fs-7">3</span></span></a></div><div class="menu-item px-5" data-kt-menu-trigger="hover" data-kt-menu-placement="left-start" data-kt-menu-flip="bottom"><a href="#" class="menu-link px-5"><span class="menu-title">My Subscription</span><span class="menu-arrow"></span></a><div class="menu-sub menu-sub-dropdown w-175px py-4"><div class="menu-item px-3"><a href="#" class="menu-link px-5">Referrals</a></div><div class="menu-item px-3"><a href="#" class="menu-link px-5">Billing</a></div><div class="menu-item px-3"><a href="#" class="menu-link px-5">Payments</a></div><div class="menu-item px-3"><a href="#" class="menu-link d-flex flex-stack px-5">Statements<i class="fas fa-exclamation-circle ms-2 fs-7" data-bs-toggle="tooltip" title="View your statements"></i></a></div><div class="separator my-2"></div><div class="menu-item px-3"><div class="menu-content px-3"><label class="form-check form-switch form-check-custom form-check-solid"><input class="form-check-input w-30px h-20px" type="checkbox" value="1" checked="" name="notifications"><span class="form-check-label text-muted fs-7">Notifications</span></label></div></div></div></div><div class="menu-item px-5"><a href="#" class="menu-link px-5">My Statements</a></div><div class="separator my-2"></div><div class="menu-item px-5" data-kt-menu-trigger="hover" data-kt-menu-placement="left-start" data-kt-menu-flip="bottom"><a href="#" class="menu-link px-5"><span class="menu-title position-relative">Language<span class="fs-8 rounded bg-light px-3 py-2 position-absolute translate-middle-y top-50 end-0">English <img class="w-15px h-15px rounded-1 ms-2" alt="English" src="/build/media/flags/united-states.svg"></span></span></a><div class="menu-sub menu-sub-dropdown w-175px py-4"><div class="menu-item px-3"><a href="#" class="menu-link d-flex px-5 active"><span class="symbol symbol-20px me-4"><img class="rounded-1" alt="English" src="/build/media/flags/united-states.svg"></span>English</a></div><div class="menu-item px-3"><a href="#" class="menu-link d-flex px-5"><span class="symbol symbol-20px me-4"><img class="rounded-1" alt="العربية" src="/build/media/flags/saudi-arabia.svg"></span>العربية</a></div></div></div><div class="menu-item px-5 my-1"><a href="#" class="menu-link px-5">Account Settings</a></div><div class="menu-item px-5"><a class="menu-link px-5">Sign Out</a></div></div></div></div></div></div></div></div></div><div id="kt_content_container" class=""><div class="content flex-row-fluid" id="kt-content"><div class="toolbar py-5 py-lg-15" id="kt_toolbar"><div id="kt_toolbar_container" class="d-flex flex-stack"><div class="page-title d-flex flex-column"><h1 class="d-flex text-white fw-bold my-1 fs-3">Dashboard</h1></div><div class="d-flex align-items-center py-1"><div class="me-4"><a href="#" class="btn btn-custom btn-active-white btn-flex btn-color-white btn-active-color-white" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end"><i class="ki-duotone ki-filter fs-5 me-1"><span class="path1"></span><span class="path2"></span></i>Filter</a></div><a class="btn bg-body btn-active-color-primary" id="kt_toolbar_primary_button" data-bs-theme="light">Create</a></div></div></div><div id="kt_content_container" class=""><div class="content flex-row-fluid" id="kt-content"><div class="row g-5 g-xl-8"><div class="col-xl-4"><div class="card card-xxl-stretch mb-xl-3"><div class="card-header border-0 py-5"><h3 class="card-title align-items-start flex-column"><span class="card-label fw-bold fs-3 mb-1">Trends</span><span class="text-muted fw-semibold fs-7">Latest trends</span></h3><div class="card-toolbar"><button type="button" class="btn btn-sm btn-icon btn-color-primary btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end"><i class="ki-duotone ki-category fs-2"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span></i></button><div class="menu menu-sub menu-sub-dropdown w-250px w-md-300px" data-kt-menu="true"><div class="px-7 py-5"><div class="fs-5 text-gray-900 fw-bold">Filter Options</div></div><div class="separator border-gray-200"></div><div class="px-7 py-5"><div class="mb-10"><label class="form-label fw-semibold">Status:</label><div><select class="form-select form-select-solid" data-kt-select2="true" data-placeholder="Select option" data-allow-clear="true"><option></option><option value="1" selected="">Approved</option><option value="2">Pending</option><option value="3">In Process</option><option value="4">Rejected</option></select></div></div><div class="mb-10"><label class="form-label fw-semibold">Member Type:</label><div class="d-flex"><label class="form-check form-check-sm form-check-custom form-check-solid me-5"><input class="form-check-input" type="checkbox" value="1"><span class="form-check-label">Author</span></label><label class="form-check form-check-sm form-check-custom form-check-solid"><input class="form-check-input" type="checkbox" value="2" checked=""><span class="form-check-label">Customer</span></label></div></div><div class="mb-10"><label class="form-label fw-semibold">Notifications:</label><div class="form-check form-switch form-switch-sm form-check-custom form-check-solid"><input class="form-check-input" type="checkbox" value="" checked="" name="notifications"><label class="form-check-label">Enabled</label></div></div><div class="d-flex justify-content-end"><button type="reset" class="btn btn-sm btn-active-light-primary me-2 btn-light " data-kt-menu-dismiss="true">Reset</button><button type="submit" class="btn btn-sm btn-primary" data-kt-menu-dismiss="true">Apply</button></div></div></div></div></div><div class="card-body d-flex flex-column"><div class="mixed-widget-5-chart card-rounded-top" style="min-height: 150px;"><div id="apexchartsv4gos3icf" class="apexcharts-canvas apexchartsv4gos3icf apexcharts-theme-light" style="width: 406px; height: 150px;"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" class="apexcharts-svg" xmlns:data="ApexChartsNS" transform="translate(0, 0)" width="406" height="150"><foreignObject x="0" y="0" width="406" height="150"><style type="text/css">.apexcharts-flip-y {
+  transform: scaleY(-1) translateY(-100%);
+  transform-origin: top;
+  transform-box: fill-box;
+}
+.apexcharts-flip-x {
+  transform: scaleX(-1);
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.apexcharts-legend {
+  display: flex;
+  overflow: auto;
+  padding: 0 10px;
+}
+.apexcharts-legend.apexcharts-legend-group-horizontal {
+  flex-direction: column;
+}
+.apexcharts-legend-group {
+  display: flex;
+}
+.apexcharts-legend-group-vertical {
+  flex-direction: column-reverse;
+}
+.apexcharts-legend.apx-legend-position-bottom, .apexcharts-legend.apx-legend-position-top {
+  flex-wrap: wrap
+}
+.apexcharts-legend.apx-legend-position-right, .apexcharts-legend.apx-legend-position-left {
+  flex-direction: column;
+  bottom: 0;
+}
+.apexcharts-legend.apx-legend-position-bottom.apexcharts-align-left, .apexcharts-legend.apx-legend-position-top.apexcharts-align-left, .apexcharts-legend.apx-legend-position-right, .apexcharts-legend.apx-legend-position-left {
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+.apexcharts-legend.apx-legend-position-bottom.apexcharts-align-center, .apexcharts-legend.apx-legend-position-top.apexcharts-align-center {
+  justify-content: center;
+  align-items: center;
+}
+.apexcharts-legend.apx-legend-position-bottom.apexcharts-align-right, .apexcharts-legend.apx-legend-position-top.apexcharts-align-right {
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+.apexcharts-legend-series {
+  cursor: pointer;
+  line-height: normal;
+  display: flex;
+  align-items: center;
+}
+.apexcharts-legend-text {
+  position: relative;
+  font-size: 14px;
+}
+.apexcharts-legend-text *, .apexcharts-legend-marker * {
+  pointer-events: none;
+}
+.apexcharts-legend-marker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-right: 1px;
+}
+
+.apexcharts-legend-series.apexcharts-no-click {
+  cursor: auto;
+}
+.apexcharts-legend .apexcharts-hidden-zero-series, .apexcharts-legend .apexcharts-hidden-null-series {
+  display: none !important;
+}
+.apexcharts-inactive-legend {
+  opacity: 0.45;
+} </style></foreignObject><g class="apexcharts-datalabels-group" transform="translate(0, 0) scale(1)"></g><g class="apexcharts-datalabels-group" transform="translate(0, 0) scale(1)"></g><g class="apexcharts-yaxis" rel="0" transform="translate(-18, 0)"></g><g class="apexcharts-inner apexcharts-graphical" transform="translate(0, 1.5)"><defs><clipPath id="gridRectMaskv4gos3icf"><rect width="413" height="154" x="-3.5" y="-3.5" rx="0" ry="0" opacity="1" stroke-width="0" stroke="none" stroke-dasharray="0" fill="#fff"></rect></clipPath><clipPath id="gridRectBarMaskv4gos3icf"><rect width="413" height="154" x="-3.5" y="-3.5" rx="0" ry="0" opacity="1" stroke-width="0" stroke="none" stroke-dasharray="0" fill="#fff"></rect></clipPath><clipPath id="gridRectMarkerMaskv4gos3icf"><rect width="413" height="147" x="-3.5" y="0" rx="0" ry="0" opacity="1" stroke-width="0" stroke="none" stroke-dasharray="0" fill="#fff"></rect></clipPath><clipPath id="forecastMaskv4gos3icf"></clipPath><clipPath id="nonForecastMaskv4gos3icf"></clipPath></defs><g class="apexcharts-grid"><g class="apexcharts-gridlines-horizontal" style="display: none;"><line x1="0" y1="0" x2="406" y2="0" stroke="#e0e0e0" stroke-dasharray="0" stroke-linecap="butt" class="apexcharts-gridline"></line><line x1="0" y1="73.5" x2="406" y2="73.5" stroke="#e0e0e0" stroke-dasharray="0" stroke-linecap="butt" class="apexcharts-gridline"></line><line x1="0" y1="147" x2="406" y2="147" stroke="#e0e0e0" stroke-dasharray="0" stroke-linecap="butt" class="apexcharts-gridline"></line></g><g class="apexcharts-gridlines-vertical" style="display: none;"></g><line x1="0" y1="147" x2="406" y2="147" stroke="transparent" stroke-dasharray="0" stroke-linecap="butt"></line><line x1="0" y1="1" x2="0" y2="147" stroke="transparent" stroke-dasharray="0" stroke-linecap="butt"></line></g><g class="apexcharts-grid-borders" style="display: none;"></g><g class="apexcharts-area-series apexcharts-plot-series"><g class="apexcharts-series" zIndex="0" seriesName="NetxProfit" data:longestSeries="true" rel="1" data:realIndex="0"><path d="M0 79.15384615384615C28.419999999999998 79.15384615384615 52.78 79.15384615384615 81.2 79.15384615384615C109.62 79.15384615384615 133.98000000000002 11.307692307692292 162.4 11.307692307692292C190.82 11.307692307692292 215.18 90.46153846153845 243.6 90.46153846153845C272.02 90.46153846153845 296.38 90.46153846153845 324.8 90.46153846153845C353.22 90.46153846153845 377.58 56.53846153846153 406 56.53846153846153C406 56.53846153846153 406 56.53846153846153 406 147L0 147C0 147 0 79.15384615384615 0 79.15384615384615 " fill="rgba(223,255,234,1)" fill-opacity="1" stroke="none" stroke-opacity="1" stroke-linecap="butt" stroke-width="0" stroke-dasharray="0" class="apexcharts-area" index="0" clip-path="url(#gridRectMaskv4gos3icf)" pathTo="M 0 79.15384615384615C 28.419999999999998 79.15384615384615 52.78 79.15384615384615 81.2 79.15384615384615C 109.62 79.15384615384615 133.98000000000002 11.307692307692292 162.4 11.307692307692292C 190.82 11.307692307692292 215.18 90.46153846153845 243.6 90.46153846153845C 272.02 90.46153846153845 296.38 90.46153846153845 324.8 90.46153846153845C 353.22 90.46153846153845 377.58 56.53846153846153 406 56.53846153846153C 406 56.53846153846153 406 56.53846153846153 406 147 L 0 147z" pathFrom="M 0 147 L 0 147 L 81.2 147 L 162.4 147 L 243.6 147 L 324.8 147 L 406 147z"></path><path d="M0 79.15384615384615C28.419999999999998 79.15384615384615 52.78 79.15384615384615 81.2 79.15384615384615C109.62 79.15384615384615 133.98000000000002 11.307692307692292 162.4 11.307692307692292C190.82 11.307692307692292 215.18 90.46153846153845 243.6 90.46153846153845C272.02 90.46153846153845 296.38 90.46153846153845 324.8 90.46153846153845C353.22 90.46153846153845 377.58 56.53846153846153 406 56.53846153846153C406 56.53846153846153 406 56.53846153846153 406 56.53846153846153 " fill="none" fill-opacity="1" stroke="#17c653" stroke-opacity="1" stroke-linecap="butt" stroke-width="3" stroke-dasharray="0" class="apexcharts-area" index="0" clip-path="url(#gridRectMaskv4gos3icf)" pathTo="M 0 79.15384615384615C 28.419999999999998 79.15384615384615 52.78 79.15384615384615 81.2 79.15384615384615C 109.62 79.15384615384615 133.98000000000002 11.307692307692292 162.4 11.307692307692292C 190.82 11.307692307692292 215.18 90.46153846153845 243.6 90.46153846153845C 272.02 90.46153846153845 296.38 90.46153846153845 324.8 90.46153846153845C 353.22 90.46153846153845 377.58 56.53846153846153 406 56.53846153846153" pathFrom="M 0 147 L 0 147 L 81.2 147 L 162.4 147 L 243.6 147 L 324.8 147 L 406 147" fill-rule="evenodd"></path><g class="apexcharts-series-markers-wrap apexcharts-hidden-element-shown" data:realIndex="0"><g class="apexcharts-series-markers"><path d="M 0, 0 
+           m -0, 0 
+           a 0,0 0 1,0 0,0 
+           a 0,0 0 1,0 -0,0" fill="#dfffea" fill-opacity="1" stroke="#17c653" stroke-opacity="0.9" stroke-linecap="butt" stroke-width="3" stroke-dasharray="0" cx="0" cy="0" shape="circle" class="apexcharts-marker wmnp0f5csk no-pointer-events" default-marker-size="0"></path></g></g></g><g class="apexcharts-datalabels" data:realIndex="0"></g></g><line x1="0" y1="0" x2="406" y2="0" stroke="#b6b6b6" stroke-dasharray="0" stroke-width="1" stroke-linecap="butt" class="apexcharts-ycrosshairs"></line><line x1="0" y1="0" x2="406" y2="0" stroke="#b6b6b6" stroke-dasharray="0" stroke-width="0" stroke-linecap="butt" class="apexcharts-ycrosshairs-hidden"></line><g class="apexcharts-xaxis" transform="translate(0, 0)"><g class="apexcharts-xaxis-texts-g" transform="translate(0, -4)"></g></g><g class="apexcharts-yaxis-annotations apexcharts-hidden-element-shown"></g><g class="apexcharts-xaxis-annotations apexcharts-hidden-element-shown"></g><g class="apexcharts-point-annotations apexcharts-hidden-element-shown"></g></g></svg><div class="apexcharts-legend" style="max-height: 75px;"></div><div class="apexcharts-tooltip apexcharts-theme-light"><div class="apexcharts-tooltip-title" style="font-family: inherit; font-size: 12px;"></div><div class="apexcharts-tooltip-series-group apexcharts-tooltip-series-group-0" style="order: 1;"><span class="apexcharts-tooltip-marker" shape="circle" style="color: rgb(223, 255, 234);"></span><div class="apexcharts-tooltip-text" style="font-family: inherit; font-size: 12px;"><div class="apexcharts-tooltip-y-group"><span class="apexcharts-tooltip-text-y-label"></span><span class="apexcharts-tooltip-text-y-value"></span></div><div class="apexcharts-tooltip-goals-group"><span class="apexcharts-tooltip-text-goals-label"></span><span class="apexcharts-tooltip-text-goals-value"></span></div><div class="apexcharts-tooltip-z-group"><span class="apexcharts-tooltip-text-z-label"></span><span class="apexcharts-tooltip-text-z-value"></span></div></div></div></div><div class="apexcharts-xaxistooltip apexcharts-xaxistooltip-bottom apexcharts-theme-light"><div class="apexcharts-xaxistooltip-text" style="font-family: inherit; font-size: 12px;"></div></div><div class="apexcharts-yaxistooltip apexcharts-yaxistooltip-0 apexcharts-yaxistooltip-left apexcharts-theme-light"><div class="apexcharts-yaxistooltip-text"></div></div></div></div><div class="mt-5"><div class="d-flex flex-stack mb-5"><div class="d-flex align-items-center me-2"><div class="symbol symbol-50px me-3"><div class="symbol-label bg-light"><img alt="" class="h-50" src="/build/media/svg/brand-logos/plurk.svg"></div></div><div><a href="#" class="fs-6 text-gray-800 text-hover-primary fw-bold">Top Authors</a><div class="fs-7 text-muted fw-semibold mt-1">Ricky Hunt, Sandra Trepp</div></div></div><div class="badge badge-light fw-semibold py-4 px-3">+82$</div></div><div class="d-flex flex-stack mb-5"><div class="d-flex align-items-center me-2"><div class="symbol symbol-50px me-3"><div class="symbol-label bg-light"><img alt="" class="h-50" src="/build/media/svg/brand-logos/figma-1.svg"></div></div><div><a href="#" class="fs-6 text-gray-800 text-hover-primary fw-bold">Top Sales</a><div class="fs-7 text-muted fw-semibold mt-1">PitStop Emails</div></div></div><div class="badge badge-light fw-semibold py-4 px-3">+82$</div></div><div class="d-flex flex-stack"><div class="d-flex align-items-center me-2"><div class="symbol symbol-50px me-3"><div class="symbol-label bg-light"><img alt="" class="h-50" src="/build/media/svg/brand-logos/vimeo.svg"></div></div><div class="py-1"><a href="#" class="fs-6 text-gray-800 text-hover-primary fw-bold">Top Engagement</a><div class="fs-7 text-muted fw-semibold mt-1">KT.com</div></div></div><div class="badge badge-light fw-semibold py-4 px-3">+82$</div></div></div></div></div></div><div class="col-xl-8"><div class="row gx-5 gx-xl-8 mb-5 mb-xl-8"><div class="col-xl-3"><div class="card h-150px bgi-no-repeat bgi-size-cover card-xl-stretch" style="background-image: url(&quot;/build/media/stock/600x400/img-75.jpg&quot;);"><div class="card-body p-6"><a href="#" class="text-black text-hover-primary fw-bold fs-2" data-bs-toggle="modal" data-bs-target="#kt_modal_create_app">Properties</a></div></div></div><div class="col-xl-9"><div class="card h-150px card-xl-stretch"><div class="card-body d-flex align-items-center justify-content-between flex-wrap"><div class="me-2"><h2 class="fw-bold text-gray-800 mb-3">Create CRM Reports</h2><div class="text-muted fw-semibold fs-6">Generate the latest CRM report for company projects</div></div><a href="#" class="btn btn-primary fw-semibold" data-bs-toggle="modal" data-bs-target="#kt_modal_create_campaign">Start Now</a></div></div></div></div><div class="row gx-5 gx-xl-8 mb-5 mb-xl-8"><div class="col-xl-6"><div class="card h-175px bgi-no-repeat bgi-size-contain card-xl-stretch mb-5 mb-xl-8" style="background-color: rgb(102, 50, 89); background-position: right center; background-image: url(&quot;/build/media/svg/misc/taieri.svg&quot;);"><div class="card-body d-flex flex-column justify-content-between"><h2 class="text-white fw-bold mb-5">Create SaaS <br> Based Reports </h2><div class="m-0"><a href="#" class="btn btn-danger fw-semibold px-6 py-3" data-bs-toggle="modal" data-bs-target="#kt_modal_create_app">Create Campaign</a></div></div></div><div class="row gx-5 gx-xl-8"><div class="col-xl-6"><a href="#" class="card card-xxl-stretch bg-primary"><div class="card-body d-flex flex-column justify-content-between"><i class="ki-duotone ki-element-11 text-white fs-2hx ms-n1 flex-grow-1"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span></i><div class="d-flex flex-column"><div class="text-white fw-bold fs-1 mb-0 mt-5">790</div><div class="text-white fw-semibold fs-6">New Products</div></div></div></a></div><div class="col-xl-6"><a href="#" class="card card-xxl-stretch bg-body"><div class="card-body d-flex flex-column justify-content-between"><i class="ki-duotone ki-rocket text-success fs-2hx ms-n1 flex-grow-1"><span class="path1"></span><span class="path2"></span></i><div class="d-flex flex-column"><div class="text-gray-900 fw-bold fs-1 mb-0 mt-5">8,600</div><div class="text-muted fw-semibold fs-6">New Customers</div></div></div></a></div></div></div><div class="col-xl-6"><div class="card h-100 bgi-no-repeat bgi-size-cover card-xl-stretch mb-5 mb-xl-8" style="background-image: url(&quot;/build/media/misc/bg-2.jpg&quot;);"><div class="card-body d-flex flex-column justify-content-between"><div class="text-white fw-bold fs-2"><h2 class="fw-bold text-white mb-2">Create Reports</h2>With App</div><a href="#" class="text-warning fw-semibold">Create Report<i class="ki-duotone ki-arrow-right fs-2 text-warning"><span class="path1"></span><span class="path2"></span></i></a></div></div></div></div></div></div><div class="row gy-5 g-xl-8"><div class="col-xxl-4"><div class="card card-xl-stretch mb-xl-8"><div class="card-header border-0 py-5 bg-danger"><h3 class="card-title fw-bold text-white">Sales Statistics</h3><div class="card-toolbar"><button type="button" class="btn btn-sm btn-icon btn-color-white btn-active-white btn-active-color- border-0 me-n3" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end"><i class="ki-duotone ki-category fs-2"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span></i></button><div class="menu menu-sub menu-sub-dropdown w-250px w-md-300px" data-kt-menu="true"><div class="px-7 py-5"><div class="fs-5 text-gray-900 fw-bold">Filter Options</div></div><div class="separator border-gray-200"></div><div class="px-7 py-5"><div class="mb-10"><label class="form-label fw-semibold">Status:</label><div><select class="form-select form-select-solid" data-kt-select2="true" data-placeholder="Select option" data-allow-clear="true"><option></option><option value="1" selected="">Approved</option><option value="2">Pending</option><option value="3">In Process</option><option value="4">Rejected</option></select></div></div><div class="mb-10"><label class="form-label fw-semibold">Member Type:</label><div class="d-flex"><label class="form-check form-check-sm form-check-custom form-check-solid me-5"><input class="form-check-input" type="checkbox" value="1"><span class="form-check-label">Author</span></label><label class="form-check form-check-sm form-check-custom form-check-solid"><input class="form-check-input" type="checkbox" value="2" checked=""><span class="form-check-label">Customer</span></label></div></div><div class="mb-10"><label class="form-label fw-semibold">Notifications:</label><div class="form-check form-switch form-switch-sm form-check-custom form-check-solid"><input class="form-check-input" type="checkbox" value="" checked="" name="notifications"><label class="form-check-label">Enabled</label></div></div><div class="d-flex justify-content-end"><button type="reset" class="btn btn-sm btn-active-light-primary me-2 btn-light " data-kt-menu-dismiss="true">Reset</button><button type="submit" class="btn btn-sm btn-primary" data-kt-menu-dismiss="true">Apply</button></div></div></div></div></div><div class="card-body p-0"><div class="mixed-widget-2-chart card-rounded-bottom bg-danger" style="min-height: 200px;"><div id="apexcharts2au0y2vc" class="apexcharts-canvas apexcharts2au0y2vc apexcharts-theme-light" style="width: 464px; height: 200px;"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" class="apexcharts-svg" xmlns:data="ApexChartsNS" transform="translate(0, 0)" width="464" height="200"><foreignObject x="0" y="0" width="464" height="200"><style type="text/css">.apexcharts-flip-y {
+  transform: scaleY(-1) translateY(-100%);
+  transform-origin: top;
+  transform-box: fill-box;
+}
+.apexcharts-flip-x {
+  transform: scaleX(-1);
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.apexcharts-legend {
+  display: flex;
+  overflow: auto;
+  padding: 0 10px;
+}
+.apexcharts-legend.apexcharts-legend-group-horizontal {
+  flex-direction: column;
+}
+.apexcharts-legend-group {
+  display: flex;
+}
+.apexcharts-legend-group-vertical {
+  flex-direction: column-reverse;
+}
+.apexcharts-legend.apx-legend-position-bottom, .apexcharts-legend.apx-legend-position-top {
+  flex-wrap: wrap
+}
+.apexcharts-legend.apx-legend-position-right, .apexcharts-legend.apx-legend-position-left {
+  flex-direction: column;
+  bottom: 0;
+}
+.apexcharts-legend.apx-legend-position-bottom.apexcharts-align-left, .apexcharts-legend.apx-legend-position-top.apexcharts-align-left, .apexcharts-legend.apx-legend-position-right, .apexcharts-legend.apx-legend-position-left {
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+.apexcharts-legend.apx-legend-position-bottom.apexcharts-align-center, .apexcharts-legend.apx-legend-position-top.apexcharts-align-center {
+  justify-content: center;
+  align-items: center;
+}
+.apexcharts-legend.apx-legend-position-bottom.apexcharts-align-right, .apexcharts-legend.apx-legend-position-top.apexcharts-align-right {
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+.apexcharts-legend-series {
+  cursor: pointer;
+  line-height: normal;
+  display: flex;
+  align-items: center;
+}
+.apexcharts-legend-text {
+  position: relative;
+  font-size: 14px;
+}
+.apexcharts-legend-text *, .apexcharts-legend-marker * {
+  pointer-events: none;
+}
+.apexcharts-legend-marker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-right: 1px;
+}
+
+.apexcharts-legend-series.apexcharts-no-click {
+  cursor: auto;
+}
+.apexcharts-legend .apexcharts-hidden-zero-series, .apexcharts-legend .apexcharts-hidden-null-series {
+  display: none !important;
+}
+.apexcharts-inactive-legend {
+  opacity: 0.45;
+} </style></foreignObject><g class="apexcharts-datalabels-group" transform="translate(0, 0) scale(1)"></g><g class="apexcharts-datalabels-group" transform="translate(0, 0) scale(1)"></g><g class="apexcharts-yaxis" rel="0" transform="translate(-18, 0)"></g><g class="apexcharts-inner apexcharts-graphical" transform="translate(0, 1.5)"><defs><clipPath id="gridRectMask2au0y2vc"><rect width="471" height="204" x="-3.5" y="-3.5" rx="0" ry="0" opacity="1" stroke-width="0" stroke="none" stroke-dasharray="0" fill="#fff"></rect></clipPath><clipPath id="gridRectBarMask2au0y2vc"><rect width="471" height="204" x="-3.5" y="-3.5" rx="0" ry="0" opacity="1" stroke-width="0" stroke="none" stroke-dasharray="0" fill="#fff"></rect></clipPath><clipPath id="gridRectMarkerMask2au0y2vc"><rect width="471" height="197" x="-3.5" y="0" rx="0" ry="0" opacity="1" stroke-width="0" stroke="none" stroke-dasharray="0" fill="#fff"></rect></clipPath><clipPath id="forecastMask2au0y2vc"></clipPath><clipPath id="nonForecastMask2au0y2vc"></clipPath><filter id="SvgjsFilter1007" filterUnits="userSpaceOnUse" width="200%" height="200%" x="-50%" y="-50%"><feOffset id="SvgjsFeOffset1000" result="offset" in="SourceGraphic" dx="0" dy="5"></feOffset><feGaussianBlur id="SvgjsFeGaussianBlur1001" result="blur" in="offset" stdDeviation="3"></feGaussianBlur><feFlood id="SvgjsFeFlood1002" result="flood" in="SourceGraphic" flood-color="#cb1e46" flood-opacity="0.5"></feFlood><feComposite id="SvgjsFeComposite1003" result="shadow" in="flood" in2="blur" operator="in"></feComposite><feMerge id="SvgjsFeMerge1004" result="SvgjsFeMerge1004" in="SourceGraphic"><feMergeNode id="SvgjsFeMergeNode1005" result="SvgjsFeMergeNode1005" in="shadow"></feMergeNode><feMergeNode id="SvgjsFeMergeNode1006" result="SvgjsFeMergeNode1006" in="SourceGraphic"></feMergeNode></feMerge></filter><filter id="SvgjsFilter1015" filterUnits="userSpaceOnUse" width="200%" height="200%" x="-50%" y="-50%"><feOffset id="SvgjsFeOffset1008" result="offset" in="SourceGraphic" dx="0" dy="5"></feOffset><feGaussianBlur id="SvgjsFeGaussianBlur1009" result="blur" in="offset" stdDeviation="3"></feGaussianBlur><feFlood id="SvgjsFeFlood1010" result="flood" in="SourceGraphic" flood-color="#cb1e46" flood-opacity="0.5"></feFlood><feComposite id="SvgjsFeComposite1011" result="shadow" in="flood" in2="blur" operator="in"></feComposite><feMerge id="SvgjsFeMerge1012" result="SvgjsFeMerge1012" in="SourceGraphic"><feMergeNode id="SvgjsFeMergeNode1013" result="SvgjsFeMergeNode1013" in="shadow"></feMergeNode><feMergeNode id="SvgjsFeMergeNode1014" result="SvgjsFeMergeNode1014" in="SourceGraphic"></feMergeNode></feMerge></filter></defs><g class="apexcharts-grid"><g class="apexcharts-gridlines-horizontal" style="display: none;"><line x1="0" y1="0" x2="464" y2="0" stroke="#e0e0e0" stroke-dasharray="0" stroke-linecap="butt" class="apexcharts-gridline"></line><line x1="0" y1="49.25" x2="464" y2="49.25" stroke="#e0e0e0" stroke-dasharray="0" stroke-linecap="butt" class="apexcharts-gridline"></line><line x1="0" y1="98.5" x2="464" y2="98.5" stroke="#e0e0e0" stroke-dasharray="0" stroke-linecap="butt" class="apexcharts-gridline"></line><line x1="0" y1="147.75" x2="464" y2="147.75" stroke="#e0e0e0" stroke-dasharray="0" stroke-linecap="butt" class="apexcharts-gridline"></line><line x1="0" y1="197" x2="464" y2="197" stroke="#e0e0e0" stroke-dasharray="0" stroke-linecap="butt" class="apexcharts-gridline"></line></g><g class="apexcharts-gridlines-vertical" style="display: none;"></g><line x1="0" y1="197" x2="464" y2="197" stroke="transparent" stroke-dasharray="0" stroke-linecap="butt"></line><line x1="0" y1="1" x2="0" y2="197" stroke="transparent" stroke-dasharray="0" stroke-linecap="butt"></line></g><g class="apexcharts-grid-borders" style="display: none;"></g><g class="apexcharts-area-series apexcharts-plot-series"><g class="apexcharts-series" zIndex="0" seriesName="NetxProfit" data:longestSeries="true" rel="1" data:realIndex="0"><path d="M0 123.125C27.066666666666663 123.125 50.266666666666666 86.1875 77.33333333333333 86.1875C104.39999999999999 86.1875 127.6 118.2 154.66666666666666 118.2C181.73333333333332 118.2 204.93333333333334 24.625 232 24.625C259.06666666666666 24.625 282.26666666666665 98.5 309.3333333333333 98.5C336.4 98.5 359.6 98.5 386.6666666666667 98.5C413.73333333333335 98.5 436.93333333333334 98.5 464 98.5C464 98.5 464 98.5 464 197L0 197C0 197 0 123.125 0 123.125 " fill="transparent" fill-opacity="1" stroke="none" stroke-opacity="1" stroke-linecap="butt" stroke-width="0" stroke-dasharray="0" class="apexcharts-area" index="0" clip-path="url(#gridRectMask2au0y2vc)" filter="url(#SvgjsFilter1007)" pathTo="M 0 123.125C 27.066666666666663 123.125 50.266666666666666 86.1875 77.33333333333333 86.1875C 104.39999999999999 86.1875 127.6 118.2 154.66666666666666 118.2C 181.73333333333332 118.2 204.93333333333334 24.625 232 24.625C 259.06666666666666 24.625 282.26666666666665 98.5 309.3333333333333 98.5C 336.4 98.5 359.6 98.5 386.6666666666667 98.5C 413.73333333333335 98.5 436.93333333333334 98.5 464 98.5C 464 98.5 464 98.5 464 197 L 0 197z" pathFrom="M 0 197 L 0 197 L 77.33333333333333 197 L 154.66666666666666 197 L 232 197 L 309.3333333333333 197 L 386.6666666666667 197 L 464 197z"></path><path d="M0 123.125C27.066666666666663 123.125 50.266666666666666 86.1875 77.33333333333333 86.1875C104.39999999999999 86.1875 127.6 118.2 154.66666666666666 118.2C181.73333333333332 118.2 204.93333333333334 24.625 232 24.625C259.06666666666666 24.625 282.26666666666665 98.5 309.3333333333333 98.5C336.4 98.5 359.6 98.5 386.6666666666667 98.5C413.73333333333335 98.5 436.93333333333334 98.5 464 98.5C464 98.5 464 98.5 464 98.5 " fill="none" fill-opacity="1" stroke="#cb1e46" stroke-opacity="1" stroke-linecap="butt" stroke-width="3" stroke-dasharray="0" class="apexcharts-area" index="0" clip-path="url(#gridRectMask2au0y2vc)" filter="url(#SvgjsFilter1015)" pathTo="M 0 123.125C 27.066666666666663 123.125 50.266666666666666 86.1875 77.33333333333333 86.1875C 104.39999999999999 86.1875 127.6 118.2 154.66666666666666 118.2C 181.73333333333332 118.2 204.93333333333334 24.625 232 24.625C 259.06666666666666 24.625 282.26666666666665 98.5 309.3333333333333 98.5C 336.4 98.5 359.6 98.5 386.6666666666667 98.5C 413.73333333333335 98.5 436.93333333333334 98.5 464 98.5" pathFrom="M 0 197 L 0 197 L 77.33333333333333 197 L 154.66666666666666 197 L 232 197 L 309.3333333333333 197 L 386.6666666666667 197 L 464 197" fill-rule="evenodd"></path><g class="apexcharts-series-markers-wrap apexcharts-hidden-element-shown" data:realIndex="0"><g class="apexcharts-series-markers"><path d="M 0, 0 
+           m -0, 0 
+           a 0,0 0 1,0 0,0 
+           a 0,0 0 1,0 -0,0" fill="#f8285a" fill-opacity="1" stroke="#cb1e46" stroke-opacity="0.9" stroke-linecap="butt" stroke-width="3" stroke-dasharray="0" cx="0" cy="0" shape="circle" class="apexcharts-marker wz9k5n9b4 no-pointer-events" default-marker-size="0"></path></g></g></g><g class="apexcharts-datalabels" data:realIndex="0"></g></g><line x1="0" y1="0" x2="464" y2="0" stroke="#b6b6b6" stroke-dasharray="0" stroke-width="1" stroke-linecap="butt" class="apexcharts-ycrosshairs"></line><line x1="0" y1="0" x2="464" y2="0" stroke="#b6b6b6" stroke-dasharray="0" stroke-width="0" stroke-linecap="butt" class="apexcharts-ycrosshairs-hidden"></line><g class="apexcharts-xaxis" transform="translate(0, 0)"><g class="apexcharts-xaxis-texts-g" transform="translate(0, -4)"></g></g><g class="apexcharts-yaxis-annotations apexcharts-hidden-element-shown"></g><g class="apexcharts-xaxis-annotations apexcharts-hidden-element-shown"></g><g class="apexcharts-point-annotations apexcharts-hidden-element-shown"></g></g></svg><div class="apexcharts-legend" style="max-height: 100px;"></div><div class="apexcharts-tooltip apexcharts-theme-light"><div class="apexcharts-tooltip-title" style="font-family: inherit; font-size: 12px;"></div><div class="apexcharts-tooltip-series-group apexcharts-tooltip-series-group-0" style="order: 1;"><span class="apexcharts-tooltip-marker" shape="circle" style="color: transparent;"></span><div class="apexcharts-tooltip-text" style="font-family: inherit; font-size: 12px;"><div class="apexcharts-tooltip-y-group"><span class="apexcharts-tooltip-text-y-label"></span><span class="apexcharts-tooltip-text-y-value"></span></div><div class="apexcharts-tooltip-goals-group"><span class="apexcharts-tooltip-text-goals-label"></span><span class="apexcharts-tooltip-text-goals-value"></span></div><div class="apexcharts-tooltip-z-group"><span class="apexcharts-tooltip-text-z-label"></span><span class="apexcharts-tooltip-text-z-value"></span></div></div></div></div><div class="apexcharts-yaxistooltip apexcharts-yaxistooltip-0 apexcharts-yaxistooltip-left apexcharts-theme-light"><div class="apexcharts-yaxistooltip-text"></div></div></div></div><div class="card-p mt-n20 position-relative"><div class="row g-0"><div class="col bg-light-warning px-6 py-8 rounded-2 me-7 mb-7"><i class="ki-duotone ki-chart-simple fs-3x text-warning d-block my-2"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span></i><a href="#" class="text-warning fw-semibold fs-6">Weekly Sales</a></div><div class="col bg-light-primary px-6 py-8 rounded-2 mb-7"><i class="ki-duotone ki-plus fs-3x text-primary d-block my-2"></i><a href="#" class="text-primary fw-semibold fs-6">New Users</a></div></div><div class="row g-0"><div class="col bg-light-danger px-6 py-8 rounded-2 me-7"><i class="ki-duotone ki-abstract-26 fs-3x text-danger d-block my-2"><span class="path1"></span><span class="path2"></span></i><a href="#" class="text-danger fw-semibold fs-6 mt-2">Item Orders</a></div><div class="col bg-light-success px-6 py-8 rounded-2"><i class="ki-duotone ki-sms fs-3x text-success d-block my-2"><span class="path1"></span><span class="path2"></span></i><a href="#" class="text-success fw-semibold fs-6 mt-2">Bug Reports</a></div></div></div></div></div></div><div class="col-xxl-4"><div class="card card-xxl-stretch"><div class="card-header align-items-center border-0 mt-4"><h3 class="card-title align-items-start flex-column"><span class="fw-bold mb-2 text-gray-900">Activities</span><span class="text-muted fw-semibold fs-7">890,344 Sales</span></h3><div class="card-toolbar"><button type="button" class="btn btn-sm btn-icon btn-color-primary btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end"><i class="ki-duotone ki-category fs-2"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span></i></button><div class="menu menu-sub menu-sub-dropdown w-250px w-md-300px" data-kt-menu="true"><div class="px-7 py-5"><div class="fs-5 text-gray-900 fw-bold">Filter Options</div></div><div class="separator border-gray-200"></div><div class="px-7 py-5"><div class="mb-10"><label class="form-label fw-semibold">Status:</label><div><select class="form-select form-select-solid" data-kt-select2="true" data-placeholder="Select option" data-allow-clear="true"><option></option><option value="1" selected="">Approved</option><option value="2">Pending</option><option value="3">In Process</option><option value="4">Rejected</option></select></div></div><div class="mb-10"><label class="form-label fw-semibold">Member Type:</label><div class="d-flex"><label class="form-check form-check-sm form-check-custom form-check-solid me-5"><input class="form-check-input" type="checkbox" value="1"><span class="form-check-label">Author</span></label><label class="form-check form-check-sm form-check-custom form-check-solid"><input class="form-check-input" type="checkbox" value="2" checked=""><span class="form-check-label">Customer</span></label></div></div><div class="mb-10"><label class="form-label fw-semibold">Notifications:</label><div class="form-check form-switch form-switch-sm form-check-custom form-check-solid"><input class="form-check-input" type="checkbox" value="" checked="" name="notifications"><label class="form-check-label">Enabled</label></div></div><div class="d-flex justify-content-end"><button type="reset" class="btn btn-sm btn-active-light-primary me-2 btn-light " data-kt-menu-dismiss="true">Reset</button><button type="submit" class="btn btn-sm btn-primary" data-kt-menu-dismiss="true">Apply</button></div></div></div></div></div><div class="card-body pt-5"><div class="timeline-label"><div class="timeline-item"><div class="timeline-label fw-bold text-gray-800 fs-6">08:42</div><div class="timeline-badge"><i class="fa fa-genderless text-warning fs-1"></i></div><div class="fw-mormal timeline-content text-muted ps-3">Outlines keep you honest. And keep structure</div></div><div class="timeline-item"><div class="timeline-label fw-bold text-gray-800 fs-6">10:00</div><div class="timeline-badge"><i class="fa fa-genderless text-success fs-1"></i></div><div class="timeline-content d-flex"><span class="fw-bold text-gray-800 ps-3">AEOL meeting</span></div></div><div class="timeline-item"><div class="timeline-label fw-bold text-gray-800 fs-6">14:37</div><div class="timeline-badge"><i class="fa fa-genderless text-danger fs-1"></i></div><div class="timeline-content fw-bold text-gray-800 ps-3">Make deposit<a href="#" class="text-primary">USD 700</a>. to ESL</div></div><div class="timeline-item"><div class="timeline-label fw-bold text-gray-800 fs-6">16:50</div><div class="timeline-badge"><i class="fa fa-genderless text-primary fs-1"></i></div><div class="timeline-content fw-mormal text-muted ps-3">Indulging in poorly driving and keep structure keep great</div></div><div class="timeline-item"><div class="timeline-label fw-bold text-gray-800 fs-6">21:03</div><div class="timeline-badge"><i class="fa fa-genderless text-danger fs-1"></i></div><div class="timeline-content fw-semibold text-gray-800 ps-3">New order placed<a href="#" class="text-primary">#XF-2356</a>.</div></div><div class="timeline-item"><div class="timeline-label fw-bold text-gray-800 fs-6">16:50</div><div class="timeline-badge"><i class="fa fa-genderless text-primary fs-1"></i></div><div class="timeline-content fw-mormal text-muted ps-3">Indulging in poorly driving and keep structure keep great</div></div><div class="timeline-item"><div class="timeline-label fw-bold text-gray-800 fs-6">21:03</div><div class="timeline-badge"><i class="fa fa-genderless text-danger fs-1"></i></div><div class="timeline-content fw-semibold text-gray-800 ps-3">New order placed<a href="#" class="text-primary">#XF-2356</a>.</div></div><div class="timeline-item"><div class="timeline-label fw-bold text-gray-800 fs-6">10:30</div><div class="timeline-badge"><i class="fa fa-genderless text-success fs-1"></i></div><div class="timeline-content fw-mormal text-muted ps-3">Finance KPI Mobile app launch preparion meeting</div></div></div></div></div></div><div class="col-xxl-4"><div class="card card-xxl-stretch-50 mb-5 mb-xl-8"><div class="card-body d-flex flex-column p-0"><div class="flex-grow-1 card-p pb-0"><div class="d-flex flex-stack flex-wrap"><div class="me-2"><a href="#" class="text-gray-900 text-hover-primary fw-bold fs-3">Generate Reports</a><div class="text-muted fs-7 fw-semibold">Finance and accounting reports</div></div><div class="fw-bold fs-3 text-primary">$24,500</div></div></div><div class="mixed-widget-7-chart card-rounded-bottom" style="min-height: 150px;"><div id="apexchartsyqime3mb" class="apexcharts-canvas apexchartsyqime3mb apexcharts-theme-light" style="width: 464px; height: 150px;"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" class="apexcharts-svg" xmlns:data="ApexChartsNS" transform="translate(0, 0)" width="464" height="150"><foreignObject x="0" y="0" width="464" height="150"><style type="text/css">.apexcharts-flip-y {
+  transform: scaleY(-1) translateY(-100%);
+  transform-origin: top;
+  transform-box: fill-box;
+}
+.apexcharts-flip-x {
+  transform: scaleX(-1);
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.apexcharts-legend {
+  display: flex;
+  overflow: auto;
+  padding: 0 10px;
+}
+.apexcharts-legend.apexcharts-legend-group-horizontal {
+  flex-direction: column;
+}
+.apexcharts-legend-group {
+  display: flex;
+}
+.apexcharts-legend-group-vertical {
+  flex-direction: column-reverse;
+}
+.apexcharts-legend.apx-legend-position-bottom, .apexcharts-legend.apx-legend-position-top {
+  flex-wrap: wrap
+}
+.apexcharts-legend.apx-legend-position-right, .apexcharts-legend.apx-legend-position-left {
+  flex-direction: column;
+  bottom: 0;
+}
+.apexcharts-legend.apx-legend-position-bottom.apexcharts-align-left, .apexcharts-legend.apx-legend-position-top.apexcharts-align-left, .apexcharts-legend.apx-legend-position-right, .apexcharts-legend.apx-legend-position-left {
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+.apexcharts-legend.apx-legend-position-bottom.apexcharts-align-center, .apexcharts-legend.apx-legend-position-top.apexcharts-align-center {
+  justify-content: center;
+  align-items: center;
+}
+.apexcharts-legend.apx-legend-position-bottom.apexcharts-align-right, .apexcharts-legend.apx-legend-position-top.apexcharts-align-right {
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+.apexcharts-legend-series {
+  cursor: pointer;
+  line-height: normal;
+  display: flex;
+  align-items: center;
+}
+.apexcharts-legend-text {
+  position: relative;
+  font-size: 14px;
+}
+.apexcharts-legend-text *, .apexcharts-legend-marker * {
+  pointer-events: none;
+}
+.apexcharts-legend-marker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-right: 1px;
+}
+
+.apexcharts-legend-series.apexcharts-no-click {
+  cursor: auto;
+}
+.apexcharts-legend .apexcharts-hidden-zero-series, .apexcharts-legend .apexcharts-hidden-null-series {
+  display: none !important;
+}
+.apexcharts-inactive-legend {
+  opacity: 0.45;
+} </style></foreignObject><g class="apexcharts-datalabels-group" transform="translate(0, 0) scale(1)"></g><g class="apexcharts-datalabels-group" transform="translate(0, 0) scale(1)"></g><g class="apexcharts-yaxis" rel="0" transform="translate(-18, 0)"></g><g class="apexcharts-inner apexcharts-graphical" transform="translate(0, 1.5)"><defs><clipPath id="gridRectMaskyqime3mb"><rect width="471" height="154" x="-3.5" y="-3.5" rx="0" ry="0" opacity="1" stroke-width="0" stroke="none" stroke-dasharray="0" fill="#fff"></rect></clipPath><clipPath id="gridRectBarMaskyqime3mb"><rect width="471" height="154" x="-3.5" y="-3.5" rx="0" ry="0" opacity="1" stroke-width="0" stroke="none" stroke-dasharray="0" fill="#fff"></rect></clipPath><clipPath id="gridRectMarkerMaskyqime3mb"><rect width="471" height="147" x="-3.5" y="0" rx="0" ry="0" opacity="1" stroke-width="0" stroke="none" stroke-dasharray="0" fill="#fff"></rect></clipPath><clipPath id="forecastMaskyqime3mb"></clipPath><clipPath id="nonForecastMaskyqime3mb"></clipPath></defs><g class="apexcharts-grid"><g class="apexcharts-gridlines-horizontal" style="display: none;"><line x1="0" y1="0" x2="464" y2="0" stroke="#e0e0e0" stroke-dasharray="0" stroke-linecap="butt" class="apexcharts-gridline"></line><line x1="0" y1="49" x2="464" y2="49" stroke="#e0e0e0" stroke-dasharray="0" stroke-linecap="butt" class="apexcharts-gridline"></line><line x1="0" y1="98" x2="464" y2="98" stroke="#e0e0e0" stroke-dasharray="0" stroke-linecap="butt" class="apexcharts-gridline"></line><line x1="0" y1="147" x2="464" y2="147" stroke="#e0e0e0" stroke-dasharray="0" stroke-linecap="butt" class="apexcharts-gridline"></line></g><g class="apexcharts-gridlines-vertical" style="display: none;"></g><line x1="0" y1="147" x2="464" y2="147" stroke="transparent" stroke-dasharray="0" stroke-linecap="butt"></line><line x1="0" y1="1" x2="0" y2="147" stroke="transparent" stroke-dasharray="0" stroke-linecap="butt"></line></g><g class="apexcharts-grid-borders" style="display: none;"></g><g class="apexcharts-area-series apexcharts-plot-series"><g class="apexcharts-series" zIndex="0" seriesName="NetxProfit" data:longestSeries="true" rel="1" data:realIndex="0"><path d="M0 110.25C32.48 110.25 60.32 85.75 92.8 85.75C125.28 85.75 153.12 110.25 185.6 110.25C218.07999999999998 110.25 245.92 49 278.4 49C310.88 49 338.71999999999997 98 371.2 98C403.67999999999995 98 431.52 24.5 463.99999999999994 24.5C463.99999999999994 24.5 463.99999999999994 24.5 463.99999999999994 147L0 147C0 147 0 110.25 0 110.25 " fill="rgba(233,243,255,1)" fill-opacity="1" stroke="none" stroke-opacity="1" stroke-linecap="butt" stroke-width="0" stroke-dasharray="0" class="apexcharts-area" index="0" clip-path="url(#gridRectMaskyqime3mb)" pathTo="M 0 110.25C 32.48 110.25 60.32 85.75 92.8 85.75C 125.28 85.75 153.12 110.25 185.6 110.25C 218.07999999999998 110.25 245.92 49 278.4 49C 310.88 49 338.71999999999997 98 371.2 98C 403.67999999999995 98 431.52 24.5 463.99999999999994 24.5C 463.99999999999994 24.5 463.99999999999994 24.5 463.99999999999994 147 L 0 147z" pathFrom="M 0 147 L 0 147 L 92.8 147 L 185.6 147 L 278.4 147 L 371.2 147 L 463.99999999999994 147z"></path><path d="M0 110.25C32.48 110.25 60.32 85.75 92.8 85.75C125.28 85.75 153.12 110.25 185.6 110.25C218.07999999999998 110.25 245.92 49 278.4 49C310.88 49 338.71999999999997 98 371.2 98C403.67999999999995 98 431.52 24.5 463.99999999999994 24.5C463.99999999999994 24.5 463.99999999999994 24.5 463.99999999999994 24.5 " fill="none" fill-opacity="1" stroke="#1b84ff" stroke-opacity="1" stroke-linecap="butt" stroke-width="3" stroke-dasharray="0" class="apexcharts-area" index="0" clip-path="url(#gridRectMaskyqime3mb)" pathTo="M 0 110.25C 32.48 110.25 60.32 85.75 92.8 85.75C 125.28 85.75 153.12 110.25 185.6 110.25C 218.07999999999998 110.25 245.92 49 278.4 49C 310.88 49 338.71999999999997 98 371.2 98C 403.67999999999995 98 431.52 24.5 463.99999999999994 24.5" pathFrom="M 0 147 L 0 147 L 92.8 147 L 185.6 147 L 278.4 147 L 371.2 147 L 463.99999999999994 147" fill-rule="evenodd"></path><g class="apexcharts-series-markers-wrap apexcharts-hidden-element-shown" data:realIndex="0"><g class="apexcharts-series-markers"><path d="M 0, 0 
+           m -0, 0 
+           a 0,0 0 1,0 0,0 
+           a 0,0 0 1,0 -0,0" fill="#e9f3ff" fill-opacity="1" stroke="#1b84ff" stroke-opacity="0.9" stroke-linecap="butt" stroke-width="3" stroke-dasharray="0" cx="0" cy="0" shape="circle" class="apexcharts-marker we8uwhw4 no-pointer-events" default-marker-size="0"></path></g></g></g><g class="apexcharts-datalabels" data:realIndex="0"></g></g><line x1="0" y1="0" x2="464" y2="0" stroke="#b6b6b6" stroke-dasharray="0" stroke-width="1" stroke-linecap="butt" class="apexcharts-ycrosshairs"></line><line x1="0" y1="0" x2="464" y2="0" stroke="#b6b6b6" stroke-dasharray="0" stroke-width="0" stroke-linecap="butt" class="apexcharts-ycrosshairs-hidden"></line><g class="apexcharts-xaxis" transform="translate(0, 0)"><g class="apexcharts-xaxis-texts-g" transform="translate(0, -4)"></g></g><g class="apexcharts-yaxis-annotations apexcharts-hidden-element-shown"></g><g class="apexcharts-xaxis-annotations apexcharts-hidden-element-shown"></g><g class="apexcharts-point-annotations apexcharts-hidden-element-shown"></g></g></svg><div class="apexcharts-legend" style="max-height: 75px;"></div><div class="apexcharts-tooltip apexcharts-theme-light"><div class="apexcharts-tooltip-title" style="font-family: inherit; font-size: 12px;"></div><div class="apexcharts-tooltip-series-group apexcharts-tooltip-series-group-0" style="order: 1;"><span class="apexcharts-tooltip-marker" shape="circle" style="color: rgb(233, 243, 255);"></span><div class="apexcharts-tooltip-text" style="font-family: inherit; font-size: 12px;"><div class="apexcharts-tooltip-y-group"><span class="apexcharts-tooltip-text-y-label"></span><span class="apexcharts-tooltip-text-y-value"></span></div><div class="apexcharts-tooltip-goals-group"><span class="apexcharts-tooltip-text-goals-label"></span><span class="apexcharts-tooltip-text-goals-value"></span></div><div class="apexcharts-tooltip-z-group"><span class="apexcharts-tooltip-text-z-label"></span><span class="apexcharts-tooltip-text-z-value"></span></div></div></div></div><div class="apexcharts-yaxistooltip apexcharts-yaxistooltip-0 apexcharts-yaxistooltip-left apexcharts-theme-light"><div class="apexcharts-yaxistooltip-text"></div></div></div></div></div></div><div class="card card-xxl-stretch-50 mb-5 mb-xl-8"><div class="card-body p-0 d-flex justify-content-between flex-column overflow-hidden"><div class="d-flex flex-stack flex-wrap flex-grow-1 px-9 pt-9 pb-3"><div class="me-2"><span class="fw-bold text-gray-800 d-block fs-3">Sales</span><span class="text-gray-500 fw-semibold">Oct 8 - Oct 26 2021</span></div><div class="fw-bold fs-3 text-primary">$15,300</div></div><div class="mixed-widget-10-chart" style="min-height: 190px;"><div id="apexchartshtulnhea" class="apexcharts-canvas apexchartshtulnhea apexcharts-theme-light" style="width: 464px; height: 175px;"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" class="apexcharts-svg" xmlns:data="ApexChartsNS" transform="translate(0, 0)" width="464" height="175"><foreignObject x="0" y="0" width="464" height="175"><style type="text/css">.apexcharts-flip-y {
+  transform: scaleY(-1) translateY(-100%);
+  transform-origin: top;
+  transform-box: fill-box;
+}
+.apexcharts-flip-x {
+  transform: scaleX(-1);
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.apexcharts-legend {
+  display: flex;
+  overflow: auto;
+  padding: 0 10px;
+}
+.apexcharts-legend.apexcharts-legend-group-horizontal {
+  flex-direction: column;
+}
+.apexcharts-legend-group {
+  display: flex;
+}
+.apexcharts-legend-group-vertical {
+  flex-direction: column-reverse;
+}
+.apexcharts-legend.apx-legend-position-bottom, .apexcharts-legend.apx-legend-position-top {
+  flex-wrap: wrap
+}
+.apexcharts-legend.apx-legend-position-right, .apexcharts-legend.apx-legend-position-left {
+  flex-direction: column;
+  bottom: 0;
+}
+.apexcharts-legend.apx-legend-position-bottom.apexcharts-align-left, .apexcharts-legend.apx-legend-position-top.apexcharts-align-left, .apexcharts-legend.apx-legend-position-right, .apexcharts-legend.apx-legend-position-left {
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+.apexcharts-legend.apx-legend-position-bottom.apexcharts-align-center, .apexcharts-legend.apx-legend-position-top.apexcharts-align-center {
+  justify-content: center;
+  align-items: center;
+}
+.apexcharts-legend.apx-legend-position-bottom.apexcharts-align-right, .apexcharts-legend.apx-legend-position-top.apexcharts-align-right {
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+.apexcharts-legend-series {
+  cursor: pointer;
+  line-height: normal;
+  display: flex;
+  align-items: center;
+}
+.apexcharts-legend-text {
+  position: relative;
+  font-size: 14px;
+}
+.apexcharts-legend-text *, .apexcharts-legend-marker * {
+  pointer-events: none;
+}
+.apexcharts-legend-marker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-right: 1px;
+}
+
+.apexcharts-legend-series.apexcharts-no-click {
+  cursor: auto;
+}
+.apexcharts-legend .apexcharts-hidden-zero-series, .apexcharts-legend .apexcharts-hidden-null-series {
+  display: none !important;
+}
+.apexcharts-inactive-legend {
+  opacity: 0.45;
+} </style></foreignObject><g class="apexcharts-datalabels-group" transform="translate(0, 0) scale(1)"></g><g class="apexcharts-datalabels-group" transform="translate(0, 0) scale(1)"></g><g class="apexcharts-yaxis" rel="0" transform="translate(10.348215103149414, 0)"><g class="apexcharts-yaxis-texts-g"><text x="20" y="44" text-anchor="end" dominant-baseline="auto" font-size="12px" font-family="inherit" font-weight="400" fill="#99a1b7" class="apexcharts-text apexcharts-yaxis-label " style="font-family: inherit;"><tspan>80</tspan><title>80</title></text><text x="20" y="68.68371412038803" text-anchor="end" dominant-baseline="auto" font-size="12px" font-family="inherit" font-weight="400" fill="#99a1b7" class="apexcharts-text apexcharts-yaxis-label " style="font-family: inherit;"><tspan>60</tspan><title>60</title></text><text x="20" y="93.36742824077606" text-anchor="end" dominant-baseline="auto" font-size="12px" font-family="inherit" font-weight="400" fill="#99a1b7" class="apexcharts-text apexcharts-yaxis-label " style="font-family: inherit;"><tspan>40</tspan><title>40</title></text><text x="20" y="118.0511423611641" text-anchor="end" dominant-baseline="auto" font-size="12px" font-family="inherit" font-weight="400" fill="#99a1b7" class="apexcharts-text apexcharts-yaxis-label " style="font-family: inherit;"><tspan>20</tspan><title>20</title></text><text x="20" y="142.73485648155213" text-anchor="end" dominant-baseline="auto" font-size="12px" font-family="inherit" font-weight="400" fill="#99a1b7" class="apexcharts-text apexcharts-yaxis-label " style="font-family: inherit;"><tspan>0</tspan><title>0</title></text></g></g><g class="apexcharts-inner apexcharts-graphical" transform="translate(40.348215103149414, 40)"><defs><linearGradient x1="0" y1="0" x2="0" y2="1" id="SvgjsLinearGradient1016"><stop stop-opacity="0.4" stop-color="rgba(216,227,240,0.4)" offset="0"></stop><stop stop-opacity="0.5" stop-color="rgba(190,209,230,0.5)" offset="1"></stop><stop stop-opacity="0.5" stop-color="rgba(190,209,230,0.5)" offset="1"></stop></linearGradient><clipPath id="gridRectMaskhtulnhea"><rect width="407.8843460083008" height="104.73485648155213" x="-3" y="-3" rx="0" ry="0" opacity="1" stroke-width="0" stroke="none" stroke-dasharray="0" fill="#fff"></rect></clipPath><clipPath id="gridRectBarMaskhtulnhea"><rect width="407.8843460083008" height="104.73485648155213" x="-3" y="-3" rx="0" ry="0" opacity="1" stroke-width="0" stroke="none" stroke-dasharray="0" fill="#fff"></rect></clipPath><clipPath id="gridRectMarkerMaskhtulnhea"><rect width="407.8843460083008" height="98.73485648155213" x="-3" y="0" rx="0" ry="0" opacity="1" stroke-width="0" stroke="none" stroke-dasharray="0" fill="#fff"></rect></clipPath><clipPath id="forecastMaskhtulnhea"></clipPath><clipPath id="nonForecastMaskhtulnhea"></clipPath></defs><rect width="12.5588858127594" height="98.73485648155213" x="0" y="0" rx="0" ry="0" opacity="1" stroke-width="0" stroke="#b6b6b6" stroke-dasharray="3" fill="url(#SvgjsLinearGradient1016)" class="apexcharts-xcrosshairs" y2="98.73485648155213" filter="none" fill-opacity="0.9"></rect><g class="apexcharts-grid"><g class="apexcharts-gridlines-horizontal"><line x1="0" y1="24.683714120388032" x2="401.8843460083008" y2="24.683714120388032" stroke="#f1f1f4" stroke-dasharray="4" stroke-linecap="butt" class="apexcharts-gridline"></line><line x1="0" y1="49.367428240776064" x2="401.8843460083008" y2="49.367428240776064" stroke="#f1f1f4" stroke-dasharray="4" stroke-linecap="butt" class="apexcharts-gridline"></line><line x1="0" y1="74.0511423611641" x2="401.8843460083008" y2="74.0511423611641" stroke="#f1f1f4" stroke-dasharray="4" stroke-linecap="butt" class="apexcharts-gridline"></line></g><g class="apexcharts-gridlines-vertical"></g><line x1="0" y1="98.73485648155213" x2="401.8843460083008" y2="98.73485648155213" stroke="transparent" stroke-dasharray="0" stroke-linecap="butt"></line><line x1="0" y1="1" x2="0" y2="98.73485648155213" stroke="transparent" stroke-dasharray="0" stroke-linecap="butt"></line></g><g class="apexcharts-grid-borders"><line x1="0" y1="0" x2="401.8843460083008" y2="0" stroke="#f1f1f4" stroke-dasharray="4" stroke-linecap="butt" class="apexcharts-gridline"></line><line x1="0" y1="98.73485648155213" x2="401.8843460083008" y2="98.73485648155213" stroke="#f1f1f4" stroke-dasharray="4" stroke-linecap="butt" class="apexcharts-gridline"></line></g><g class="apexcharts-bar-series apexcharts-plot-series"><g class="apexcharts-series" rel="1" seriesName="NetxProfit" data:realIndex="0"><path d="M13.5588858127594 92.73585648155213L13.5588858127594 43.02657118058204C13.5588858127594 40.52657118058204 16.0588858127594 38.02657118058204 18.5588858127594 38.02657118058204L19.1177716255188 38.02657118058204C21.6177716255188 38.02657118058204 24.1177716255188 40.52657118058204 24.1177716255188 43.02657118058204L24.1177716255188 92.73585648155213C24.1177716255188 95.23585648155213 21.6177716255188 97.73585648155213 19.1177716255188 97.73585648155213L18.5588858127594 97.73585648155213C16.0588858127594 97.73585648155213 13.5588858127594 95.23585648155213 13.5588858127594 92.73585648155213C13.5588858127594 92.73585648155213 13.5588858127594 92.73585648155213 13.5588858127594 92.73585648155213 " fill="rgba(27,132,255,0.85)" fill-opacity="1" stroke="transparent" stroke-opacity="1" stroke-linecap="square" stroke-width="2" stroke-dasharray="0" class="apexcharts-bar-area undefined" index="0" clip-path="url(#gridRectBarMaskhtulnhea)" pathTo="M 13.5588858127594 92.73585648155213 L 13.5588858127594 43.02657118058204 C 13.5588858127594 40.52657118058204 16.0588858127594 38.02657118058204 18.5588858127594 38.02657118058204 L 19.1177716255188 38.02657118058204 C 21.6177716255188 38.02657118058204 24.1177716255188 40.52657118058204 24.1177716255188 43.02657118058204 L 24.1177716255188 92.73585648155213 C 24.1177716255188 95.23585648155213 21.6177716255188 97.73585648155213 19.1177716255188 97.73585648155213 L 18.5588858127594 97.73585648155213 C 16.0588858127594 97.73585648155213 13.5588858127594 95.23585648155213 13.5588858127594 92.73585648155213 Z " pathFrom="M 13.5588858127594 97.73585648155213 L 13.5588858127594 97.73585648155213 L 24.1177716255188 97.73585648155213 L 24.1177716255188 97.73585648155213 L 24.1177716255188 97.73585648155213 L 24.1177716255188 97.73585648155213 L 24.1177716255188 97.73585648155213 L 13.5588858127594 97.73585648155213 Z" cy="37.02557118058204" cx="61.794429063797" j="0" val="50" barHeight="61.70928530097009" barWidth="12.5588858127594"></path><path d="M63.794429063797 92.73585648155213L63.794429063797 30.684714120388037C63.794429063797 28.184714120388037 66.294429063797 25.684714120388037 68.794429063797 25.684714120388037L69.3533148765564 25.684714120388037C71.8533148765564 25.684714120388037 74.3533148765564 28.184714120388037 74.3533148765564 30.684714120388037L74.3533148765564 92.73585648155213C74.3533148765564 95.23585648155213 71.8533148765564 97.73585648155213 69.3533148765564 97.73585648155213L68.794429063797 97.73585648155213C66.294429063797 97.73585648155213 63.794429063797 95.23585648155213 63.794429063797 92.73585648155213C63.794429063797 92.73585648155213 63.794429063797 92.73585648155213 63.794429063797 92.73585648155213 " fill="rgba(27,132,255,0.85)" fill-opacity="1" stroke="transparent" stroke-opacity="1" stroke-linecap="square" stroke-width="2" stroke-dasharray="0" class="apexcharts-bar-area undefined" index="0" clip-path="url(#gridRectBarMaskhtulnhea)" pathTo="M 63.794429063797 92.73585648155213 L 63.794429063797 30.684714120388033 C 63.794429063797 28.184714120388033 66.294429063797 25.684714120388033 68.794429063797 25.684714120388033 L 69.3533148765564 25.684714120388033 C 71.8533148765564 25.684714120388033 74.3533148765564 28.184714120388033 74.3533148765564 30.684714120388033 L 74.3533148765564 92.73585648155213 C 74.3533148765564 95.23585648155213 71.8533148765564 97.73585648155213 69.3533148765564 97.73585648155213 L 68.794429063797 97.73585648155213 C 66.294429063797 97.73585648155213 63.794429063797 95.23585648155213 63.794429063797 92.73585648155213 Z " pathFrom="M 63.794429063797 97.73585648155213 L 63.794429063797 97.73585648155213 L 74.3533148765564 97.73585648155213 L 74.3533148765564 97.73585648155213 L 74.3533148765564 97.73585648155213 L 74.3533148765564 97.73585648155213 L 74.3533148765564 97.73585648155213 L 63.794429063797 97.73585648155213 Z" cy="24.683714120388032" cx="112.0299723148346" j="1" val="60" barHeight="74.0511423611641" barWidth="12.5588858127594"></path><path d="M114.0299723148346 92.73585648155213L114.0299723148346 18.342857060194007C114.0299723148346 15.842857060194007 116.5299723148346 13.34285706019402 119.0299723148346 13.34285706019402L119.588858127594 13.34285706019402C122.088858127594 13.34285706019402 124.588858127594 15.842857060194007 124.588858127594 18.342857060194007L124.588858127594 92.73585648155213C124.588858127594 95.23585648155213 122.088858127594 97.73585648155213 119.588858127594 97.73585648155213L119.0299723148346 97.73585648155213C116.5299723148346 97.73585648155213 114.0299723148346 95.23585648155213 114.0299723148346 92.73585648155213C114.0299723148346 92.73585648155213 114.0299723148346 92.73585648155213 114.0299723148346 92.73585648155213 " fill="rgba(27,132,255,0.85)" fill-opacity="1" stroke="transparent" stroke-opacity="1" stroke-linecap="square" stroke-width="2" stroke-dasharray="0" class="apexcharts-bar-area undefined" index="0" clip-path="url(#gridRectBarMaskhtulnhea)" pathTo="M 114.0299723148346 92.73585648155213 L 114.0299723148346 18.342857060194014 C 114.0299723148346 15.842857060194014 116.5299723148346 13.342857060194016 119.0299723148346 13.342857060194016 L 119.588858127594 13.342857060194016 C 122.088858127594 13.342857060194016 124.588858127594 15.842857060194014 124.588858127594 18.342857060194014 L 124.588858127594 92.73585648155213 C 124.588858127594 95.23585648155213 122.088858127594 97.73585648155213 119.588858127594 97.73585648155213 L 119.0299723148346 97.73585648155213 C 116.5299723148346 97.73585648155213 114.0299723148346 95.23585648155213 114.0299723148346 92.73585648155213 Z " pathFrom="M 114.0299723148346 97.73585648155213 L 114.0299723148346 97.73585648155213 L 124.588858127594 97.73585648155213 L 124.588858127594 97.73585648155213 L 124.588858127594 97.73585648155213 L 124.588858127594 97.73585648155213 L 124.588858127594 97.73585648155213 L 114.0299723148346 97.73585648155213 Z" cy="12.341857060194016" cx="162.2655155658722" j="2" val="70" barHeight="86.39299942135811" barWidth="12.5588858127594"></path><path d="M164.2655155658722 92.73585648155213L164.2655155658722 6.001000000000005C164.2655155658722 3.5010000000000048 166.7655155658722 1.0010000000000048 169.2655155658722 1.0010000000000048L169.8244013786316 1.0010000000000048C172.3244013786316 1.0010000000000048 174.8244013786316 3.5010000000000048 174.8244013786316 6.001000000000005L174.8244013786316 92.73585648155213C174.8244013786316 95.23585648155213 172.3244013786316 97.73585648155213 169.8244013786316 97.73585648155213L169.2655155658722 97.73585648155213C166.7655155658722 97.73585648155213 164.2655155658722 95.23585648155213 164.2655155658722 92.73585648155213C164.2655155658722 92.73585648155213 164.2655155658722 92.73585648155213 164.2655155658722 92.73585648155213 " fill="rgba(27,132,255,0.85)" fill-opacity="1" stroke="transparent" stroke-opacity="1" stroke-linecap="square" stroke-width="2" stroke-dasharray="0" class="apexcharts-bar-area undefined" index="0" clip-path="url(#gridRectBarMaskhtulnhea)" pathTo="M 164.2655155658722 92.73585648155213 L 164.2655155658722 6.0009999999999994 C 164.2655155658722 3.5009999999999994 166.7655155658722 1.001 169.2655155658722 1.001 L 169.8244013786316 1.001 C 172.3244013786316 1.001 174.8244013786316 3.501 174.8244013786316 6.0009999999999994 L 174.8244013786316 92.73585648155213 C 174.8244013786316 95.23585648155213 172.3244013786316 97.73585648155213 169.8244013786316 97.73585648155213 L 169.2655155658722 97.73585648155213 C 166.7655155658722 97.73585648155213 164.2655155658722 95.23585648155213 164.2655155658722 92.73585648155213 Z " pathFrom="M 164.2655155658722 97.73585648155213 L 164.2655155658722 97.73585648155213 L 174.8244013786316 97.73585648155213 L 174.8244013786316 97.73585648155213 L 174.8244013786316 97.73585648155213 L 174.8244013786316 97.73585648155213 L 174.8244013786316 97.73585648155213 L 164.2655155658722 97.73585648155213 Z" cy="0" cx="212.5010588169098" j="3" val="80" barHeight="98.73485648155213" barWidth="12.5588858127594"></path><path d="M214.5010588169098 92.73585648155213L214.5010588169098 30.684714120388037C214.5010588169098 28.184714120388037 217.0010588169098 25.684714120388037 219.5010588169098 25.684714120388037L220.0599446296692 25.684714120388037C222.5599446296692 25.684714120388037 225.0599446296692 28.184714120388037 225.0599446296692 30.684714120388037L225.0599446296692 92.73585648155213C225.0599446296692 95.23585648155213 222.5599446296692 97.73585648155213 220.0599446296692 97.73585648155213L219.5010588169098 97.73585648155213C217.0010588169098 97.73585648155213 214.5010588169098 95.23585648155213 214.5010588169098 92.73585648155213C214.5010588169098 92.73585648155213 214.5010588169098 92.73585648155213 214.5010588169098 92.73585648155213 " fill="rgba(27,132,255,0.85)" fill-opacity="1" stroke="transparent" stroke-opacity="1" stroke-linecap="square" stroke-width="2" stroke-dasharray="0" class="apexcharts-bar-area undefined" index="0" clip-path="url(#gridRectBarMaskhtulnhea)" pathTo="M 214.5010588169098 92.73585648155213 L 214.5010588169098 30.684714120388033 C 214.5010588169098 28.184714120388033 217.0010588169098 25.684714120388033 219.5010588169098 25.684714120388033 L 220.0599446296692 25.684714120388033 C 222.5599446296692 25.684714120388033 225.0599446296692 28.184714120388033 225.0599446296692 30.684714120388033 L 225.0599446296692 92.73585648155213 C 225.0599446296692 95.23585648155213 222.5599446296692 97.73585648155213 220.0599446296692 97.73585648155213 L 219.5010588169098 97.73585648155213 C 217.0010588169098 97.73585648155213 214.5010588169098 95.23585648155213 214.5010588169098 92.73585648155213 Z " pathFrom="M 214.5010588169098 97.73585648155213 L 214.5010588169098 97.73585648155213 L 225.0599446296692 97.73585648155213 L 225.0599446296692 97.73585648155213 L 225.0599446296692 97.73585648155213 L 225.0599446296692 97.73585648155213 L 225.0599446296692 97.73585648155213 L 214.5010588169098 97.73585648155213 Z" cy="24.683714120388032" cx="262.7366020679474" j="4" val="60" barHeight="74.0511423611641" barWidth="12.5588858127594"></path><path d="M264.7366020679474 92.73585648155213L264.7366020679474 43.02657118058204C264.7366020679474 40.52657118058204 267.2366020679474 38.02657118058204 269.7366020679474 38.02657118058204L270.2954878807068 38.02657118058204C272.7954878807068 38.02657118058204 275.2954878807068 40.52657118058204 275.2954878807068 43.02657118058204L275.2954878807068 92.73585648155213C275.2954878807068 95.23585648155213 272.7954878807068 97.73585648155213 270.2954878807068 97.73585648155213L269.7366020679474 97.73585648155213C267.2366020679474 97.73585648155213 264.7366020679474 95.23585648155213 264.7366020679474 92.73585648155213C264.7366020679474 92.73585648155213 264.7366020679474 92.73585648155213 264.7366020679474 92.73585648155213 " fill="rgba(27,132,255,0.85)" fill-opacity="1" stroke="transparent" stroke-opacity="1" stroke-linecap="square" stroke-width="2" stroke-dasharray="0" class="apexcharts-bar-area undefined" index="0" clip-path="url(#gridRectBarMaskhtulnhea)" pathTo="M 264.7366020679474 92.73585648155213 L 264.7366020679474 43.02657118058204 C 264.7366020679474 40.52657118058204 267.2366020679474 38.02657118058204 269.7366020679474 38.02657118058204 L 270.2954878807068 38.02657118058204 C 272.7954878807068 38.02657118058204 275.2954878807068 40.52657118058204 275.2954878807068 43.02657118058204 L 275.2954878807068 92.73585648155213 C 275.2954878807068 95.23585648155213 272.7954878807068 97.73585648155213 270.2954878807068 97.73585648155213 L 269.7366020679474 97.73585648155213 C 267.2366020679474 97.73585648155213 264.7366020679474 95.23585648155213 264.7366020679474 92.73585648155213 Z " pathFrom="M 264.7366020679474 97.73585648155213 L 264.7366020679474 97.73585648155213 L 275.2954878807068 97.73585648155213 L 275.2954878807068 97.73585648155213 L 275.2954878807068 97.73585648155213 L 275.2954878807068 97.73585648155213 L 275.2954878807068 97.73585648155213 L 264.7366020679474 97.73585648155213 Z" cy="37.02557118058204" cx="312.972145318985" j="5" val="50" barHeight="61.70928530097009" barWidth="12.5588858127594"></path><path d="M314.972145318985 92.73585648155213L314.972145318985 18.342857060194007C314.972145318985 15.842857060194007 317.472145318985 13.34285706019402 319.972145318985 13.34285706019402L320.5310311317444 13.34285706019402C323.0310311317444 13.34285706019402 325.5310311317444 15.842857060194007 325.5310311317444 18.342857060194007L325.5310311317444 92.73585648155213C325.5310311317444 95.23585648155213 323.0310311317444 97.73585648155213 320.5310311317444 97.73585648155213L319.972145318985 97.73585648155213C317.472145318985 97.73585648155213 314.972145318985 95.23585648155213 314.972145318985 92.73585648155213C314.972145318985 92.73585648155213 314.972145318985 92.73585648155213 314.972145318985 92.73585648155213 " fill="rgba(27,132,255,0.85)" fill-opacity="1" stroke="transparent" stroke-opacity="1" stroke-linecap="square" stroke-width="2" stroke-dasharray="0" class="apexcharts-bar-area undefined" index="0" clip-path="url(#gridRectBarMaskhtulnhea)" pathTo="M 314.972145318985 92.73585648155213 L 314.972145318985 18.342857060194014 C 314.972145318985 15.842857060194014 317.472145318985 13.342857060194016 319.972145318985 13.342857060194016 L 320.5310311317444 13.342857060194016 C 323.0310311317444 13.342857060194016 325.5310311317444 15.842857060194014 325.5310311317444 18.342857060194014 L 325.5310311317444 92.73585648155213 C 325.5310311317444 95.23585648155213 323.0310311317444 97.73585648155213 320.5310311317444 97.73585648155213 L 319.972145318985 97.73585648155213 C 317.472145318985 97.73585648155213 314.972145318985 95.23585648155213 314.972145318985 92.73585648155213 Z " pathFrom="M 314.972145318985 97.73585648155213 L 314.972145318985 97.73585648155213 L 325.5310311317444 97.73585648155213 L 325.5310311317444 97.73585648155213 L 325.5310311317444 97.73585648155213 L 325.5310311317444 97.73585648155213 L 325.5310311317444 97.73585648155213 L 314.972145318985 97.73585648155213 Z" cy="12.341857060194016" cx="363.2076885700226" j="6" val="70" barHeight="86.39299942135811" barWidth="12.5588858127594"></path><path d="M365.2076885700226 92.73585648155213L365.2076885700226 30.684714120388037C365.2076885700226 28.184714120388037 367.7076885700226 25.684714120388037 370.2076885700226 25.684714120388037L370.766574382782 25.684714120388037C373.266574382782 25.684714120388037 375.766574382782 28.184714120388037 375.766574382782 30.684714120388037L375.766574382782 92.73585648155213C375.766574382782 95.23585648155213 373.266574382782 97.73585648155213 370.766574382782 97.73585648155213L370.2076885700226 97.73585648155213C367.7076885700226 97.73585648155213 365.2076885700226 95.23585648155213 365.2076885700226 92.73585648155213C365.2076885700226 92.73585648155213 365.2076885700226 92.73585648155213 365.2076885700226 92.73585648155213 " fill="rgba(27,132,255,0.85)" fill-opacity="1" stroke="transparent" stroke-opacity="1" stroke-linecap="square" stroke-width="2" stroke-dasharray="0" class="apexcharts-bar-area undefined" index="0" clip-path="url(#gridRectBarMaskhtulnhea)" pathTo="M 365.2076885700226 92.73585648155213 L 365.2076885700226 30.684714120388033 C 365.2076885700226 28.184714120388033 367.7076885700226 25.684714120388033 370.2076885700226 25.684714120388033 L 370.766574382782 25.684714120388033 C 373.266574382782 25.684714120388033 375.766574382782 28.184714120388033 375.766574382782 30.684714120388033 L 375.766574382782 92.73585648155213 C 375.766574382782 95.23585648155213 373.266574382782 97.73585648155213 370.766574382782 97.73585648155213 L 370.2076885700226 97.73585648155213 C 367.7076885700226 97.73585648155213 365.2076885700226 95.23585648155213 365.2076885700226 92.73585648155213 Z " pathFrom="M 365.2076885700226 97.73585648155213 L 365.2076885700226 97.73585648155213 L 375.766574382782 97.73585648155213 L 375.766574382782 97.73585648155213 L 375.766574382782 97.73585648155213 L 375.766574382782 97.73585648155213 L 375.766574382782 97.73585648155213 L 365.2076885700226 97.73585648155213 Z" cy="24.683714120388032" cx="413.4432318210602" j="7" val="60" barHeight="74.0511423611641" barWidth="12.5588858127594"></path><g class="apexcharts-bar-goals-markers"><g className="apexcharts-bar-goals-groups" class="apexcharts-hidden-element-shown" clip-path="url(#gridRectMarkerMaskhtulnhea)"></g><g className="apexcharts-bar-goals-groups" class="apexcharts-hidden-element-shown" clip-path="url(#gridRectMarkerMaskhtulnhea)"></g><g className="apexcharts-bar-goals-groups" class="apexcharts-hidden-element-shown" clip-path="url(#gridRectMarkerMaskhtulnhea)"></g><g className="apexcharts-bar-goals-groups" class="apexcharts-hidden-element-shown" clip-path="url(#gridRectMarkerMaskhtulnhea)"></g><g className="apexcharts-bar-goals-groups" class="apexcharts-hidden-element-shown" clip-path="url(#gridRectMarkerMaskhtulnhea)"></g><g className="apexcharts-bar-goals-groups" class="apexcharts-hidden-element-shown" clip-path="url(#gridRectMarkerMaskhtulnhea)"></g><g className="apexcharts-bar-goals-groups" class="apexcharts-hidden-element-shown" clip-path="url(#gridRectMarkerMaskhtulnhea)"></g><g className="apexcharts-bar-goals-groups" class="apexcharts-hidden-element-shown" clip-path="url(#gridRectMarkerMaskhtulnhea)"></g></g><g class="apexcharts-bar-shadows apexcharts-hidden-element-shown"></g></g><g class="apexcharts-series" rel="2" seriesName="Revenue" data:realIndex="1"><path d="M26.1177716255188 92.73585648155213L26.1177716255188 43.02657118058204C26.1177716255188 40.52657118058204 28.6177716255188 38.02657118058204 31.1177716255188 38.02657118058204L31.6766574382782 38.02657118058204C34.1766574382782 38.02657118058204 36.6766574382782 40.52657118058204 36.6766574382782 43.02657118058204L36.6766574382782 92.73585648155213C36.6766574382782 95.23585648155213 34.1766574382782 97.73585648155213 31.6766574382782 97.73585648155213L31.1177716255188 97.73585648155213C28.6177716255188 97.73585648155213 26.1177716255188 95.23585648155213 26.1177716255188 92.73585648155213C26.1177716255188 92.73585648155213 26.1177716255188 92.73585648155213 26.1177716255188 92.73585648155213 " fill="rgba(219,223,233,0.85)" fill-opacity="1" stroke="transparent" stroke-opacity="1" stroke-linecap="square" stroke-width="2" stroke-dasharray="0" class="apexcharts-bar-area undefined" index="1" clip-path="url(#gridRectBarMaskhtulnhea)" pathTo="M 26.1177716255188 92.73585648155213 L 26.1177716255188 43.02657118058204 C 26.1177716255188 40.52657118058204 28.6177716255188 38.02657118058204 31.1177716255188 38.02657118058204 L 31.6766574382782 38.02657118058204 C 34.1766574382782 38.02657118058204 36.6766574382782 40.52657118058204 36.6766574382782 43.02657118058204 L 36.6766574382782 92.73585648155213 C 36.6766574382782 95.23585648155213 34.1766574382782 97.73585648155213 31.6766574382782 97.73585648155213 L 31.1177716255188 97.73585648155213 C 28.6177716255188 97.73585648155213 26.1177716255188 95.23585648155213 26.1177716255188 92.73585648155213 Z " pathFrom="M 26.1177716255188 97.73585648155213 L 26.1177716255188 97.73585648155213 L 36.6766574382782 97.73585648155213 L 36.6766574382782 97.73585648155213 L 36.6766574382782 97.73585648155213 L 36.6766574382782 97.73585648155213 L 36.6766574382782 97.73585648155213 L 26.1177716255188 97.73585648155213 Z" cy="37.02557118058204" cx="74.3533148765564" j="0" val="50" barHeight="61.70928530097009" barWidth="12.5588858127594"></path><path d="M76.3533148765564 92.73585648155213L76.3533148765564 30.684714120388037C76.3533148765564 28.184714120388037 78.8533148765564 25.684714120388037 81.3533148765564 25.684714120388037L81.9122006893158 25.684714120388037C84.4122006893158 25.684714120388037 86.9122006893158 28.184714120388037 86.9122006893158 30.684714120388037L86.9122006893158 92.73585648155213C86.9122006893158 95.23585648155213 84.4122006893158 97.73585648155213 81.9122006893158 97.73585648155213L81.3533148765564 97.73585648155213C78.8533148765564 97.73585648155213 76.3533148765564 95.23585648155213 76.3533148765564 92.73585648155213C76.3533148765564 92.73585648155213 76.3533148765564 92.73585648155213 76.3533148765564 92.73585648155213 " fill="rgba(219,223,233,0.85)" fill-opacity="1" stroke="transparent" stroke-opacity="1" stroke-linecap="square" stroke-width="2" stroke-dasharray="0" class="apexcharts-bar-area undefined" index="1" clip-path="url(#gridRectBarMaskhtulnhea)" pathTo="M 76.3533148765564 92.73585648155213 L 76.3533148765564 30.684714120388033 C 76.3533148765564 28.184714120388033 78.8533148765564 25.684714120388033 81.3533148765564 25.684714120388033 L 81.9122006893158 25.684714120388033 C 84.4122006893158 25.684714120388033 86.9122006893158 28.184714120388033 86.9122006893158 30.684714120388033 L 86.9122006893158 92.73585648155213 C 86.9122006893158 95.23585648155213 84.4122006893158 97.73585648155213 81.9122006893158 97.73585648155213 L 81.3533148765564 97.73585648155213 C 78.8533148765564 97.73585648155213 76.3533148765564 95.23585648155213 76.3533148765564 92.73585648155213 Z " pathFrom="M 76.3533148765564 97.73585648155213 L 76.3533148765564 97.73585648155213 L 86.9122006893158 97.73585648155213 L 86.9122006893158 97.73585648155213 L 86.9122006893158 97.73585648155213 L 86.9122006893158 97.73585648155213 L 86.9122006893158 97.73585648155213 L 76.3533148765564 97.73585648155213 Z" cy="24.683714120388032" cx="124.588858127594" j="1" val="60" barHeight="74.0511423611641" barWidth="12.5588858127594"></path><path d="M126.588858127594 92.73585648155213L126.588858127594 18.342857060194007C126.588858127594 15.842857060194007 129.088858127594 13.34285706019402 131.588858127594 13.34285706019402L132.1477439403534 13.34285706019402C134.6477439403534 13.34285706019402 137.1477439403534 15.842857060194007 137.1477439403534 18.342857060194007L137.1477439403534 92.73585648155213C137.1477439403534 95.23585648155213 134.6477439403534 97.73585648155213 132.1477439403534 97.73585648155213L131.588858127594 97.73585648155213C129.088858127594 97.73585648155213 126.588858127594 95.23585648155213 126.588858127594 92.73585648155213C126.588858127594 92.73585648155213 126.588858127594 92.73585648155213 126.588858127594 92.73585648155213 " fill="rgba(219,223,233,0.85)" fill-opacity="1" stroke="transparent" stroke-opacity="1" stroke-linecap="square" stroke-width="2" stroke-dasharray="0" class="apexcharts-bar-area undefined" index="1" clip-path="url(#gridRectBarMaskhtulnhea)" pathTo="M 126.588858127594 92.73585648155213 L 126.588858127594 18.342857060194014 C 126.588858127594 15.842857060194014 129.088858127594 13.342857060194016 131.588858127594 13.342857060194016 L 132.1477439403534 13.342857060194016 C 134.6477439403534 13.342857060194016 137.1477439403534 15.842857060194014 137.1477439403534 18.342857060194014 L 137.1477439403534 92.73585648155213 C 137.1477439403534 95.23585648155213 134.6477439403534 97.73585648155213 132.1477439403534 97.73585648155213 L 131.588858127594 97.73585648155213 C 129.088858127594 97.73585648155213 126.588858127594 95.23585648155213 126.588858127594 92.73585648155213 Z " pathFrom="M 126.588858127594 97.73585648155213 L 126.588858127594 97.73585648155213 L 137.1477439403534 97.73585648155213 L 137.1477439403534 97.73585648155213 L 137.1477439403534 97.73585648155213 L 137.1477439403534 97.73585648155213 L 137.1477439403534 97.73585648155213 L 126.588858127594 97.73585648155213 Z" cy="12.341857060194016" cx="174.8244013786316" j="2" val="70" barHeight="86.39299942135811" barWidth="12.5588858127594"></path><path d="M176.8244013786316 92.73585648155213L176.8244013786316 6.001000000000005C176.8244013786316 3.5010000000000048 179.3244013786316 1.0010000000000048 181.8244013786316 1.0010000000000048L182.383287191391 1.0010000000000048C184.883287191391 1.0010000000000048 187.383287191391 3.5010000000000048 187.383287191391 6.001000000000005L187.383287191391 92.73585648155213C187.383287191391 95.23585648155213 184.883287191391 97.73585648155213 182.383287191391 97.73585648155213L181.8244013786316 97.73585648155213C179.3244013786316 97.73585648155213 176.8244013786316 95.23585648155213 176.8244013786316 92.73585648155213C176.8244013786316 92.73585648155213 176.8244013786316 92.73585648155213 176.8244013786316 92.73585648155213 " fill="rgba(219,223,233,0.85)" fill-opacity="1" stroke="transparent" stroke-opacity="1" stroke-linecap="square" stroke-width="2" stroke-dasharray="0" class="apexcharts-bar-area undefined" index="1" clip-path="url(#gridRectBarMaskhtulnhea)" pathTo="M 176.8244013786316 92.73585648155213 L 176.8244013786316 6.0009999999999994 C 176.8244013786316 3.5009999999999994 179.3244013786316 1.001 181.8244013786316 1.001 L 182.383287191391 1.001 C 184.883287191391 1.001 187.383287191391 3.501 187.383287191391 6.0009999999999994 L 187.383287191391 92.73585648155213 C 187.383287191391 95.23585648155213 184.883287191391 97.73585648155213 182.383287191391 97.73585648155213 L 181.8244013786316 97.73585648155213 C 179.3244013786316 97.73585648155213 176.8244013786316 95.23585648155213 176.8244013786316 92.73585648155213 Z " pathFrom="M 176.8244013786316 97.73585648155213 L 176.8244013786316 97.73585648155213 L 187.383287191391 97.73585648155213 L 187.383287191391 97.73585648155213 L 187.383287191391 97.73585648155213 L 187.383287191391 97.73585648155213 L 187.383287191391 97.73585648155213 L 176.8244013786316 97.73585648155213 Z" cy="0" cx="225.0599446296692" j="3" val="80" barHeight="98.73485648155213" barWidth="12.5588858127594"></path><path d="M227.0599446296692 92.73585648155213L227.0599446296692 30.684714120388037C227.0599446296692 28.184714120388037 229.5599446296692 25.684714120388037 232.0599446296692 25.684714120388037L232.6188304424286 25.684714120388037C235.1188304424286 25.684714120388037 237.6188304424286 28.184714120388037 237.6188304424286 30.684714120388037L237.6188304424286 92.73585648155213C237.6188304424286 95.23585648155213 235.1188304424286 97.73585648155213 232.6188304424286 97.73585648155213L232.0599446296692 97.73585648155213C229.5599446296692 97.73585648155213 227.0599446296692 95.23585648155213 227.0599446296692 92.73585648155213C227.0599446296692 92.73585648155213 227.0599446296692 92.73585648155213 227.0599446296692 92.73585648155213 " fill="rgba(219,223,233,0.85)" fill-opacity="1" stroke="transparent" stroke-opacity="1" stroke-linecap="square" stroke-width="2" stroke-dasharray="0" class="apexcharts-bar-area undefined" index="1" clip-path="url(#gridRectBarMaskhtulnhea)" pathTo="M 227.0599446296692 92.73585648155213 L 227.0599446296692 30.684714120388033 C 227.0599446296692 28.184714120388033 229.5599446296692 25.684714120388033 232.0599446296692 25.684714120388033 L 232.6188304424286 25.684714120388033 C 235.1188304424286 25.684714120388033 237.6188304424286 28.184714120388033 237.6188304424286 30.684714120388033 L 237.6188304424286 92.73585648155213 C 237.6188304424286 95.23585648155213 235.1188304424286 97.73585648155213 232.6188304424286 97.73585648155213 L 232.0599446296692 97.73585648155213 C 229.5599446296692 97.73585648155213 227.0599446296692 95.23585648155213 227.0599446296692 92.73585648155213 Z " pathFrom="M 227.0599446296692 97.73585648155213 L 227.0599446296692 97.73585648155213 L 237.6188304424286 97.73585648155213 L 237.6188304424286 97.73585648155213 L 237.6188304424286 97.73585648155213 L 237.6188304424286 97.73585648155213 L 237.6188304424286 97.73585648155213 L 227.0599446296692 97.73585648155213 Z" cy="24.683714120388032" cx="275.2954878807068" j="4" val="60" barHeight="74.0511423611641" barWidth="12.5588858127594"></path><path d="M277.2954878807068 92.73585648155213L277.2954878807068 43.02657118058204C277.2954878807068 40.52657118058204 279.7954878807068 38.02657118058204 282.2954878807068 38.02657118058204L282.8543736934662 38.02657118058204C285.3543736934662 38.02657118058204 287.8543736934662 40.52657118058204 287.8543736934662 43.02657118058204L287.8543736934662 92.73585648155213C287.8543736934662 95.23585648155213 285.3543736934662 97.73585648155213 282.8543736934662 97.73585648155213L282.2954878807068 97.73585648155213C279.7954878807068 97.73585648155213 277.2954878807068 95.23585648155213 277.2954878807068 92.73585648155213C277.2954878807068 92.73585648155213 277.2954878807068 92.73585648155213 277.2954878807068 92.73585648155213 " fill="rgba(219,223,233,0.85)" fill-opacity="1" stroke="transparent" stroke-opacity="1" stroke-linecap="square" stroke-width="2" stroke-dasharray="0" class="apexcharts-bar-area undefined" index="1" clip-path="url(#gridRectBarMaskhtulnhea)" pathTo="M 277.2954878807068 92.73585648155213 L 277.2954878807068 43.02657118058204 C 277.2954878807068 40.52657118058204 279.7954878807068 38.02657118058204 282.2954878807068 38.02657118058204 L 282.8543736934662 38.02657118058204 C 285.3543736934662 38.02657118058204 287.8543736934662 40.52657118058204 287.8543736934662 43.02657118058204 L 287.8543736934662 92.73585648155213 C 287.8543736934662 95.23585648155213 285.3543736934662 97.73585648155213 282.8543736934662 97.73585648155213 L 282.2954878807068 97.73585648155213 C 279.7954878807068 97.73585648155213 277.2954878807068 95.23585648155213 277.2954878807068 92.73585648155213 Z " pathFrom="M 277.2954878807068 97.73585648155213 L 277.2954878807068 97.73585648155213 L 287.8543736934662 97.73585648155213 L 287.8543736934662 97.73585648155213 L 287.8543736934662 97.73585648155213 L 287.8543736934662 97.73585648155213 L 287.8543736934662 97.73585648155213 L 277.2954878807068 97.73585648155213 Z" cy="37.02557118058204" cx="325.5310311317444" j="5" val="50" barHeight="61.70928530097009" barWidth="12.5588858127594"></path><path d="M327.5310311317444 92.73585648155213L327.5310311317444 18.342857060194007C327.5310311317444 15.842857060194007 330.0310311317444 13.34285706019402 332.5310311317444 13.34285706019402L333.0899169445038 13.34285706019402C335.5899169445038 13.34285706019402 338.0899169445038 15.842857060194007 338.0899169445038 18.342857060194007L338.0899169445038 92.73585648155213C338.0899169445038 95.23585648155213 335.5899169445038 97.73585648155213 333.0899169445038 97.73585648155213L332.5310311317444 97.73585648155213C330.0310311317444 97.73585648155213 327.5310311317444 95.23585648155213 327.5310311317444 92.73585648155213C327.5310311317444 92.73585648155213 327.5310311317444 92.73585648155213 327.5310311317444 92.73585648155213 " fill="rgba(219,223,233,0.85)" fill-opacity="1" stroke="transparent" stroke-opacity="1" stroke-linecap="square" stroke-width="2" stroke-dasharray="0" class="apexcharts-bar-area undefined" index="1" clip-path="url(#gridRectBarMaskhtulnhea)" pathTo="M 327.5310311317444 92.73585648155213 L 327.5310311317444 18.342857060194014 C 327.5310311317444 15.842857060194014 330.0310311317444 13.342857060194016 332.5310311317444 13.342857060194016 L 333.0899169445038 13.342857060194016 C 335.5899169445038 13.342857060194016 338.0899169445038 15.842857060194014 338.0899169445038 18.342857060194014 L 338.0899169445038 92.73585648155213 C 338.0899169445038 95.23585648155213 335.5899169445038 97.73585648155213 333.0899169445038 97.73585648155213 L 332.5310311317444 97.73585648155213 C 330.0310311317444 97.73585648155213 327.5310311317444 95.23585648155213 327.5310311317444 92.73585648155213 Z " pathFrom="M 327.5310311317444 97.73585648155213 L 327.5310311317444 97.73585648155213 L 338.0899169445038 97.73585648155213 L 338.0899169445038 97.73585648155213 L 338.0899169445038 97.73585648155213 L 338.0899169445038 97.73585648155213 L 338.0899169445038 97.73585648155213 L 327.5310311317444 97.73585648155213 Z" cy="12.341857060194016" cx="375.766574382782" j="6" val="70" barHeight="86.39299942135811" barWidth="12.5588858127594"></path><path d="M377.766574382782 92.73585648155213L377.766574382782 30.684714120388037C377.766574382782 28.184714120388037 380.266574382782 25.684714120388037 382.766574382782 25.684714120388037L383.3254601955414 25.684714120388037C385.8254601955414 25.684714120388037 388.3254601955414 28.184714120388037 388.3254601955414 30.684714120388037L388.3254601955414 92.73585648155213C388.3254601955414 95.23585648155213 385.8254601955414 97.73585648155213 383.3254601955414 97.73585648155213L382.766574382782 97.73585648155213C380.266574382782 97.73585648155213 377.766574382782 95.23585648155213 377.766574382782 92.73585648155213C377.766574382782 92.73585648155213 377.766574382782 92.73585648155213 377.766574382782 92.73585648155213 " fill="rgba(219,223,233,0.85)" fill-opacity="1" stroke="transparent" stroke-opacity="1" stroke-linecap="square" stroke-width="2" stroke-dasharray="0" class="apexcharts-bar-area undefined" index="1" clip-path="url(#gridRectBarMaskhtulnhea)" pathTo="M 377.766574382782 92.73585648155213 L 377.766574382782 30.684714120388033 C 377.766574382782 28.184714120388033 380.266574382782 25.684714120388033 382.766574382782 25.684714120388033 L 383.3254601955414 25.684714120388033 C 385.8254601955414 25.684714120388033 388.3254601955414 28.184714120388033 388.3254601955414 30.684714120388033 L 388.3254601955414 92.73585648155213 C 388.3254601955414 95.23585648155213 385.8254601955414 97.73585648155213 383.3254601955414 97.73585648155213 L 382.766574382782 97.73585648155213 C 380.266574382782 97.73585648155213 377.766574382782 95.23585648155213 377.766574382782 92.73585648155213 Z " pathFrom="M 377.766574382782 97.73585648155213 L 377.766574382782 97.73585648155213 L 388.3254601955414 97.73585648155213 L 388.3254601955414 97.73585648155213 L 388.3254601955414 97.73585648155213 L 388.3254601955414 97.73585648155213 L 388.3254601955414 97.73585648155213 L 377.766574382782 97.73585648155213 Z" cy="24.683714120388032" cx="426.0021176338196" j="7" val="60" barHeight="74.0511423611641" barWidth="12.5588858127594"></path><g class="apexcharts-bar-goals-markers"><g className="apexcharts-bar-goals-groups" class="apexcharts-hidden-element-shown" clip-path="url(#gridRectMarkerMaskhtulnhea)"></g><g className="apexcharts-bar-goals-groups" class="apexcharts-hidden-element-shown" clip-path="url(#gridRectMarkerMaskhtulnhea)"></g><g className="apexcharts-bar-goals-groups" class="apexcharts-hidden-element-shown" clip-path="url(#gridRectMarkerMaskhtulnhea)"></g><g className="apexcharts-bar-goals-groups" class="apexcharts-hidden-element-shown" clip-path="url(#gridRectMarkerMaskhtulnhea)"></g><g className="apexcharts-bar-goals-groups" class="apexcharts-hidden-element-shown" clip-path="url(#gridRectMarkerMaskhtulnhea)"></g><g className="apexcharts-bar-goals-groups" class="apexcharts-hidden-element-shown" clip-path="url(#gridRectMarkerMaskhtulnhea)"></g><g className="apexcharts-bar-goals-groups" class="apexcharts-hidden-element-shown" clip-path="url(#gridRectMarkerMaskhtulnhea)"></g><g className="apexcharts-bar-goals-groups" class="apexcharts-hidden-element-shown" clip-path="url(#gridRectMarkerMaskhtulnhea)"></g></g><g class="apexcharts-bar-shadows apexcharts-hidden-element-shown"></g></g><g class="apexcharts-datalabels apexcharts-hidden-element-shown" data:realIndex="0"></g><g class="apexcharts-datalabels apexcharts-hidden-element-shown" data:realIndex="1"></g></g><line x1="0" y1="0" x2="401.8843460083008" y2="0" stroke="#b6b6b6" stroke-dasharray="0" stroke-width="1" stroke-linecap="butt" class="apexcharts-ycrosshairs"></line><line x1="0" y1="0" x2="401.8843460083008" y2="0" stroke="#b6b6b6" stroke-dasharray="0" stroke-width="0" stroke-linecap="butt" class="apexcharts-ycrosshairs-hidden"></line><g class="apexcharts-xaxis" transform="translate(0, 0)"><g class="apexcharts-xaxis-texts-g" transform="translate(0, -4)"><text x="25.1177716255188" y="126.73485648155213" text-anchor="middle" dominant-baseline="auto" font-size="12px" font-family="inherit" font-weight="400" fill="#99a1b7" class="apexcharts-text apexcharts-xaxis-label " style="font-family: inherit;"><tspan>Feb</tspan><title>Feb</title></text><text x="75.3533148765564" y="126.73485648155213" text-anchor="middle" dominant-baseline="auto" font-size="12px" font-family="inherit" font-weight="400" fill="#99a1b7" class="apexcharts-text apexcharts-xaxis-label " style="font-family: inherit;"><tspan>Mar</tspan><title>Mar</title></text><text x="125.588858127594" y="126.73485648155213" text-anchor="middle" dominant-baseline="auto" font-size="12px" font-family="inherit" font-weight="400" fill="#99a1b7" class="apexcharts-text apexcharts-xaxis-label " style="font-family: inherit;"><tspan>Apr</tspan><title>Apr</title></text><text x="175.8244013786316" y="126.73485648155213" text-anchor="middle" dominant-baseline="auto" font-size="12px" font-family="inherit" font-weight="400" fill="#99a1b7" class="apexcharts-text apexcharts-xaxis-label " style="font-family: inherit;"><tspan>May</tspan><title>May</title></text><text x="226.0599446296692" y="126.73485648155213" text-anchor="middle" dominant-baseline="auto" font-size="12px" font-family="inherit" font-weight="400" fill="#99a1b7" class="apexcharts-text apexcharts-xaxis-label " style="font-family: inherit;"><tspan>Jun</tspan><title>Jun</title></text><text x="276.2954878807068" y="126.73485648155213" text-anchor="middle" dominant-baseline="auto" font-size="12px" font-family="inherit" font-weight="400" fill="#99a1b7" class="apexcharts-text apexcharts-xaxis-label " style="font-family: inherit;"><tspan>Jul</tspan><title>Jul</title></text><text x="326.5310311317444" y="126.73485648155213" text-anchor="middle" dominant-baseline="auto" font-size="12px" font-family="inherit" font-weight="400" fill="#99a1b7" class="apexcharts-text apexcharts-xaxis-label " style="font-family: inherit;"><tspan>Aug</tspan><title>Aug</title></text><text x="376.766574382782" y="126.73485648155213" text-anchor="middle" dominant-baseline="auto" font-size="12px" font-family="inherit" font-weight="400" fill="#99a1b7" class="apexcharts-text apexcharts-xaxis-label " style="font-family: inherit;"><tspan>Sep</tspan><title>Sep</title></text></g></g><g class="apexcharts-yaxis-annotations apexcharts-hidden-element-shown"></g><g class="apexcharts-xaxis-annotations apexcharts-hidden-element-shown"></g><g class="apexcharts-point-annotations apexcharts-hidden-element-shown"></g></g></svg><div class="apexcharts-legend" style="max-height: 87.5px;"></div><div class="apexcharts-tooltip apexcharts-theme-light"><div class="apexcharts-tooltip-title" style="font-family: inherit; font-size: 12px;"></div><div class="apexcharts-tooltip-series-group apexcharts-tooltip-series-group-0" style="order: 1;"><span class="apexcharts-tooltip-marker" shape="circle" style="color: rgb(27, 132, 255);"></span><div class="apexcharts-tooltip-text" style="font-family: inherit; font-size: 12px;"><div class="apexcharts-tooltip-y-group"><span class="apexcharts-tooltip-text-y-label"></span><span class="apexcharts-tooltip-text-y-value"></span></div><div class="apexcharts-tooltip-goals-group"><span class="apexcharts-tooltip-text-goals-label"></span><span class="apexcharts-tooltip-text-goals-value"></span></div><div class="apexcharts-tooltip-z-group"><span class="apexcharts-tooltip-text-z-label"></span><span class="apexcharts-tooltip-text-z-value"></span></div></div></div><div class="apexcharts-tooltip-series-group apexcharts-tooltip-series-group-1" style="order: 2;"><span class="apexcharts-tooltip-marker" shape="circle" style="color: rgb(219, 223, 233);"></span><div class="apexcharts-tooltip-text" style="font-family: inherit; font-size: 12px;"><div class="apexcharts-tooltip-y-group"><span class="apexcharts-tooltip-text-y-label"></span><span class="apexcharts-tooltip-text-y-value"></span></div><div class="apexcharts-tooltip-goals-group"><span class="apexcharts-tooltip-text-goals-label"></span><span class="apexcharts-tooltip-text-goals-value"></span></div><div class="apexcharts-tooltip-z-group"><span class="apexcharts-tooltip-text-z-label"></span><span class="apexcharts-tooltip-text-z-value"></span></div></div></div></div><div class="apexcharts-yaxistooltip apexcharts-yaxistooltip-0 apexcharts-yaxistooltip-left apexcharts-theme-light"><div class="apexcharts-yaxistooltip-text"></div></div></div></div></div></div></div></div><div class="row gy-5 gx-xl-8"><div class="col-xxl-4"><div class="card card-xxl-stretch mb-xl-3"><div class="card-header border-0"><h3 class="card-title fw-bold text-gray-900">Todo</h3><div class="card-toolbar"><button type="button" class="btn btn-sm btn-icon btn-color-primary btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end"><i class="ki-duotone ki-category fs-2"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span></i></button><div class="menu menu-sub menu-sub-dropdown w-250px w-md-300px" data-kt-menu="true"><div class="px-7 py-5"><div class="fs-5 text-gray-900 fw-bold">Filter Options</div></div><div class="separator border-gray-200"></div><div class="px-7 py-5"><div class="mb-10"><label class="form-label fw-semibold">Status:</label><div><select class="form-select form-select-solid" data-kt-select2="true" data-placeholder="Select option" data-allow-clear="true"><option></option><option value="1" selected="">Approved</option><option value="2">Pending</option><option value="3">In Process</option><option value="4">Rejected</option></select></div></div><div class="mb-10"><label class="form-label fw-semibold">Member Type:</label><div class="d-flex"><label class="form-check form-check-sm form-check-custom form-check-solid me-5"><input class="form-check-input" type="checkbox" value="1"><span class="form-check-label">Author</span></label><label class="form-check form-check-sm form-check-custom form-check-solid"><input class="form-check-input" type="checkbox" value="2" checked=""><span class="form-check-label">Customer</span></label></div></div><div class="mb-10"><label class="form-label fw-semibold">Notifications:</label><div class="form-check form-switch form-switch-sm form-check-custom form-check-solid"><input class="form-check-input" type="checkbox" value="" checked="" name="notifications"><label class="form-check-label">Enabled</label></div></div><div class="d-flex justify-content-end"><button type="reset" class="btn btn-sm btn-active-light-primary me-2 btn-light " data-kt-menu-dismiss="true">Reset</button><button type="submit" class="btn btn-sm btn-primary" data-kt-menu-dismiss="true">Apply</button></div></div></div></div></div><div class="card-body pt-2"><div class="d-flex align-items-center mb-8"><span class="bullet bullet-vertical h-40px bg-success"></span><div class="form-check form-check-custom form-check-solid mx-5"><input class="form-check-input" type="checkbox" value=""></div><div class="flex-grow-1"><a href="#" class="text-gray-800 text-hover-primary fw-bold fs-6">Create FireStone Logo</a><span class="text-muted fw-semibold d-block">Due in 2 Days</span></div><span class="badge badge-light-success fs-8 fw-bold">New</span></div><div class="d-flex align-items-center mb-8"><span class="bullet bullet-vertical h-40px bg-primary"></span><div class="form-check form-check-custom form-check-solid mx-5"><input class="form-check-input" type="checkbox" value=""></div><div class="flex-grow-1"><a href="#" class="text-gray-800 text-hover-primary fw-bold fs-6">Stakeholder Meeting</a><span class="text-muted fw-semibold d-block">Due in 3 Days</span></div><span class="badge badge-light-primary fs-8 fw-bold">New</span></div><div class="d-flex align-items-center mb-8"><span class="bullet bullet-vertical h-40px bg-warning"></span><div class="form-check form-check-custom form-check-solid mx-5"><input class="form-check-input" type="checkbox" value=""></div><div class="flex-grow-1"><a href="#" class="text-gray-800 text-hover-primary fw-bold fs-6">Scoping &amp; Estimations</a><span class="text-muted fw-semibold d-block">Due in 5 Days</span></div><span class="badge badge-light-warning fs-8 fw-bold">New</span></div><div class="d-flex align-items-center mb-8"><span class="bullet bullet-vertical h-40px bg-primary"></span><div class="form-check form-check-custom form-check-solid mx-5"><input class="form-check-input" type="checkbox" value=""></div><div class="flex-grow-1"><a href="#" class="text-gray-800 text-hover-primary fw-bold fs-6">KPI App Showcase</a><span class="text-muted fw-semibold d-block">Due in 2 Days</span></div><span class="badge badge-light-primary fs-8 fw-bold">New</span></div><div class="d-flex align-items-center mb-8"><span class="bullet bullet-vertical h-40px bg-danger"></span><div class="form-check form-check-custom form-check-solid mx-5"><input class="form-check-input" type="checkbox" value=""></div><div class="flex-grow-1"><a href="#" class="text-gray-800 text-hover-primary fw-bold fs-6">Project Meeting</a><span class="text-muted fw-semibold d-block">Due in 12 Days</span></div><span class="badge badge-light-danger fs-8 fw-bold">New</span></div><div class="d-flex align-items-center"><span class="bullet bullet-vertical h-40px bg-success"></span><div class="form-check form-check-custom form-check-solid mx-5"><input class="form-check-input" type="checkbox" value=""></div><div class="flex-grow-1"><a href="#" class="text-gray-800 text-hover-primary fw-bold fs-6">Customers Update</a><span class="text-muted fw-semibold d-block">Due in 1 week</span></div><span class="badge badge-light-success fs-8 fw-bold">New</span></div></div></div></div><div class="col-xl-8"><div class="card card-xxl-stretch mb-5 mb-xl-8"><div class="card-header border-0 pt-5"><h3 class="card-title align-items-start flex-column"><span class="card-label fw-bold fs-3 mb-1">Members Statistics</span><span class="text-muted mt-1 fw-semibold fs-7">Over 500 members</span></h3><div class="card-toolbar" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-trigger="hover" title="Click to add a user"><a href="#" class="btn btn-sm btn-light-primary"><i class="ki-duotone ki-plus fs-3"></i>New Member</a></div></div><div class="card-body py-3"><div class="table-responsive"><table class="table table-row-dashed table-row-gray-300 align-middle gs-0 gy-4"><thead><tr class="fw-bold text-muted"><th class="w-25px"><div class="form-check form-check-sm form-check-custom form-check-solid"><input class="form-check-input" data-kt-check="true" data-kt-check-target=".widget-9-check" type="checkbox" value="1"></div></th><th class="min-w-150px">Authors</th><th class="min-w-140px">Company</th><th class="min-w-120px">Progress</th><th class="min-w-100px text-end">Actions</th></tr></thead><tbody><tr><td><div class="form-check form-check-sm form-check-custom form-check-solid"><input class="form-check-input widget-9-check" type="checkbox" value="1"></div></td><td><div class="d-flex align-items-center"><div class="symbol symbol-45px me-5"><img alt="" src="/build/media/avatars/300-14.jpg"></div><div class="d-flex justify-content-start flex-column"><a href="#" class="text-gray-900 fw-bold text-hover-primary fs-6">Ana Simmons</a><span class="text-muted fw-semibold text-muted d-block fs-7">HTML, JS, ReactJS</span></div></div></td><td><a href="#" class="text-gray-900 fw-bold text-hover-primary d-block fs-6">Intertico</a><span class="text-muted fw-semibold text-muted d-block fs-7">Web, UI/UX Design</span></td><td class="text-end"><div class="d-flex flex-column w-100 me-2"><div class="d-flex flex-stack mb-2"><span class="text-muted me-2 fs-7 fw-semibold">50%</span></div><div class="progress h-6px w-100"><div class="progress-bar bg-primary" role="progressbar" style="width: 50%;"></div></div></div></td><td><div class="d-flex justify-content-end flex-shrink-0"><a href="#" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1"><i class="ki-duotone ki-switch fs-3"><span class="path1"></span><span class="path2"></span></i></a><a href="#" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1"><i class="ki-duotone ki-pencil fs-3"><span class="path1"></span><span class="path2"></span></i></a><a href="#" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm"><i class="ki-duotone ki-trash fs-3"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span><span class="path5"></span></i></a></div></td></tr><tr><td><div class="form-check form-check-sm form-check-custom form-check-solid"><input class="form-check-input widget-9-check" type="checkbox" value="1"></div></td><td><div class="d-flex align-items-center"><div class="symbol symbol-45px me-5"><img alt="" src="/build/media/avatars/300-2.jpg"></div><div class="d-flex justify-content-start flex-column"><a href="#" class="text-gray-900 fw-bold text-hover-primary fs-6">Jessie Clarcson</a><span class="text-muted fw-semibold text-muted d-block fs-7">C#, ASP.NET, MS SQL</span></div></div></td><td><a href="#" class="text-gray-900 fw-bold text-hover-primary d-block fs-6">Agoda</a><span class="text-muted fw-semibold text-muted d-block fs-7">Houses &amp; Hotels</span></td><td class="text-end"><div class="d-flex flex-column w-100 me-2"><div class="d-flex flex-stack mb-2"><span class="text-muted me-2 fs-7 fw-semibold">70%</span></div><div class="progress h-6px w-100"><div class="progress-bar bg-danger" role="progressbar" style="width: 70%;"></div></div></div></td><td><div class="d-flex justify-content-end flex-shrink-0"><a href="#" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1"><i class="ki-duotone ki-switch fs-3"><span class="path1"></span><span class="path2"></span></i></a><a href="#" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1"><i class="ki-duotone ki-pencil fs-3"><span class="path1"></span><span class="path2"></span></i></a><a href="#" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm"><i class="ki-duotone ki-trash fs-3"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span><span class="path5"></span></i></a></div></td></tr><tr><td><div class="form-check form-check-sm form-check-custom form-check-solid"><input class="form-check-input widget-9-check" type="checkbox" value="1"></div></td><td><div class="d-flex align-items-center"><div class="symbol symbol-45px me-5"><img alt="" src="/build/media/avatars/300-5.jpg"></div><div class="d-flex justify-content-start flex-column"><a href="#" class="text-gray-900 fw-bold text-hover-primary fs-6">Lebron Wayde</a><span class="text-muted fw-semibold text-muted d-block fs-7">PHP, Laravel, VueJS</span></div></div></td><td><a href="#" class="text-gray-900 fw-bold text-hover-primary d-block fs-6">RoadGee</a><span class="text-muted fw-semibold text-muted d-block fs-7">Transportation</span></td><td class="text-end"><div class="d-flex flex-column w-100 me-2"><div class="d-flex flex-stack mb-2"><span class="text-muted me-2 fs-7 fw-semibold">60%</span></div><div class="progress h-6px w-100"><div class="progress-bar bg-success" role="progressbar" style="width: 60%;"></div></div></div></td><td><div class="d-flex justify-content-end flex-shrink-0"><a href="#" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1"><i class="ki-duotone ki-switch fs-3"><span class="path1"></span><span class="path2"></span></i></a><a href="#" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1"><i class="ki-duotone ki-pencil fs-3"><span class="path1"></span><span class="path2"></span></i></a><a href="#" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm"><i class="ki-duotone ki-trash fs-3"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span><span class="path5"></span></i></a></div></td></tr><tr><td><div class="form-check form-check-sm form-check-custom form-check-solid"><input class="form-check-input widget-9-check" type="checkbox" value="1"></div></td><td><div class="d-flex align-items-center"><div class="symbol symbol-45px me-5"><img alt="" src="/build/media/avatars/300-20.jpg"></div><div class="d-flex justify-content-start flex-column"><a href="#" class="text-gray-900 fw-bold text-hover-primary fs-6">Natali Goodwin</a><span class="text-muted fw-semibold text-muted d-block fs-7">Python, PostgreSQL, ReactJS</span></div></div></td><td><a href="#" class="text-gray-900 fw-bold text-hover-primary d-block fs-6">The Hill</a><span class="text-muted fw-semibold text-muted d-block fs-7">Insurance</span></td><td class="text-end"><div class="d-flex flex-column w-100 me-2"><div class="d-flex flex-stack mb-2"><span class="text-muted me-2 fs-7 fw-semibold">50%</span></div><div class="progress h-6px w-100"><div class="progress-bar bg-warning" role="progressbar" style="width: 50%;"></div></div></div></td><td><div class="d-flex justify-content-end flex-shrink-0"><a href="#" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1"><i class="ki-duotone ki-switch fs-3"><span class="path1"></span><span class="path2"></span></i></a><a href="#" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1"><i class="ki-duotone ki-pencil fs-3"><span class="path1"></span><span class="path2"></span></i></a><a href="#" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm"><i class="ki-duotone ki-trash fs-3"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span><span class="path5"></span></i></a></div></td></tr><tr><td><div class="form-check form-check-sm form-check-custom form-check-solid"><input class="form-check-input widget-9-check" type="checkbox" value="1"></div></td><td><div class="d-flex align-items-center"><div class="symbol symbol-45px me-5"><img alt="" src="/build/media/avatars/300-23.jpg"></div><div class="d-flex justify-content-start flex-column"><a href="#" class="text-gray-900 fw-bold text-hover-primary fs-6">Kevin Leonard</a><span class="text-muted fw-semibold text-muted d-block fs-7">HTML, JS, ReactJS</span></div></div></td><td><a href="#" class="text-gray-900 fw-bold text-hover-primary d-block fs-6">RoadGee</a><span class="text-muted fw-semibold text-muted d-block fs-7">Art Director</span></td><td class="text-end"><div class="d-flex flex-column w-100 me-2"><div class="d-flex flex-stack mb-2"><span class="text-muted me-2 fs-7 fw-semibold">90%</span></div><div class="progress h-6px w-100"><div class="progress-bar bg-info" role="progressbar" style="width: 90%;"></div></div></div></td><td><div class="d-flex justify-content-end flex-shrink-0"><a href="#" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1"><i class="ki-duotone ki-switch fs-3"><span class="path1"></span><span class="path2"></span></i></a><a href="#" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1"><i class="ki-duotone ki-pencil fs-3"><span class="path1"></span><span class="path2"></span></i></a><a href="#" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm"><i class="ki-duotone ki-trash fs-3"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span><span class="path5"></span></i></a></div></td></tr></tbody></table></div></div></div></div></div><div class="row gy-5 g-xl-8"><div class="col-xl-4"><div class="card card-xl-stretch mb-xl-8"><div class="card-header border-0"><h3 class="card-title fw-bold text-gray-900">Authors</h3><div class="card-toolbar"><button type="button" class="btn btn-sm btn-icon btn-color-primary btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end"><i class="ki-duotone ki-category fs-2"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span></i></button><div class="menu menu-sub menu-sub-dropdown w-250px w-md-300px" data-kt-menu="true"><div class="px-7 py-5"><div class="fs-5 text-gray-900 fw-bold">Filter Options</div></div><div class="separator border-gray-200"></div><div class="px-7 py-5"><div class="mb-10"><label class="form-label fw-semibold">Status:</label><div><select class="form-select form-select-solid" data-kt-select2="true" data-placeholder="Select option" data-allow-clear="true"><option></option><option value="1" selected="">Approved</option><option value="2">Pending</option><option value="3">In Process</option><option value="4">Rejected</option></select></div></div><div class="mb-10"><label class="form-label fw-semibold">Member Type:</label><div class="d-flex"><label class="form-check form-check-sm form-check-custom form-check-solid me-5"><input class="form-check-input" type="checkbox" value="1"><span class="form-check-label">Author</span></label><label class="form-check form-check-sm form-check-custom form-check-solid"><input class="form-check-input" type="checkbox" value="2" checked=""><span class="form-check-label">Customer</span></label></div></div><div class="mb-10"><label class="form-label fw-semibold">Notifications:</label><div class="form-check form-switch form-switch-sm form-check-custom form-check-solid"><input class="form-check-input" type="checkbox" value="" checked="" name="notifications"><label class="form-check-label">Enabled</label></div></div><div class="d-flex justify-content-end"><button type="reset" class="btn btn-sm btn-active-light-primary me-2 btn-light " data-kt-menu-dismiss="true">Reset</button><button type="submit" class="btn btn-sm btn-primary" data-kt-menu-dismiss="true">Apply</button></div></div></div></div></div><div class="card-body pt-2"><div class="d-flex align-items-center mb-7"><div class="symbol symbol-50px me-5"><img class="" alt="" src="/build/media/avatars/300-6.jpg"></div><div class="flex-grow-1"><a href="#" class="text-gray-900 fw-bold text-hover-primary fs-6">Emma Smith</a><span class="text-muted d-block fw-semibold">Project Manager</span></div></div><div class="d-flex align-items-center mb-7"><div class="symbol symbol-50px me-5"><img class="" alt="" src="/build/media/avatars/300-5.jpg"></div><div class="flex-grow-1"><a href="#" class="text-gray-900 fw-bold text-hover-primary fs-6">Sean Bean</a><span class="text-muted d-block fw-semibold">PHP, SQLite, Artisan CLI</span></div></div><div class="d-flex align-items-center mb-7"><div class="symbol symbol-50px me-5"><img class="" alt="" src="/build/media/avatars/300-11.jpg"></div><div class="flex-grow-1"><a href="#" class="text-gray-900 fw-bold text-hover-primary fs-6">Brian Cox</a><span class="text-muted d-block fw-semibold">PHP, SQLite, Artisan CLI</span></div></div><div class="d-flex align-items-center mb-7"><div class="symbol symbol-50px me-5"><img class="" alt="" src="/build/media/avatars/300-9.jpg"></div><div class="flex-grow-1"><a href="#" class="text-gray-900 fw-bold text-hover-primary fs-6">Francis Mitcham</a><span class="text-muted d-block fw-semibold">PHP, SQLite, Artisan CLI</span></div></div><div class="d-flex align-items-center"><div class="symbol symbol-50px me-5"><img class="" alt="" src="/build/media/avatars/300-23.jpg"></div><div class="flex-grow-1"><a href="#" class="text-gray-900 fw-bold text-hover-primary fs-6">Dan Wilson</a><span class="text-muted d-block fw-semibold">PHP, SQLite, Artisan CLI</span></div></div></div></div></div><div class="col-xl-4"><div class="card card-xl-stretch mb-5 mb-xl-8"><div class="card-header border-0"><h3 class="card-title fw-bold text-gray-900">Notifications</h3><div class="card-toolbar"><button type="button" class="btn btn-sm btn-icon btn-color-primary btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end"><i class="ki-duotone ki-category fs-2"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span></i></button><div class="menu menu-sub menu-sub-dropdown w-250px w-md-300px" data-kt-menu="true"><div class="px-7 py-5"><div class="fs-5 text-gray-900 fw-bold">Filter Options</div></div><div class="separator border-gray-200"></div><div class="px-7 py-5"><div class="mb-10"><label class="form-label fw-semibold">Status:</label><div><select class="form-select form-select-solid" data-kt-select2="true" data-placeholder="Select option" data-allow-clear="true"><option></option><option value="1" selected="">Approved</option><option value="2">Pending</option><option value="3">In Process</option><option value="4">Rejected</option></select></div></div><div class="mb-10"><label class="form-label fw-semibold">Member Type:</label><div class="d-flex"><label class="form-check form-check-sm form-check-custom form-check-solid me-5"><input class="form-check-input" type="checkbox" value="1"><span class="form-check-label">Author</span></label><label class="form-check form-check-sm form-check-custom form-check-solid"><input class="form-check-input" type="checkbox" value="2" checked=""><span class="form-check-label">Customer</span></label></div></div><div class="mb-10"><label class="form-label fw-semibold">Notifications:</label><div class="form-check form-switch form-switch-sm form-check-custom form-check-solid"><input class="form-check-input" type="checkbox" value="" checked="" name="notifications"><label class="form-check-label">Enabled</label></div></div><div class="d-flex justify-content-end"><button type="reset" class="btn btn-sm btn-active-light-primary me-2 btn-light " data-kt-menu-dismiss="true">Reset</button><button type="submit" class="btn btn-sm btn-primary" data-kt-menu-dismiss="true">Apply</button></div></div></div></div></div><div class="card-body pt-0"><div class="d-flex align-items-center bg-light-warning rounded p-5 mb-7"><span class=" text-warning me-5"><i class="ki-duotone ki-abstract-26 text-warning fs-1 me-5"><span class="path1"></span><span class="path2"></span></i></span><div class="flex-grow-1 me-2"><a href="#" class="fw-bold text-gray-800 text-hover-primary fs-6">Group lunch celebration</a><span class="text-muted fw-semibold d-block">Due in 2 Days</span></div><span class="fw-bold text-warning py-1">+28%</span></div><div class="d-flex align-items-center bg-light-success rounded p-5 mb-7"><span class=" text-success me-5"><i class="ki-duotone ki-abstract-26 text-success fs-1 me-5"><span class="path1"></span><span class="path2"></span></i></span><div class="flex-grow-1 me-2"><a href="#" class="fw-bold text-gray-800 text-hover-primary fs-6">Navigation optimization</a><span class="text-muted fw-semibold d-block">Due in 2 Days</span></div><span class="fw-bold text-success py-1">+50%</span></div><div class="d-flex align-items-center bg-light-danger rounded p-5 mb-7"><span class=" text-danger me-5"><i class="ki-duotone ki-abstract-26 text-danger fs-1 me-5"><span class="path1"></span><span class="path2"></span></i></span><div class="flex-grow-1 me-2"><a href="#" class="fw-bold text-gray-800 text-hover-primary fs-6">Rebrand strategy planning</a><span class="text-muted fw-semibold d-block">Due in 5 Days</span></div><span class="fw-bold text-danger py-1">-27%</span></div><div class="d-flex align-items-center bg-light-info rounded p-5"><span class=" text-info me-5"><i class="ki-duotone ki-abstract-26 text-info fs-1 me-5"><span class="path1"></span><span class="path2"></span></i></span><div class="flex-grow-1 me-2"><a href="#" class="fw-bold text-gray-800 text-hover-primary fs-6">Product goals strategy</a><span class="text-muted fw-semibold d-block">Due in 7 Days</span></div><span class="fw-bold text-info py-1">+8%</span></div></div></div></div><div class="col-xl-4"><div class="card card-xl-stretch mb-xl-8"><div class="card-header border-0 pt-5"><h3 class="card-title align-items-start flex-column"><span class="card-label fw-bold text-gray-900">Trends</span><span class="text-muted mt-1 fw-semibold fs-7">Latest tech trends</span></h3><div class="card-toolbar"><button type="button" class="btn btn-sm btn-icon btn-color-primary btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" data-kt-menu-flip="top-end"><i class="ki-duotone ki-category fs-2"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span></i></button><div class="menu menu-sub menu-sub-dropdown w-250px w-md-300px" data-kt-menu="true"><div class="px-7 py-5"><div class="fs-5 text-gray-900 fw-bold">Filter Options</div></div><div class="separator border-gray-200"></div><div class="px-7 py-5"><div class="mb-10"><label class="form-label fw-semibold">Status:</label><div><select class="form-select form-select-solid" data-kt-select2="true" data-placeholder="Select option" data-allow-clear="true"><option></option><option value="1" selected="">Approved</option><option value="2">Pending</option><option value="3">In Process</option><option value="4">Rejected</option></select></div></div><div class="mb-10"><label class="form-label fw-semibold">Member Type:</label><div class="d-flex"><label class="form-check form-check-sm form-check-custom form-check-solid me-5"><input class="form-check-input" type="checkbox" value="1"><span class="form-check-label">Author</span></label><label class="form-check form-check-sm form-check-custom form-check-solid"><input class="form-check-input" type="checkbox" value="2" checked=""><span class="form-check-label">Customer</span></label></div></div><div class="mb-10"><label class="form-label fw-semibold">Notifications:</label><div class="form-check form-switch form-switch-sm form-check-custom form-check-solid"><input class="form-check-input" type="checkbox" value="" checked="" name="notifications"><label class="form-check-label">Enabled</label></div></div><div class="d-flex justify-content-end"><button type="reset" class="btn btn-sm btn-active-light-primary me-2 btn-light " data-kt-menu-dismiss="true">Reset</button><button type="submit" class="btn btn-sm btn-primary" data-kt-menu-dismiss="true">Apply</button></div></div></div></div></div><div class="card-body pt-5"><div class="d-flex align-items-sm-center mb-7"><div class="symbol symbol-50px me-5"><span class="symbol-label"><img class="h-50 align-self-center" alt="" src="/build/media/svg/brand-logos/plurk.svg"></span></div><div class="d-flex align-items-center flex-row-fluid flex-wrap"><div class="flex-grow-1 me-2"><a href="#" class="text-gray-800 text-hover-primary fs-6 fw-bold">Top Authors</a><span class="text-muted fw-semibold d-block fs-7">Mark, Rowling, Esther</span></div><span class="badge badge-light fw-bold my-2">+82$</span></div></div><div class="d-flex align-items-sm-center mb-7"><div class="symbol symbol-50px me-5"><span class="symbol-label"><img class="h-50 align-self-center" alt="" src="/build/media/svg/brand-logos/telegram.svg"></span></div><div class="d-flex align-items-center flex-row-fluid flex-wrap"><div class="flex-grow-1 me-2"><a href="#" class="text-gray-800 text-hover-primary fs-6 fw-bold">Popular Authors</a><span class="text-muted fw-semibold d-block fs-7">Randy, Steve, Mike</span></div><span class="badge badge-light fw-bold my-2">+280$</span></div></div><div class="d-flex align-items-sm-center mb-7"><div class="symbol symbol-50px me-5"><span class="symbol-label"><img class="h-50 align-self-center" alt="" src="/build/media/svg/brand-logos/vimeo.svg"></span></div><div class="d-flex align-items-center flex-row-fluid flex-wrap"><div class="flex-grow-1 me-2"><a href="#" class="text-gray-800 text-hover-primary fs-6 fw-bold">New Users</a><span class="text-muted fw-semibold d-block fs-7">John, Pat, Jimmy</span></div><span class="badge badge-light fw-bold my-2">+4500$</span></div></div><div class="d-flex align-items-sm-center mb-7"><div class="symbol symbol-50px me-5"><span class="symbol-label"><img class="h-50 align-self-center" alt="" src="/build/media/svg/brand-logos/bebo.svg"></span></div><div class="d-flex align-items-center flex-row-fluid flex-wrap"><div class="flex-grow-1 me-2"><a href="#" class="text-gray-800 text-hover-primary fs-6 fw-bold">Active Customers</a><span class="text-muted fw-semibold d-block fs-7">Mark, Rowling, Esther</span></div><span class="badge badge-light fw-bold my-2">+4500$</span></div></div><div class="d-flex align-items-sm-center mb-7"><div class="symbol symbol-50px me-5"><span class="symbol-label"><img class="h-50 align-self-center" alt="" src="/build/media/svg/brand-logos/kickstarter.svg"></span></div><div class="d-flex align-items-center flex-row-fluid flex-wrap"><div class="flex-grow-1 me-2"><a href="#" class="text-gray-800 text-hover-primary fs-6 fw-bold">Bestseller Theme</a><span class="text-muted fw-semibold d-block fs-7">Disco, Retro, Sports</span></div><span class="badge badge-light fw-bold my-2">+4500$</span></div></div></div></div></div></div></div></div></div></div><div class="footer py-4 d-flex flex-lg-column" id="kt_footer"><div class=" d-flex flex-column flex-md-row align-items-center justify-content-between"><div class="text-gray-900 order-2 order-md-1"><span class="text-muted fw-semibold me-2">2025 ©</span><a href="#" class="text-gray-800 text-hover-primary">Keenthemes</a></div><ul class="menu menu-gray-600 menu-hover-primary fw-semibold order-1"><li class="menu-item"><a href="#" class="menu-link ps-0 pe-2">About</a></li><li class="menu-item"><a href="#" class="menu-link pe-0 pe-2">Contact</a></li><li class="menu-item"><a href="#" class="menu-link pe-0">Purchase</a></li></ul></div></div></div></div><div id="kt_scrolltop" class="scrolltop" data-kt-scrolltop="true"><i class="ki-duotone ki-arrow-up"><span class="path1"></span><span class="path2"></span></i></div></div>    <script defer="" src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;7c23514d69774505a821b59b14954440&quot;,&quot;r&quot;:1,&quot;server_timing&quot;:{&quot;name&quot;:{&quot;cfCacheStatus&quot;:true,&quot;cfEdge&quot;:true,&quot;cfExtPri&quot;:true,&quot;cfL4&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfSpeedBrain&quot;:true},&quot;location_startswith&quot;:null}}" crossorigin="anonymous"></script>
+
+
+</body></html>

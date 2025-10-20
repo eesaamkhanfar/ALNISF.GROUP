@@ -14,7 +14,7 @@ use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
 |--------------------------------------------------------------------------
 |
 | Here you can register the tenant routes for your application.
-| These routes are loaded by the TenantRouteServiceProvider.
+| These routes are loaded by the TenancyServiceProvider.
 |
 | Feel free to customize them however you want. Good luck!
 |

@@ -1,6 +1,5 @@
 import React from 'react'
-import {Link} from 'react-router-dom'
-import {useLocation} from 'react-router'
+import {Link, usePage} from '@inertiajs/react'
 import clsx from 'clsx'
 import {checkIsActive, KTIcon} from '../../../helpers'
 
@@ -21,7 +20,7 @@ const MenuItem: React.FC<Props> = ({
   hasArrow = false,
   hasBullet = false,
 }) => {
-  const {pathname} = useLocation()
+  const { url: pathname } = usePage()
 
   return (
     <div className='menu-item me-lg-1'>
@@ -29,7 +28,7 @@ const MenuItem: React.FC<Props> = ({
         className={clsx('menu-link py-3', {
           active: checkIsActive(pathname, to),
         })}
-        to={to}
+        href={to}
       >
         {hasBullet && (
           <span className='menu-bullet'>

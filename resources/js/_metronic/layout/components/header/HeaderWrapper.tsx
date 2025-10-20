@@ -1,8 +1,8 @@
 
 import clsx from 'clsx'
 import React from 'react'
-import {Link} from 'react-router-dom'
-import {KTIcon, toAbsoluteUrl} from '../../../helpers'
+import {Link} from '@inertiajs/react'
+import {KTIcon} from '../../../helpers'
 import {useLayout} from '../../core'
 import {Header} from './Header'
 import {DefaultTitle} from './page-title/DefaultTitle'
@@ -48,16 +48,16 @@ export function HeaderWrapper() {
         </div>
 
         <div className='header-logo me-5 me-md-10 flex-grow-1 flex-lg-grow-0'>
-          <Link to='/'>
+          <Link href='/'>
             <img
               alt='Logo'
-              src={toAbsoluteUrl('media/logos/demo2.png')}
-              className='logo-default h-25px'
+              src='/logo.svg'
+              className='logo-default h-35px'
             />
             <img
               alt='Logo'
-              src={toAbsoluteUrl('media/logos/demo2-sticky.png')}
-              className='logo-sticky h-25px'
+              src='/logo.svg'
+              className='logo-sticky h-35px'
             />
           </Link>
         </div>

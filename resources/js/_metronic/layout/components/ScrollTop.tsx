@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react'
-import {useLocation} from 'react-router-dom'
+import {usePage} from '@inertiajs/react'
 import {
   DrawerComponent,
   ScrollTopComponent,
@@ -9,7 +9,7 @@ import {
 import {KTIcon} from '../../helpers'
 
 export function ScrollTop() {
-  const {pathname} = useLocation()
+  const { url: pathname } = usePage()
   const [initialized, setInintialized] = useState(false)
 
   const pluginsReinitialization = () => {

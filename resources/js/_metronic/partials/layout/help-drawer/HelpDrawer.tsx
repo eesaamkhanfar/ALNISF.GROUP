@@ -1,7 +1,7 @@
 
 
 import React from 'react'
-import {Link} from 'react-router-dom'
+import {Link} from '@inertiajs/react'
 import {KTIcon} from '../../../helpers'
 
 const HelpDrawer = () => {
@@ -156,7 +156,7 @@ const HelpDrawer = () => {
                 <div className='d-flex flex-column me-2 me-lg-5'>
                   {/* begin::Title */}
                   <Link
-                    to='/builder'
+                    href='/builder'
                     className='text-gray-900 text-hover-primary fw-bold fs-6 fs-lg-4 mb-1'
                   >
                     Layout Builder

@@ -1,7 +1,7 @@
 import { Head, useForm } from '@inertiajs/react';
 import { FormEventHandler } from 'react';
 import { useIntl } from 'react-intl';
-import { LanguageSwitcher } from '@/components/LanguageSwitcher';
+import { StandaloneLanguageSwitcher } from '@/components/StandaloneLanguageSwitcher';
 
 export default function Login() {
     const intl = useIntl();
@@ -65,7 +65,7 @@ export default function Login() {
 
                                 {/* Language Switcher */}
                                 <div className="d-flex justify-content-end mb-10 mb-lg-5">
-                                    <LanguageSwitcher />
+                                    <StandaloneLanguageSwitcher />
                                 </div>
 
                                 {/* Form Card */}

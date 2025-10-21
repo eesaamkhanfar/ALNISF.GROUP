@@ -6,7 +6,15 @@
       "Bash(mysql -u root -p15ef0c2222da8989 -e \"SHOW DATABASES LIKE ''sql_alnisf_group_%'';\")",
       "Bash(php artisan:*)",
       "Bash(npm run build:*)",
-      "Bash(mysql:*)"
+      "Bash(mysql:*)",
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:spatie.be)",
+      "Bash(composer dump-autoload:*)",
+      "Bash(find:*)",
+      "Bash(cat:*)",
+      "Bash(tee:*)",
+      "Read(//tmp/**)"
     ],
     "deny": [],
     "ask": []

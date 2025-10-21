@@ -1,10 +1,11 @@
-import { useMemo } from 'react';
+import { useMemo, useEffect } from 'react';
 import { useReactTable, getCoreRowModel, ColumnDef } from '@tanstack/react-table';
 import { useIntl } from 'react-intl';
 import { Link, router } from '@inertiajs/react';
 import { KTCard, KTCardBody, KTIcon } from '@/_metronic/helpers';
 import * as companyRoutes from '@/routes/super-admin/companies';
 import { exportToCSV, exportToExcel, exportToPDF } from '@/utils/export';
+import { MenuComponent } from '@/_metronic/assets/ts/components';
 
 interface Domain {
     id: number;
@@ -53,6 +54,11 @@ export const CompaniesTable: React.FC<Props> = ({
     onDelete,
 }) => {
     const intl = useIntl();
+
+    // Initialize Metronic dropdown menus
+    useEffect(() => {
+        MenuComponent.reinitialization();
+    }, [companies]);
 
     const columns = useMemo<ColumnDef<Company>[]>(
         () => [

@@ -40,6 +40,25 @@ class CompanyController extends Controller
 
         $companies = $query->paginate(15)->withQueryString();
 
+        // Transform translatable fields to current locale values for frontend
+        $companies->getCollection()->transform(function ($company) {
+            return [
+                'id' => $company->id,
+                'name' => $company->getTranslation('name', app()->getLocale()),
+                'email' => $company->email,
+                'phone' => $company->phone,
+                'address' => $company->getTranslation('address', app()->getLocale()),
+                'is_active' => $company->is_active,
+                'trial_ends_at' => $company->trial_ends_at?->format('Y-m-d'),
+                'subscription_ends_at' => $company->subscription_ends_at?->format('Y-m-d'),
+                'created_at' => $company->created_at->format('Y-m-d H:i'),
+                'domains' => $company->domains->map(fn($domain) => [
+                    'id' => $domain->id,
+                    'domain' => $domain->domain,
+                ]),
+            ];
+        });
+
         return inertia('SuperAdmin/Companies/Index', [
             'companies' => $companies,
             'filters' => $request->only(['search', 'status']),
@@ -100,8 +119,31 @@ class CompanyController extends Controller
     {
         $tenant->load(['domains', 'superAdmins']);
 
+        // Transform translatable fields for frontend
+        $company = [
+            'id' => $tenant->id,
+            'name' => $tenant->getTranslation('name', app()->getLocale()),
+            'email' => $tenant->email,
+            'phone' => $tenant->phone,
+            'address' => $tenant->getTranslation('address', app()->getLocale()),
+            'is_active' => $tenant->is_active,
+            'trial_ends_at' => $tenant->trial_ends_at?->format('Y-m-d'),
+            'subscription_ends_at' => $tenant->subscription_ends_at?->format('Y-m-d'),
+            'created_at' => $tenant->created_at->format('Y-m-d H:i'),
+            'updated_at' => $tenant->updated_at->format('Y-m-d H:i'),
+            'domains' => $tenant->domains->map(fn($domain) => [
+                'id' => $domain->id,
+                'domain' => $domain->domain,
+            ]),
+            'super_admins' => $tenant->superAdmins->map(fn($admin) => [
+                'id' => $admin->id,
+                'name' => $admin->name,
+                'email' => $admin->email,
+            ]),
+        ];
+
         return inertia('SuperAdmin/Companies/Show', [
-            'company' => $tenant,
+            'company' => $company,
         ]);
     }
 
@@ -112,8 +154,23 @@ class CompanyController extends Controller
     {
         $tenant->load('domains');
 
+        // Keep translatable fields as objects for LanguageTabsInput component
+        $company = [
+            'id' => $tenant->id,
+            'name' => $tenant->name, // Keep as object {en: "...", ar: "..."}
+            'email' => $tenant->email,
+            'phone' => $tenant->phone,
+            'address' => $tenant->address, // Keep as object {en: "...", ar: "..."}
+            'trial_ends_at' => $tenant->trial_ends_at?->format('Y-m-d'),
+            'subscription_ends_at' => $tenant->subscription_ends_at?->format('Y-m-d'),
+            'domains' => $tenant->domains->map(fn($domain) => [
+                'id' => $domain->id,
+                'domain' => $domain->domain,
+            ]),
+        ];
+
         return inertia('SuperAdmin/Companies/Edit', [
-            'company' => $tenant,
+            'company' => $company,
         ]);
     }
 

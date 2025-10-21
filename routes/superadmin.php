@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\SuperAdmin\LoginController;
 use App\Http\Controllers\SuperAdmin\DashboardController;
 use App\Http\Controllers\SuperAdmin\CompanyController;
+use App\Http\Controllers\SuperAdmin\ActivityLogController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -47,9 +48,14 @@ Route::middleware(['super_admin.auth'])->group(function () {
         Route::get('/{tenant}/impersonate', [CompanyController::class, 'impersonate'])->name('impersonate');
     });
 
+    // Activity Logs
+    Route::prefix('activity-logs')->name('super-admin.activity-logs.')->group(function () {
+        Route::get('/', [ActivityLogController::class, 'index'])->name('index');
+        Route::get('/{activity}', [ActivityLogController::class, 'show'])->name('show');
+    });
+
     // TODO: Add more super admin routes as needed
     // - Super Admin Management
     // - Global Reports
-    // - Global Activity Log
     // - System Settings
 });

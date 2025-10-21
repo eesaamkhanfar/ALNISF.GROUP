@@ -3,14 +3,17 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Spatie\Activitylog\LogOptions;
+use Spatie\Activitylog\Traits\LogsActivity;
 use Spatie\Permission\Traits\HasRoles;
 use Stancl\Tenancy\Database\Concerns\CentralConnection;
 
 class SuperAdmin extends Authenticatable
 {
-    use HasFactory, Notifiable, CentralConnection, HasRoles;
+    use HasFactory, Notifiable, CentralConnection, HasRoles, SoftDeletes, LogsActivity;
 
     /**
      * The guard name for Spatie Permission
@@ -80,5 +83,17 @@ class SuperAdmin extends Authenticatable
         }
 
         return $this->tenants()->where('tenant_id', $tenant->id)->exists();
+    }
+
+    /**
+     * Activity log configuration
+     */
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logAll()
+            ->logOnlyDirty()
+            ->dontSubmitEmptyLogs()
+            ->useLogName('super_admin');
     }
 }

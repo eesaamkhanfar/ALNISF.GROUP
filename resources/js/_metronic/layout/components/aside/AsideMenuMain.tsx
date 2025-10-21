@@ -77,7 +77,7 @@ export function AsideMenuMain() {
       </div>
 
       <AsideMenuItem
-        to='/audit-logs'
+        to='/activity-logs'
         icon='menu'
         title={intl.formatMessage({id: 'MENU.AUDIT_LOGS'})}
         fontIcon='bi-list-ul'

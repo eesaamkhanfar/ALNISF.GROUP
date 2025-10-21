@@ -2,6 +2,9 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Spatie\Activitylog\LogOptions;
+use Spatie\Activitylog\Traits\LogsActivity;
 use Spatie\Translatable\HasTranslations;
 use Stancl\Tenancy\Database\Models\Tenant as BaseTenant;
 use Stancl\Tenancy\Contracts\TenantWithDatabase;
@@ -10,7 +13,7 @@ use Stancl\Tenancy\Database\Concerns\HasDomains;
 
 class Tenant extends BaseTenant implements TenantWithDatabase
 {
-    use HasDatabase, HasDomains, HasTranslations;
+    use HasDatabase, HasDomains, HasTranslations, SoftDeletes, LogsActivity;
 
     /**
      * The attributes that are translatable.
@@ -51,5 +54,15 @@ class Tenant extends BaseTenant implements TenantWithDatabase
     public function superAdmins()
     {
         return $this->belongsToMany(SuperAdmin::class, 'super_admin_tenant');
+    }
+
+    /**
+     * Activity log configuration
+     */
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logAll()
+            ->useLogName('tenant');
     }
 }

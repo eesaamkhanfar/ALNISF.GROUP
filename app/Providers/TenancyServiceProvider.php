@@ -42,11 +42,16 @@ class TenancyServiceProvider extends ServiceProvider
             Events\TenantUpdated::class => [],
             Events\DeletingTenant::class => [],
             Events\TenantDeleted::class => [
-                JobPipeline::make([
-                    Jobs\DeleteDatabase::class,
-                ])->send(function (Events\TenantDeleted $event) {
-                    return $event->tenant;
-                })->shouldBeQueued(false), // `false` by default, but you probably want to make this `true` for production.
+                // ⚠️ DATABASE DELETION DISABLED FOR SAFETY
+                // We use soft deletes - databases are NEVER automatically deleted
+                // This prevents accidental data loss from soft-deleted tenants
+                // To manually delete a tenant database, use: php artisan tenants:delete {id} --force
+
+                // JobPipeline::make([
+                //     Jobs\DeleteDatabase::class,
+                // ])->send(function (Events\TenantDeleted $event) {
+                //     return $event->tenant;
+                // })->shouldBeQueued(false),
             ],
 
             // Domain events

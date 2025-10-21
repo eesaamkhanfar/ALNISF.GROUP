@@ -61,10 +61,12 @@ class CompanyController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
+            'name' => ['required', 'array'], // Translatable field - array of locale => value
+            'name.*' => ['required', 'string', 'max:255'], // Each translation must be a string
             'email' => ['required', 'email', 'max:255'],
             'phone' => ['nullable', 'string', 'max:20'],
-            'address' => ['nullable', 'string', 'max:500'],
+            'address' => ['nullable', 'array'], // Translatable field
+            'address.*' => ['nullable', 'string', 'max:500'],
             'subdomain' => ['required', 'string', 'max:63', 'regex:/^[a-z0-9-]+$/', Rule::unique('domains', 'domain')],
             'trial_ends_at' => ['nullable', 'date', 'after:today'],
             'subscription_ends_at' => ['nullable', 'date', 'after:trial_ends_at'],
@@ -121,10 +123,12 @@ class CompanyController extends Controller
     public function update(Request $request, Tenant $tenant)
     {
         $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
+            'name' => ['required', 'array'], // Translatable field - array of locale => value
+            'name.*' => ['required', 'string', 'max:255'], // Each translation must be a string
             'email' => ['required', 'email', 'max:255'],
             'phone' => ['nullable', 'string', 'max:20'],
-            'address' => ['nullable', 'string', 'max:500'],
+            'address' => ['nullable', 'array'], // Translatable field
+            'address.*' => ['nullable', 'string', 'max:500'],
             'trial_ends_at' => ['nullable', 'date'],
             'subscription_ends_at' => ['nullable', 'date', 'after:trial_ends_at'],
         ]);

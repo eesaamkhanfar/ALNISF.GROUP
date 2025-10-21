@@ -47,6 +47,10 @@ return [
      * This is the database connection that will be used by the migration and
      * the Activity model shipped with this package. In case it's not set
      * Laravel's database.default will be used instead.
+     *
+     * MULTI-TENANCY: Set to null to use the default connection.
+     * When tenancy is initialized, this will automatically use the tenant database.
+     * Each tenant will have their own activity logs isolated in their database.
      */
-    'database_connection' => env('ACTIVITY_LOGGER_DB_CONNECTION'),
+    'database_connection' => null,
 ];

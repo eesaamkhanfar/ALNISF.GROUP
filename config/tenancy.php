@@ -49,8 +49,12 @@ return [
         /**
          * Tenant database names are created like this:
          * prefix + tenant_id + suffix.
+         *
+         * Using 'sql_alnisf_group_' prefix for secure MySQL permissions.
+         * MySQL user has GRANT CREATE ON `sql_alnisf_group_%`.*
+         * which limits database creation to this prefix only.
          */
-        'prefix' => 'tenant',
+        'prefix' => 'sql_alnisf_group_',
         'suffix' => '',
 
         /**

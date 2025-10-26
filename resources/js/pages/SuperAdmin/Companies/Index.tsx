@@ -6,6 +6,7 @@ import { Toolbar } from '@/_metronic/layout/components/toolbar/Toolbar';
 import { Content } from '@/_metronic/layout/components/Content';
 import * as companyRoutes from '@/routes/super-admin/companies';
 import { CompaniesTable, Company } from './components/CompaniesTable';
+import { confirmDelete } from '@/utils/confirmDelete';
 
 interface PaginatedData {
     data: Company[];
@@ -47,8 +48,15 @@ const Index: FC<Props> = ({ companies, filters }) => {
         );
     };
 
-    const handleDelete = (companyId: number, companyName: string) => {
-        if (confirm(intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.DELETE_CONFIRM' }, { name: companyName }))) {
+    const handleDelete = async (companyId: number, companyName: string) => {
+        const confirmed = await confirmDelete({
+            title: intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.DELETE_TITLE' }),
+            text: intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.DELETE_CONFIRM' }, { name: companyName }),
+            confirmButtonText: intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.DELETE_BUTTON' }),
+            cancelButtonText: intl.formatMessage({ id: 'COMMON.CANCEL' }),
+        });
+
+        if (confirmed) {
             router.delete(companyRoutes.destroy(companyId).url, {
                 preserveScroll: true,
             });

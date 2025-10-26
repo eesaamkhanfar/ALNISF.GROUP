@@ -27,8 +27,6 @@ const Create: FC = () => {
         phone: '',
         address: initializeTranslatableField(),
         subdomain: '',
-        trial_ends_at: '',
-        subscription_ends_at: '',
     });
 
     const submit: FormEventHandler = (e) => {
@@ -142,38 +140,6 @@ const Create: FC = () => {
                                         <div className='form-text'>
                                             {intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.SUBDOMAIN_HELP' })}
                                         </div>
-                                    </div>
-
-                                    {/* Trial Ends At */}
-                                    <div className='fv-row mb-7'>
-                                        <label className='fw-bold fs-6 mb-2'>
-                                            {intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.TRIAL_ENDS_AT' })}
-                                        </label>
-                                        <input
-                                            type='date'
-                                            className={`form-control form-control-solid ${errors.trial_ends_at ? 'is-invalid' : ''}`}
-                                            value={data.trial_ends_at}
-                                            onChange={(e) => setData('trial_ends_at', e.target.value)}
-                                        />
-                                        {errors.trial_ends_at && (
-                                            <div className='invalid-feedback d-block'>{errors.trial_ends_at}</div>
-                                        )}
-                                    </div>
-
-                                    {/* Subscription Ends At */}
-                                    <div className='fv-row mb-7'>
-                                        <label className='fw-bold fs-6 mb-2'>
-                                            {intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.SUBSCRIPTION_ENDS_AT' })}
-                                        </label>
-                                        <input
-                                            type='date'
-                                            className={`form-control form-control-solid ${errors.subscription_ends_at ? 'is-invalid' : ''}`}
-                                            value={data.subscription_ends_at}
-                                            onChange={(e) => setData('subscription_ends_at', e.target.value)}
-                                        />
-                                        {errors.subscription_ends_at && (
-                                            <div className='invalid-feedback d-block'>{errors.subscription_ends_at}</div>
-                                        )}
                                     </div>
 
                                     <div className='alert alert-primary d-flex align-items-center p-5'>

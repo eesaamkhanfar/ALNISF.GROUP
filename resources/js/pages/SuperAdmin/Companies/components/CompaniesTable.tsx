@@ -5,6 +5,7 @@ import { Link, router } from '@inertiajs/react';
 import { KTCard, KTCardBody, KTIcon } from '@/_metronic/helpers';
 import * as companyRoutes from '@/routes/super-admin/companies';
 import { exportToCSV, exportToExcel, exportToPDF } from '@/utils/export';
+import { logExport } from '@/utils/logExport';
 import { MenuComponent } from '@/_metronic/assets/ts/components';
 
 interface Domain {
@@ -19,8 +20,6 @@ export interface Company {
     phone?: string;
     address?: string;
     is_active: boolean;
-    trial_ends_at?: string;
-    subscription_ends_at?: string;
     created_at: string;
     domains: Domain[];
 }
@@ -162,56 +161,32 @@ export const CompaniesTable: React.FC<Props> = ({
                     const company = info.row.original;
                     return (
                         <div className='text-end'>
-                            <button
+                            {/* View */}
+                            <Link
+                                href={companyRoutes.show(company.id).url}
                                 className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1'
-                                data-kt-menu-trigger='click'
-                                data-kt-menu-placement='bottom-end'
+                                title={intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.VIEW' })}
                             >
-                                <KTIcon iconName='dots-horizontal' className='fs-3' />
-                            </button>
+                                <KTIcon iconName='eye' className='fs-3' />
+                            </Link>
 
-                            <div
-                                className='menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-bold fs-7 w-150px py-4'
-                                data-kt-menu='true'
+                            {/* Edit */}
+                            <Link
+                                href={companyRoutes.edit(company.id).url}
+                                className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1'
+                                title={intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.EDIT' })}
                             >
-                                <div className='menu-item px-3'>
-                                    <Link
-                                        href={companyRoutes.show(company.id).url}
-                                        className='menu-link px-3'
-                                    >
-                                        {intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.VIEW' })}
-                                    </Link>
-                                </div>
-                                <div className='menu-item px-3'>
-                                    <Link
-                                        href={companyRoutes.edit(company.id).url}
-                                        className='menu-link px-3'
-                                    >
-                                        {intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.EDIT' })}
-                                    </Link>
-                                </div>
-                                <div className='menu-item px-3'>
-                                    <a
-                                        href={companyRoutes.impersonate(company.id).url}
-                                        className='menu-link px-3'
-                                    >
-                                        {intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.IMPERSONATE' })}
-                                    </a>
-                                </div>
-                                <div className='separator my-2'></div>
-                                <div className='menu-item px-3'>
-                                    <a
-                                        href='#'
-                                        className='menu-link px-3 text-danger'
-                                        onClick={(e) => {
-                                            e.preventDefault();
-                                            onDelete(company.id, company.name);
-                                        }}
-                                    >
-                                        {intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.DELETE' })}
-                                    </a>
-                                </div>
-                            </div>
+                                <KTIcon iconName='pencil' className='fs-3' />
+                            </Link>
+
+                            {/* Delete */}
+                            <button
+                                onClick={() => onDelete(company.id, company.name)}
+                                className='btn btn-icon btn-bg-light btn-active-color-danger btn-sm'
+                                title={intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.DELETE' })}
+                            >
+                                <KTIcon iconName='trash' className='fs-3' />
+                            </button>
                         </div>
                     );
                 },
@@ -251,6 +226,14 @@ export const CompaniesTable: React.FC<Props> = ({
             data: exportData,
             orientation: 'landscape',
         });
+
+        // Log the export action
+        logExport({
+            module: 'companies',
+            format: 'pdf',
+            recordCount: companies.length,
+            filters: { search, status },
+        });
     };
 
     const handleExportExcel = () => {
@@ -261,8 +244,6 @@ export const CompaniesTable: React.FC<Props> = ({
             address: c.address || '-',
             domain: c.domains[0]?.domain || '-',
             status: c.is_active ? 'Active' : 'Inactive',
-            trial_ends_at: c.trial_ends_at || '-',
-            subscription_ends_at: c.subscription_ends_at || '-',
             created: new Date(c.created_at).toLocaleDateString(),
         }));
 
@@ -276,11 +257,17 @@ export const CompaniesTable: React.FC<Props> = ({
                 { header: intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.ADDRESS' }), key: 'address', width: 30 },
                 { header: intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.DOMAIN' }), key: 'domain', width: 25 },
                 { header: intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.STATUS' }), key: 'status', width: 12 },
-                { header: intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.TRIAL_ENDS_AT' }), key: 'trial_ends_at', width: 15 },
-                { header: intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.SUBSCRIPTION_ENDS_AT' }), key: 'subscription_ends_at', width: 18 },
                 { header: intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.CREATED' }), key: 'created', width: 15 },
             ],
             data: exportData,
+        });
+
+        // Log the export action
+        logExport({
+            module: 'companies',
+            format: 'excel',
+            recordCount: companies.length,
+            filters: { search, status },
         });
     };
 
@@ -307,6 +294,14 @@ export const CompaniesTable: React.FC<Props> = ({
                 { header: intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.CREATED' }), key: 'created' },
             ],
             data: exportData,
+        });
+
+        // Log the export action
+        logExport({
+            module: 'companies',
+            format: 'csv',
+            recordCount: companies.length,
+            filters: { search, status },
         });
     };
 

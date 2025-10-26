@@ -7,6 +7,7 @@ use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
 use Spatie\Permission\Models\Role;
 
 class SuperAdminSeeder extends Seeder
@@ -21,23 +22,31 @@ class SuperAdminSeeder extends Seeder
         Artisan::call('permissions:sync', ['--context' => 'central']);
         $this->command->info(Artisan::output());
 
-        // Create default super admin with access to all companies
-        $superAdmin = SuperAdmin::firstOrCreate(
-            ['email' => 'superadmin@gmail.com'],
-            [
-                'name' => 'Super Administrator',
-                'password' => Hash::make('superadmin'),
-                'is_active' => true,
-                'role_type' => 'all_companies',
-            ]
-        );
+        try {
+            // Wrap user creation + role assignment in transaction for data integrity
+            DB::transaction(function () {
+                // Create default super admin with access to all companies
+                $superAdmin = SuperAdmin::firstOrCreate(
+                    ['email' => 'superadmin@gmail.com'],
+                    [
+                        'name' => 'Super Administrator',
+                        'password' => Hash::make('superadmin'),
+                        'is_active' => true,
+                        'role_type' => 'all_companies',
+                    ]
+                );
 
-        // Assign Super Admin role
-        if (!$superAdmin->hasRole('Super Admin', 'super_admin')) {
-            $superAdmin->assignRole('Super Admin');
-            $this->command->info('✓ Assigned "Super Admin" role');
+                // Assign Super Admin role
+                if (!$superAdmin->hasRole('Super Admin', 'super_admin')) {
+                    $superAdmin->assignRole('Super Admin');
+                    $this->command->info('✓ Assigned "Super Admin" role');
+                }
+            });
+
+            $this->command->info('✓ Default super admin created: superadmin@gmail.com / superadmin');
+        } catch (\Exception $e) {
+            $this->command->error('✗ Failed to create default super admin: ' . $e->getMessage());
+            throw $e; // Re-throw to stop seeding on error
         }
-
-        $this->command->info('✓ Default super admin created: superadmin@gmail.com / superadmin');
     }
 }

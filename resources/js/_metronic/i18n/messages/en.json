@@ -15,6 +15,7 @@
   "MENU.ROLES": "Roles",
   "MENU.PERMISSIONS": "Permissions",
   "MENU.AUDIT_LOGS": "Audit Logs",
+  "MENU.SYSTEM_HEALTH": "System Health",
   "MENU.MONITORING": "Monitoring",
   "MENU.SETTINGS": "Settings",
   "MENU.PROFILE": "Profile",
@@ -114,6 +115,8 @@
   "SUPERADMIN.COMPANIES.EDIT": "Edit",
   "SUPERADMIN.COMPANIES.IMPERSONATE": "Impersonate",
   "SUPERADMIN.COMPANIES.DELETE": "Delete",
+  "SUPERADMIN.COMPANIES.DELETE_TITLE": "Delete Company?",
+  "SUPERADMIN.COMPANIES.DELETE_BUTTON": "Yes, delete it!",
   "SUPERADMIN.COMPANIES.ACTIVATE": "Activate",
   "SUPERADMIN.COMPANIES.DEACTIVATE": "Deactivate",
   "SUPERADMIN.COMPANIES.DELETE_CONFIRM": "Are you sure you want to delete \"{name}\"? This action cannot be undone and will delete the entire tenant database.",
@@ -247,5 +250,8 @@
   "SUPERADMIN.ACTIVITY_LOGS.CAUSER": "Performed By",
   "SUPERADMIN.ACTIVITY_LOGS.LOG_NAME": "Log Type",
   "SUPERADMIN.ACTIVITY_LOGS.TIME": "Time",
-  "SUPERADMIN.ACTIVITY_LOGS.NO_LOGS": "No activity logs found"
+  "SUPERADMIN.ACTIVITY_LOGS.NO_LOGS": "No activity logs found",
+  "SUPERADMIN.ACTIVITY_LOGS.DETAILS": "Activity Log Details",
+  "SUPERADMIN.ACTIVITY_LOGS.PROPERTIES": "Properties",
+  "SUPERADMIN.ACTIVITY_LOGS.VIEW_ALL": "View All Logs"
 }

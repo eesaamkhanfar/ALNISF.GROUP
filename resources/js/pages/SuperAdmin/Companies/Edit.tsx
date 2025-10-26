@@ -19,8 +19,6 @@ interface Company {
     email: string;
     phone?: string;
     address?: Record<string, string> | string; // Can be object (translatable) or string (legacy)
-    trial_ends_at?: string;
-    subscription_ends_at?: string;
     domains: Domain[];
 }
 
@@ -50,8 +48,6 @@ const Edit: FC<Props> = ({ company }) => {
         email: company.email || '',
         phone: company.phone || '',
         address: ensureTranslatable(company.address),
-        trial_ends_at: company.trial_ends_at ? company.trial_ends_at.split('T')[0] : '',
-        subscription_ends_at: company.subscription_ends_at ? company.subscription_ends_at.split('T')[0] : '',
     });
 
     const submit: FormEventHandler = (e) => {
@@ -159,34 +155,6 @@ const Edit: FC<Props> = ({ company }) => {
                                         <div className='form-text'>
                                             Domain cannot be changed after creation
                                         </div>
-                                    </div>
-
-                                    {/* Trial Ends At */}
-                                    <div className='fv-row mb-7'>
-                                        <label className='fw-bold fs-6 mb-2'>Trial Ends At</label>
-                                        <input
-                                            type='date'
-                                            className={`form-control form-control-solid ${errors.trial_ends_at ? 'is-invalid' : ''}`}
-                                            value={data.trial_ends_at}
-                                            onChange={(e) => setData('trial_ends_at', e.target.value)}
-                                        />
-                                        {errors.trial_ends_at && (
-                                            <div className='invalid-feedback d-block'>{errors.trial_ends_at}</div>
-                                        )}
-                                    </div>
-
-                                    {/* Subscription Ends At */}
-                                    <div className='fv-row mb-7'>
-                                        <label className='fw-bold fs-6 mb-2'>Subscription Ends At</label>
-                                        <input
-                                            type='date'
-                                            className={`form-control form-control-solid ${errors.subscription_ends_at ? 'is-invalid' : ''}`}
-                                            value={data.subscription_ends_at}
-                                            onChange={(e) => setData('subscription_ends_at', e.target.value)}
-                                        />
-                                        {errors.subscription_ends_at && (
-                                            <div className='invalid-feedback d-block'>{errors.subscription_ends_at}</div>
-                                        )}
                                     </div>
                                 </div>
                             </div>

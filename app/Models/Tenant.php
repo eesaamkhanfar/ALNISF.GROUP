@@ -34,8 +34,6 @@ class Tenant extends BaseTenant implements TenantWithDatabase
             'phone',
             'address',
             'is_active',
-            'trial_ends_at',
-            'subscription_ends_at',
         ];
     }
 
@@ -44,9 +42,27 @@ class Tenant extends BaseTenant implements TenantWithDatabase
      */
     protected $casts = [
         'is_active' => 'boolean',
-        'trial_ends_at' => 'datetime',
-        'subscription_ends_at' => 'datetime',
     ];
+
+    /**
+     * Generate a database name with company name included
+     */
+    public function getDatabaseName(): string
+    {
+        $prefix = config('tenancy.database.prefix');
+        $suffix = config('tenancy.database.suffix');
+
+        // Get the company name from the translatable name field
+        $companyName = is_array($this->name) ? ($this->name['en'] ?? reset($this->name)) : $this->name;
+
+        // Sanitize company name: lowercase, replace spaces with underscores, remove special characters
+        $sanitizedName = strtolower($companyName);
+        $sanitizedName = preg_replace('/[^a-z0-9_]/', '_', $sanitizedName);
+        $sanitizedName = preg_replace('/_+/', '_', $sanitizedName); // Remove multiple underscores
+        $sanitizedName = trim($sanitizedName, '_'); // Remove leading/trailing underscores
+
+        return $prefix . $sanitizedName . '_' . $this->getTenantKey() . $suffix;
+    }
 
     /**
      * The super admins that have access to this tenant (for specific_companies role).

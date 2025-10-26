@@ -1,10 +1,10 @@
-import { FC, useState } from 'react';
 import { Head, router } from '@inertiajs/react';
-import { MetronicLayout } from '@/layouts/MetronicLayout';
+import { FC, useState } from 'react';
 import { useIntl } from 'react-intl';
-import { KTCard, KTCardBody, KTIcon } from '@/_metronic/helpers';
-import { Content } from '@/_metronic/layout/components/Content';
+import { MetronicLayout } from '@/layouts/MetronicLayout';
 import { Toolbar } from '@/_metronic/layout/components/toolbar/Toolbar';
+import { Content } from '@/_metronic/layout/components/Content';
+import { KTCard, KTCardBody, KTIcon } from '@/_metronic/helpers';
 import * as activityLogRoutes from '@/routes/super-admin/activity-logs';
 
 interface Activity {
@@ -46,7 +46,7 @@ interface Props {
     subjectTypes: Array<{ value: string; label: string }>;
 }
 
-const Index: FC<Props> = ({ activities, filters, logNames, descriptions, subjectTypes }) => {
+const Index: FC<Props> = ({ activities, filters, logNames = [], descriptions = [], subjectTypes = [] }) => {
     const intl = useIntl();
     const [localFilters, setLocalFilters] = useState<Filters>(filters);
 
@@ -77,12 +77,7 @@ const Index: FC<Props> = ({ activities, filters, logNames, descriptions, subject
         <>
             <Head title={intl.formatMessage({ id: 'SUPERADMIN.ACTIVITY_LOGS.TITLE' })} />
 
-            <Toolbar>
-                <div className="d-flex align-items-center gap-2">
-                    <h1 className="m-0">{intl.formatMessage({ id: 'SUPERADMIN.ACTIVITY_LOGS.TITLE' })}</h1>
-                </div>
-            </Toolbar>
-
+            <Toolbar />
             <Content>
                 <KTCard>
                     {/* Filters */}
@@ -179,7 +174,7 @@ const Index: FC<Props> = ({ activities, filters, logNames, descriptions, subject
                                     </tr>
                                 </thead>
                                 <tbody className="text-gray-600 fw-semibold">
-                                    {activities.data.length === 0 ? (
+                                    {!activities?.data || activities.data.length === 0 ? (
                                         <tr>
                                             <td colSpan={6} className="text-center py-10">
                                                 {intl.formatMessage({ id: 'SUPERADMIN.ACTIVITY_LOGS.NO_LOGS' })}
@@ -248,7 +243,7 @@ const Index: FC<Props> = ({ activities, filters, logNames, descriptions, subject
                         </div>
 
                         {/* Pagination */}
-                        {activities.last_page > 1 && (
+                        {activities?.last_page > 1 && (
                             <div className="d-flex justify-content-between align-items-center mt-5">
                                 <div className="text-muted">
                                     {intl.formatMessage(
@@ -262,7 +257,7 @@ const Index: FC<Props> = ({ activities, filters, logNames, descriptions, subject
                                 </div>
                                 <nav>
                                     <ul className="pagination">
-                                        {activities.links.map((link, index) => (
+                                        {activities.links?.map((link, index) => (
                                             <li
                                                 key={index}
                                                 className={`page-item ${link.active ? 'active' : ''} ${!link.url ? 'disabled' : ''}`}

@@ -83,6 +83,13 @@ export function AsideMenuMain() {
         fontIcon='bi-list-ul'
       />
 
+      <AsideMenuItem
+        to='/health'
+        icon='abstract-26'
+        title={intl.formatMessage({id: 'MENU.SYSTEM_HEALTH'})}
+        fontIcon='bi-heart-pulse'
+      />
+
       {/* Settings Section */}
       <div className='menu-item'>
         <div className='menu-content pt-8 pb-2'>

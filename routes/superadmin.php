@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\SuperAdmin\LoginController;
 use App\Http\Controllers\SuperAdmin\DashboardController;
 use App\Http\Controllers\SuperAdmin\CompanyController;
 use App\Http\Controllers\SuperAdmin\ActivityLogController;
+use App\Http\Controllers\SuperAdmin\ExportLogController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -53,6 +54,12 @@ Route::middleware(['super_admin.auth'])->group(function () {
         Route::get('/', [ActivityLogController::class, 'index'])->name('index');
         Route::get('/{activity}', [ActivityLogController::class, 'show'])->name('show');
     });
+
+    // System Health Check
+    Route::get('/health', \Spatie\Health\Http\Controllers\HealthCheckResultsController::class)->name('super-admin.health');
+
+    // Global Export Logging (works for all modules)
+    Route::post('/log-export', [ExportLogController::class, 'log'])->name('super-admin.log-export');
 
     // TODO: Add more super admin routes as needed
     // - Super Admin Management

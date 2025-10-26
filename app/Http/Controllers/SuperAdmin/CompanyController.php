@@ -7,6 +7,7 @@ use App\Models\Tenant;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\DB;
 
 class CompanyController extends Controller
 {
@@ -87,29 +88,44 @@ class CompanyController extends Controller
             'address' => ['nullable', 'array'], // Translatable field
             'address.*' => ['nullable', 'string', 'max:500'],
             'subdomain' => ['required', 'string', 'max:63', 'regex:/^[a-z0-9-]+$/', Rule::unique('domains', 'domain')],
-            'trial_ends_at' => ['nullable', 'date', 'after:today'],
-            'subscription_ends_at' => ['nullable', 'date', 'after:trial_ends_at'],
         ]);
 
-        // Create tenant (database will be created automatically via event)
-        $tenant = Tenant::create([
-            'name' => $validated['name'],
-            'email' => $validated['email'],
-            'phone' => $validated['phone'] ?? null,
-            'address' => $validated['address'] ?? null,
-            'is_active' => true,
-            'trial_ends_at' => $validated['trial_ends_at'] ?? null,
-            'subscription_ends_at' => $validated['subscription_ends_at'] ?? null,
-        ]);
+        try {
+            // Wrap everything in a database transaction for automatic rollback on error
+            $tenant = DB::transaction(function () use ($validated) {
+                // Create tenant (database will be created automatically via event)
+                $tenant = Tenant::create([
+                    'name' => $validated['name'],
+                    'email' => $validated['email'],
+                    'phone' => $validated['phone'] ?? null,
+                    'address' => $validated['address'] ?? null,
+                    'is_active' => true,
+                ]);
 
-        // Create subdomain - will work automatically with Cloudflare wildcard DNS!
-        $tenant->domains()->create([
-            'domain' => $validated['subdomain'],
-        ]);
+                // Create subdomain - will work automatically with Cloudflare wildcard DNS!
+                $tenant->domains()->create([
+                    'domain' => $validated['subdomain'],
+                ]);
 
-        return redirect()
-            ->route('super-admin.companies.index')
-            ->with('success', __('superadmin.company_created'));
+                return $tenant;
+            });
+
+            return redirect()
+                ->route('super-admin.companies.index')
+                ->with('success', __('superadmin.company_created'));
+
+        } catch (\Exception $e) {
+            // Log the error for debugging
+            \Log::error('Company creation failed', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+
+            return redirect()
+                ->back()
+                ->withInput()
+                ->with('error', 'Failed to create company: ' . $e->getMessage());
+        }
     }
 
     /**

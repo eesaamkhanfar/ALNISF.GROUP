@@ -54,7 +54,7 @@ export function MenuInner() {
       <MenuItem
         icon='menu'
         title={intl.formatMessage({id: 'MENU.AUDIT_LOGS'})}
-        to='/audit-logs'
+        to='/activity-logs'
       />
 
       {/* Settings */}

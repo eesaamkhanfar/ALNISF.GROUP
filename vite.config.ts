@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react';
 import laravel from 'laravel-vite-plugin';
 import { defineConfig } from 'vite';
 import { copyFileSync, mkdirSync, readdirSync, statSync } from 'fs';
-import { join } from 'path';
+import { join, resolve } from 'path';
 
 // Plugin to copy media files after build
 function copyMediaPlugin() {
@@ -55,6 +55,11 @@ export default defineConfig({
         }),
         copyMediaPlugin(), // Copy media files after build
     ],
+    resolve: {
+        alias: {
+            '@': resolve(__dirname, './resources/js'),
+        },
+    },
     esbuild: {
         jsx: 'automatic',
     },

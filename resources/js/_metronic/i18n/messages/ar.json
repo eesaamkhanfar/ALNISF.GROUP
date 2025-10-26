@@ -15,6 +15,7 @@
   "MENU.ROLES": "الأدوار",
   "MENU.PERMISSIONS": "الصلاحيات",
   "MENU.AUDIT_LOGS": "سجلات المراجعة",
+  "MENU.SYSTEM_HEALTH": "صحة النظام",
   "MENU.MONITORING": "المراقبة",
   "MENU.SETTINGS": "الإعدادات",
   "MENU.PROFILE": "الملف الشخصي",
@@ -110,6 +111,8 @@
   "SUPERADMIN.COMPANIES.EDIT": "تعديل",
   "SUPERADMIN.COMPANIES.IMPERSONATE": "تسجيل دخول باسم",
   "SUPERADMIN.COMPANIES.DELETE": "حذف",
+  "SUPERADMIN.COMPANIES.DELETE_TITLE": "حذف الشركة؟",
+  "SUPERADMIN.COMPANIES.DELETE_BUTTON": "نعم، احذفها!",
   "SUPERADMIN.COMPANIES.ACTIVATE": "تفعيل",
   "SUPERADMIN.COMPANIES.DEACTIVATE": "إلغاء التفعيل",
   "SUPERADMIN.COMPANIES.DELETE_CONFIRM": "هل أنت متأكد من حذف \"{name}\"؟ لا يمكن التراجع عن هذا الإجراء وسيتم حذف قاعدة بيانات المستأجر بالكامل.",
@@ -243,5 +246,8 @@
   "SUPERADMIN.ACTIVITY_LOGS.CAUSER": "المستخدم",
   "SUPERADMIN.ACTIVITY_LOGS.LOG_NAME": "نوع السجل",
   "SUPERADMIN.ACTIVITY_LOGS.TIME": "الوقت",
-  "SUPERADMIN.ACTIVITY_LOGS.NO_LOGS": "لا توجد سجلات نشاطات"
+  "SUPERADMIN.ACTIVITY_LOGS.NO_LOGS": "لا توجد سجلات نشاطات",
+  "SUPERADMIN.ACTIVITY_LOGS.DETAILS": "تفاصيل سجل النشاط",
+  "SUPERADMIN.ACTIVITY_LOGS.PROPERTIES": "الخصائص",
+  "SUPERADMIN.ACTIVITY_LOGS.VIEW_ALL": "عرض جميع السجلات"
 }

@@ -158,24 +158,6 @@ const Show: FC<Props> = ({ company }) => {
                                 </div>
 
                                 <div className='row mb-7'>
-                                    <label className='col-lg-4 fw-bold text-muted'>Trial Ends At</label>
-                                    <div className='col-lg-8'>
-                                        <span className='fw-bold fs-6 text-gray-800'>
-                                            {formatDate(company.trial_ends_at)}
-                                        </span>
-                                    </div>
-                                </div>
-
-                                <div className='row mb-7'>
-                                    <label className='col-lg-4 fw-bold text-muted'>Subscription Ends At</label>
-                                    <div className='col-lg-8'>
-                                        <span className='fw-bold fs-6 text-gray-800'>
-                                            {formatDate(company.subscription_ends_at)}
-                                        </span>
-                                    </div>
-                                </div>
-
-                                <div className='row mb-7'>
                                     <label className='col-lg-4 fw-bold text-muted'>Created At</label>
                                     <div className='col-lg-8'>
                                         <span className='fw-bold fs-6 text-gray-800'>
@@ -216,14 +198,6 @@ const Show: FC<Props> = ({ company }) => {
                                         <KTIcon iconName='pencil' className='fs-3' />
                                         Edit Company
                                     </Link>
-
-                                    <a
-                                        href={companyRoutes.impersonate(company.id).url}
-                                        className='btn btn-light-info'
-                                    >
-                                        <KTIcon iconName='user' className='fs-3' />
-                                        Impersonate
-                                    </a>
 
                                     {company.domains.length > 0 && (
                                         <a

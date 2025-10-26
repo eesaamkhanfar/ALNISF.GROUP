@@ -72,8 +72,8 @@ class ActivityLogController extends Controller
         });
 
         // Get unique values for filters
-        $logNames = Activity::select('log_name')->distinct()->pluck('log_name')->filter();
-        $descriptions = Activity::select('description')->distinct()->pluck('description')->filter();
+        $logNames = Activity::select('log_name')->distinct()->pluck('log_name')->filter()->values()->toArray();
+        $descriptions = Activity::select('description')->distinct()->pluck('description')->filter()->values()->toArray();
         $subjectTypes = Activity::select('subject_type')
             ->distinct()
             ->pluck('subject_type')
@@ -81,7 +81,9 @@ class ActivityLogController extends Controller
             ->map(fn($type) => [
                 'value' => $type,
                 'label' => class_basename($type)
-            ]);
+            ])
+            ->values()
+            ->toArray();
 
         return Inertia::render('SuperAdmin/ActivityLogs/Index', [
             'activities' => $activities,

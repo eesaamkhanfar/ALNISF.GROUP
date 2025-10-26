@@ -8,6 +8,107 @@ Full documentation is available in `tenancy_doc/v3/` directory. **ALWAYS READ TH
 
 ---
 
+## CRITICAL: DATABASE TRANSACTIONS FOR DATA INTEGRITY
+
+**ALWAYS USE DATABASE TRANSACTIONS FOR MULTI-STEP OPERATIONS!**
+
+Any operation that involves multiple database writes MUST be wrapped in a `DB::transaction()` to ensure data integrity. If ANY step fails, ALL changes should be rolled back automatically.
+
+### Why This Is Critical
+
+Without transactions:
+- ❌ Tenant created but domain not created = **orphaned tenant**
+- ❌ User created but role assignment fails = **incomplete data**
+- ❌ Order created but inventory not updated = **data inconsistency**
+
+### Required Pattern
+
+```php
+use Illuminate\Support\Facades\DB;
+
+public function store(Request $request)
+{
+    $validated = $request->validate([...]);
+
+    try {
+        // ALWAYS wrap multi-step operations in transaction
+        $result = DB::transaction(function () use ($validated) {
+            // Step 1: Create main record
+            $tenant = Tenant::create([...]);
+
+            // Step 2: Create related record
+            $tenant->domains()->create([...]);
+
+            // Step 3: Any other operations
+            $tenant->users()->create([...]);
+
+            return $tenant;
+        });
+
+        return redirect()->route(...)->with('success', '...');
+
+    } catch (\Exception $e) {
+        // Log for debugging
+        \Log::error('Operation failed', [
+            'error' => $e->getMessage(),
+            'trace' => $e->getTraceAsString(),
+        ]);
+
+        // Return error to user
+        return redirect()
+            ->back()
+            ->withInput()
+            ->with('error', 'Operation failed: ' . $e->getMessage());
+    }
+}
+```
+
+### When To Use Transactions
+
+✅ **ALWAYS** for:
+- Creating tenants + domains
+- Creating users + assigning roles
+- Creating orders + updating inventory
+- Any operation with 2+ related database writes
+- Importing data
+- Bulk operations
+
+❌ **NOT NEEDED** for:
+- Single record updates
+- Read-only operations
+- Simple queries
+
+### Examples
+
+**✅ CORRECT - With Transaction:**
+```php
+DB::transaction(function () {
+    $tenant = Tenant::create([...]);
+    $tenant->domains()->create([...]);
+    $tenant->users()->create([...]);
+});
+```
+
+**❌ WRONG - No Transaction:**
+```php
+$tenant = Tenant::create([...]);  // ← If this succeeds...
+$tenant->domains()->create([...]); // ← But this fails...
+// Result: Orphaned tenant with no domain!
+```
+
+### File Permissions
+
+**CRITICAL**: Ensure PHP-FPM user (`www`) can read/write files:
+
+```bash
+# Fix ownership for app files
+chown -R www:www /www/wwwroot/alnisf.group/app
+chown -R www:www /www/wwwroot/alnisf.group/storage
+chown -R www:www /www/wwwroot/alnisf.group/bootstrap/cache
+```
+
+---
+
 ## Project Overview
 
 This is a **multi-tenant SaaS application** built with:
@@ -540,22 +641,225 @@ $order->setStatus('pending');
 $order->setStatus('processing', 'Started packaging items');
 ```
 
-#### 7. Other Spatie Packages
+#### 7. spatie/laravel-health
+**Status**: ✅ Configured and operational
 
-The following packages are installed and available for use:
+**Configuration**: `config/health.php` (published)
 
-- **spatie/laravel-analytics**: Google Analytics integration
-- **spatie/laravel-failed-job-monitor**: Monitor failed jobs
-- **spatie/laravel-health**: Application health checks
-- **spatie/laravel-honeypot**: Spam prevention for forms
-- **spatie/laravel-menu**: Menu builder
-- **spatie/laravel-newsletter**: Newsletter/Mailchimp integration
-- **spatie/laravel-query-builder**: API query filtering
-- **spatie/laravel-searchable**: Model search functionality
-- **spatie/laravel-sitemap**: Sitemap generation
-- **spatie/laravel-sluggable**: Automatic slug generation
-- **spatie/laravel-uptime-monitor**: Monitor uptime of URLs
-- **spatie/eloquent-sortable**: Sortable Eloquent models
+**Migration Location**: `database/migrations/2025_10_21_123340_create_health_tables.php` (central database)
+
+**Health Checks Configured** (`app/Providers/AppServiceProvider.php`):
+- DatabaseCheck - Ensures database connectivity
+- CacheCheck - Ensures cache is working
+- QueueCheck - Ensures queue is operational
+- UsedDiskSpaceCheck - Warns at 70%, fails at 90% disk usage
+- DebugModeCheck - Ensures debug mode is off in production
+
+**Access**: `https://admin.alnisf.group/health` (Super Admin only)
+
+**Usage**: Health status automatically checked and stored in database every minute
+```php
+// Health checks run automatically via scheduler
+// View results at /health endpoint or in database
+```
+
+#### 8. spatie/laravel-honeypot
+**Status**: ✅ Configured, ready to use
+
+**Configuration**: `config/honeypot.php` (published)
+
+**Usage**: Add to forms to prevent spam submissions
+```blade
+<x-honeypot />
+
+<!-- Or in React/Inertia forms -->
+<input type="text" name="my_name" style={{ display: 'none' }} />
+<input type="text" name="my_time" value={Date.now()} style={{ display: 'none' }} />
+```
+
+**Validation**: Add `Honeypot` validation rule to form requests
+
+#### 9. spatie/laravel-sitemap
+**Status**: ✅ Configured, ready to use
+
+**Configuration**: `config/sitemap.php` (published)
+
+**Usage**: Generate sitemap for SEO
+```php
+use Spatie\Sitemap\Sitemap;
+use Spatie\Sitemap\Tags\Url;
+
+Sitemap::create()
+    ->add(Url::create('/companies'))
+    ->add(Url::create('/dashboard'))
+    ->writeToFile(public_path('sitemap.xml'));
+```
+
+#### 10. spatie/laravel-analytics
+**Status**: ⚠️ Requires Google Analytics credentials
+
+**Configuration**: `config/analytics.php` (published)
+
+**Setup Required**:
+1. Create Google Analytics property
+2. Download service account JSON
+3. Set `ANALYTICS_VIEW_ID` in `.env`
+4. Place service account JSON in `storage/app/analytics/`
+
+**Usage**:
+```php
+use Spatie\Analytics\Facades\Analytics;
+use Spatie\Analytics\Period;
+
+$analyticsData = Analytics::fetchVisitorsAndPageViews(Period::days(7));
+```
+
+#### 11. spatie/laravel-newsletter
+**Status**: ⚠️ Requires Mailchimp API credentials
+
+**Configuration**: `config/newsletter.php` (published)
+
+**Setup Required**:
+1. Get Mailchimp API key
+2. Set `MAILCHIMP_APIKEY` and `MAILCHIMP_LIST_ID` in `.env`
+
+**Usage**:
+```php
+use Spatie\Newsletter\Facades\Newsletter;
+
+Newsletter::subscribe('user@example.com');
+Newsletter::unsubscribe('user@example.com');
+```
+
+#### 12. spatie/laravel-uptime-monitor
+**Status**: ⚠️ Requires URL configuration
+
+**Configuration**: `config/uptime-monitor.php` (published)
+
+**Migration Location**: `database/migrations/2025_10_21_123320_create_monitors_table.php` (central database)
+
+**Setup Required**:
+1. Run migration: `php artisan migrate`
+2. Add monitors via database or command:
+```php
+use Spatie\UptimeMonitor\Models\Monitor;
+
+Monitor::create([
+    'url' => 'https://alnisf.group',
+    'uptime_check_enabled' => true,
+]);
+```
+
+3. Run checker: `php artisan monitor:check-uptime`
+
+#### 13. spatie/laravel-failed-job-monitor
+**Status**: ✅ Ready to use (no config needed)
+
+**Usage**: Automatically sends notifications when jobs fail
+
+**Setup**: Configure notification channels in `config/mail.php` or add Slack webhook
+
+#### 14. spatie/image-optimizer
+**Status**: ✅ Ready to use (no config needed)
+
+**Usage**: Automatically optimizes images when using Media Library
+```php
+// Images are automatically optimized when added
+$model->addMedia($file)->toMediaCollection('images');
+```
+
+#### 15. spatie/laravel-query-builder
+**Status**: ✅ Ready to use (no config needed)
+
+**Usage**: Build API query filters easily
+```php
+use Spatie\QueryBuilder\QueryBuilder;
+
+$users = QueryBuilder::for(User::class)
+    ->allowedFilters(['name', 'email'])
+    ->allowedSorts('name', 'created_at')
+    ->get();
+
+// API call: /api/users?filter[name]=john&sort=-created_at
+```
+
+#### 16. spatie/laravel-searchable
+**Status**: ✅ Ready to use (trait-based)
+
+**Usage**: Add searchable trait to models
+```php
+use Spatie\Searchable\Searchable;
+use Spatie\Searchable\SearchResult;
+
+class Product extends Model implements Searchable
+{
+    public function getSearchResult(): SearchResult
+    {
+        return new SearchResult($this, $this->name);
+    }
+}
+
+// Search across multiple models
+$results = Search::add(Product::class)
+    ->add(Category::class)
+    ->search('laptop');
+```
+
+#### 17. spatie/laravel-sluggable
+**Status**: ✅ Ready to use (trait-based)
+
+**Usage**: Add sluggable trait to models
+```php
+use Spatie\Sluggable\HasSlug;
+use Spatie\Sluggable\SlugOptions;
+
+class Article extends Model
+{
+    use HasSlug;
+
+    public function getSlugOptions(): SlugOptions
+    {
+        return SlugOptions::create()
+            ->generateSlugsFrom('title')
+            ->saveSlugsTo('slug');
+    }
+}
+```
+
+#### 18. spatie/eloquent-sortable
+**Status**: ✅ Ready to use (trait-based)
+
+**Usage**: Add sortable trait to models
+```php
+use Spatie\EloquentSortable\Sortable;
+use Spatie\EloquentSortable\SortableTrait;
+
+class MenuItem extends Model implements Sortable
+{
+    use SortableTrait;
+
+    public $sortable = [
+        'order_column_name' => 'sort_order',
+        'sort_when_creating' => true,
+    ];
+}
+
+// Change order
+$menuItem->moveToPosition(3);
+```
+
+#### 19. spatie/laravel-menu
+**Status**: ✅ Ready to use (no config needed)
+
+**Usage**: Build menus programmatically
+```php
+use Spatie\Menu\Laravel\Menu;
+
+Menu::new()
+    ->link('/dashboard', 'Dashboard')
+    ->link('/companies', 'Companies')
+    ->render();
+```
 
 ### Multi-Tenancy Best Practices for Spatie Packages
 
@@ -587,6 +891,9 @@ $this->assertEmpty(Tag::all());
 - ❌ Use Ziggy's `route()` helper - project uses **Wayfinder**
 - ❌ Hardcode any text - everything MUST be translatable
 - ❌ Assume tenancy behavior - **ALWAYS** read the docs first
+- ❌ **CRITICAL: NEVER use direct database commands** (ALTER, INSERT, UPDATE via mysql CLI or tinker)
+- ❌ **CRITICAL: NEVER modify database schema directly** - ALWAYS use Laravel migrations
+- ❌ **CRITICAL: NEVER create data directly** - ALWAYS use Laravel seeders
 
 ### DO
 - ✅ Import route functions from Wayfinder-generated files
@@ -595,6 +902,45 @@ $this->assertEmpty(Tag::all());
 - ✅ Read tenancy documentation before making changes
 - ✅ Test both English and Arabic interfaces
 - ✅ Verify multi-tenant isolation
+- ✅ **ALWAYS use migrations for schema changes** (`php artisan make:migration`)
+- ✅ **ALWAYS use seeders for data creation** (`php artisan make:seeder`)
+- ✅ **ALWAYS make changes reproducible** - if you drop and recreate the database, everything should work
+
+### Database Change Guidelines
+
+**For Schema Changes**:
+```bash
+# Create migration
+php artisan make:migration add_column_to_table
+
+# Edit migration file
+# Run migration
+php artisan migrate
+
+# For tenant databases, place migration in database/migrations/tenant/
+```
+
+**For Data Creation**:
+```bash
+# Create seeder
+php artisan make:seeder MyDataSeeder
+
+# Edit seeder file with your data
+# Run seeder
+php artisan db:seed --class=MyDataSeeder
+
+# Add to DatabaseSeeder.php for automatic seeding
+$this->call([
+    MyDataSeeder::class,
+]);
+```
+
+**Why This Matters**:
+- ✅ Reproducible - can drop database and recreate from scratch
+- ✅ Version controlled - all changes tracked in git
+- ✅ Documented - clear history of what changed and when
+- ✅ Testable - can run in test environment
+- ✅ Deployable - works on production without manual steps
 
 ---
 
@@ -612,13 +958,26 @@ $this->assertEmpty(Tag::all());
 - ✅ Automatic database creation for new tenants
 - ✅ Cloudflare wildcard DNS configuration
 - ✅ Wayfinder route generation
-- ✅ **All Spatie Packages Configured for Multi-Tenancy**:
-  - Activity Logs (per-tenant isolation)
-  - Permissions & Roles (per-tenant isolation)
-  - Media Library (per-tenant storage)
-  - Tags (per-tenant isolation)
-  - Model Status (per-tenant isolation)
-  - Translatable (dynamic locales)
+- ✅ **All 19 Spatie Packages Configured**:
+  - ✅ Activity Logs (per-tenant isolation, comprehensive tests)
+  - ✅ Permissions & Roles (per-tenant isolation with cache scoping)
+  - ✅ Media Library (per-tenant storage)
+  - ✅ Tags (per-tenant isolation)
+  - ✅ Model Status (per-tenant isolation)
+  - ✅ Translatable (dynamic locales from database)
+  - ✅ Health Monitoring (system checks at /health endpoint)
+  - ✅ Honeypot (spam prevention for forms)
+  - ✅ Sitemap (SEO sitemap generation)
+  - ✅ Analytics (Google Analytics integration, needs credentials)
+  - ✅ Newsletter (Mailchimp integration, needs credentials)
+  - ✅ Uptime Monitor (URL monitoring, needs setup)
+  - ✅ Failed Job Monitor (automatic notifications)
+  - ✅ Image Optimizer (automatic image optimization)
+  - ✅ Query Builder (API filtering)
+  - ✅ Searchable (multi-model search)
+  - ✅ Sluggable (automatic slug generation)
+  - ✅ Eloquent Sortable (drag-and-drop ordering)
+  - ✅ Menu Builder (programmatic menu creation)
 
 ### Tested & Verified ✅
 - ✅ **Complete Multi-Tenant System**: **21 comprehensive tests, 69 assertions**
@@ -646,6 +1005,39 @@ $this->assertEmpty(Tag::all());
   - ✅ **Super Admin separate system** (Central vs tenant databases)
   - ✅ **Permission cache scoping** (Cache per tenant)
   - ✅ **Complete Spatie packages isolation** (All packages verified)
+
+**Activity Log Tests** (6 tests, 23 assertions):
+  - ✅ SuperAdmin CRUD logging in central database
+  - ✅ Tenant CRUD logging (handles Stancl logging as "updated")
+  - ✅ User CRUD logging in tenant databases
+  - ✅ Category CRUD logging in tenant databases
+  - ✅ Activity log isolation per tenant (no cross-tenant leakage)
+  - ✅ Central vs tenant log separation
+
+### Recent Updates ✅
+
+**Activity Logging System** (October 21, 2025):
+- ✅ Comprehensive activity logging for ALL models (SuperAdmin, Tenant, User, Category)
+- ✅ UUID-compatible migrations (nullableUuidMorphs for Tenant model)
+- ✅ Multi-tenant isolation verified (6 tests, 23 assertions)
+- ✅ Activity Log UI with advanced filtering (log type, event, model, search)
+- ✅ Pagination, color-coded badges, and detailed view
+- ✅ English and Arabic translations
+- ✅ Access at `/activity-logs` in Super Admin panel
+
+**System Health Monitoring** (October 21, 2025):
+- ✅ Configured Spatie Health package with 5 core checks
+- ✅ Database, Cache, Queue, Disk Space, Debug Mode monitoring
+- ✅ Health dashboard at `/health` endpoint
+- ✅ Automatic health checks stored in central database
+- ✅ Menu item in sidebar navigation
+
+**Complete Spatie Ecosystem** (October 21, 2025):
+- ✅ All 19 Spatie packages documented
+- ✅ Usage examples for each package
+- ✅ Published all necessary configs
+- ✅ Packages requiring external credentials identified
+- ✅ Ready-to-use trait-based packages (Sluggable, Sortable, Searchable)
 
 ### In Progress
 - 🔄 Language Management Interface (Settings page to add/edit languages)

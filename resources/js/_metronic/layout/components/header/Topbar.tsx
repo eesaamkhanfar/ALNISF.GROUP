@@ -1,7 +1,6 @@
-
 import {FC} from 'react'
 import clsx from 'clsx'
-import {toAbsoluteUrl} from '../../../helpers'
+import {usePage} from '@inertiajs/react'
 import {
   HeaderUserMenu,
   ThemeModeSwitcher,
@@ -14,6 +13,19 @@ const toolbarButtonMarginClass = 'ms-1 ms-lg-3',
   toolbarButtonIconSizeClass = 'fs-1'
 
 const Topbar: FC = () => {
+  const { auth } = usePage().props as any
+  const currentUser = auth?.user
+
+  // Get user initials for avatar
+  const getInitials = (name: string) => {
+    if (!name) return '?'
+    const parts = name.trim().split(' ')
+    if (parts.length >= 2) {
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
+    }
+    return name.substring(0, 2).toUpperCase()
+  }
+
   return (
     <div className='d-flex align-items-stretch flex-shrink-0'>
       <div className='topbar d-flex align-items-stretch flex-shrink-0'>
@@ -42,11 +54,9 @@ const Topbar: FC = () => {
             data-kt-menu-placement='bottom-end'
             data-kt-menu-flip='bottom'
           >
-            <img
-              className='h-30px w-30px rounded'
-              src={toAbsoluteUrl('media/avatars/300-2.jpg')}
-              alt='metronic'
-            />
+            <div className='symbol-label fs-6 fw-bold bg-light-primary text-primary'>
+              {getInitials(currentUser?.name || 'Guest')}
+            </div>
           </div>
           <HeaderUserMenu />
           {/* end::Toggle */}

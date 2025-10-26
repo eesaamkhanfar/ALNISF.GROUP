@@ -49,6 +49,13 @@ export function AsideMenuMain() {
         </div>
       </div>
 
+      <AsideMenuItem
+        to='/super-admins'
+        icon='user-tick'
+        title={intl.formatMessage({id: 'MENU.SUPER_ADMINS'})}
+        fontIcon='bi-person-check'
+      />
+
       <AsideMenuItemWithSub
         to='/roles'
         title={intl.formatMessage({id: 'MENU.ROLES_PERMISSIONS'})}
@@ -66,6 +73,13 @@ export function AsideMenuMain() {
           hasBullet={true}
         />
       </AsideMenuItemWithSub>
+
+      <AsideMenuItem
+        to='/languages'
+        icon='message-text'
+        title={intl.formatMessage({id: 'MENU.LANGUAGES'})}
+        fontIcon='bi-translate'
+      />
 
       {/* Monitoring Section */}
       <div className='menu-item'>

@@ -6,6 +6,7 @@ import { Toolbar } from '@/_metronic/layout/components/toolbar/Toolbar';
 import { Content } from '@/_metronic/layout/components/Content';
 import * as categoryRoutes from '@/routes/tenant/categories';
 import { CategoriesTable, Category } from './components/CategoriesTable';
+import { confirmDelete } from '@/utils/confirmDelete';
 
 interface PaginatedData {
     data: Category[];
@@ -66,15 +67,18 @@ const Index: FC<Props> = ({ categories, filters }) => {
         );
     };
 
-    const handleDelete = (categoryId: number, categoryName: string) => {
-        if (
-            confirm(
-                intl.formatMessage(
-                    { id: 'TENANT.CATEGORIES.DELETE_CONFIRM' },
-                    { name: categoryName }
-                )
-            )
-        ) {
+    const handleDelete = async (categoryId: number, categoryName: string) => {
+        const confirmed = await confirmDelete({
+            title: intl.formatMessage({ id: 'TENANT.CATEGORIES.DELETE_TITLE' }),
+            text: intl.formatMessage(
+                { id: 'TENANT.CATEGORIES.DELETE_CONFIRM' },
+                { name: categoryName }
+            ),
+            confirmButtonText: intl.formatMessage({ id: 'COMMON.DELETE' }),
+            cancelButtonText: intl.formatMessage({ id: 'COMMON.CANCEL' }),
+        });
+
+        if (confirmed) {
             router.delete(categoryRoutes.destroy(categoryId).url, {
                 preserveScroll: true,
             });

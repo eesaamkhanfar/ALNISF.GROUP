@@ -1,5 +1,39 @@
 # Multi-Tenant Laravel Application Documentation
 
+## ⛔ CRITICAL: NEVER USE RefreshDatabase IN TESTS ⛔
+
+**ABSOLUTELY FORBIDDEN: RefreshDatabase trait will WIPE THE ENTIRE DATABASE!**
+
+- ❌ **NEVER EVER** use `RefreshDatabase` trait in tests
+- ✅ **ALWAYS** use `DatabaseTransactions` trait instead
+- ✅ Transactions automatically rollback after each test - no data loss
+- ⚠️ **WARNING**: RefreshDatabase will delete ALL production data including super admins, companies, and tenants!
+
+**Required Pattern for ALL Tests:**
+```php
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+
+class MyTest extends TestCase
+{
+    use DatabaseTransactions;  // ✅ CORRECT - rolls back after test, preserves data
+    // use RefreshDatabase;    // ❌ FORBIDDEN - wipes entire database!
+}
+```
+
+**Why DatabaseTransactions is Safe:**
+- Wraps each test in a transaction
+- Automatically rolls back after test completes
+- Your production data remains untouched
+- Can still test database operations
+
+**To Re-seed After Accidental Wipe:**
+```bash
+php artisan db:seed --class=DatabaseSeeder
+php artisan db:seed --class=SuperAdminSeeder
+```
+
+---
+
 ## CRITICAL: TENANCY PACKAGE
 
 **NEVER ASSUME ANYTHING CONCERNING THE TENANCY PACKAGE!**

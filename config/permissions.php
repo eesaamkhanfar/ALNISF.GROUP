@@ -20,6 +20,7 @@ return [
             'import',
             'toggle-status',
             'impersonate',
+            'reset-admin-password',
         ],
 
         'super-admins' => [
@@ -27,10 +28,11 @@ return [
             'create',
             'edit',
             'delete',
+            'toggle-status',
             'assign-roles',
         ],
 
-        'central-roles' => [
+        'roles' => [
             'view',
             'create',
             'edit',
@@ -38,7 +40,7 @@ return [
             'assign-permissions',
         ],
 
-        'central-permissions' => [
+        'permissions' => [
             'view',
             'assign',
         ],
@@ -57,6 +59,15 @@ return [
         'system-settings' => [
             'view',
             'edit',
+        ],
+
+        'languages' => [
+            'view',
+            'create',
+            'edit',
+            'delete',
+            'toggle-status',
+            'set-default',
         ],
     ],
 

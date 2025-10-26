@@ -1,63 +1,113 @@
 import {MenuItem} from './MenuItem'
 import {MenuInnerWithSub} from './MenuInnerWithSub'
 import {useIntl} from 'react-intl'
+import {usePage} from '@inertiajs/react'
 
 export function MenuInner() {
   const intl = useIntl()
+  const {auth} = usePage<{auth: {permissions: string[]}}>().props
+  const permissions = auth.permissions || []
+
+  // Helper function to check if user has permission
+  const can = (permission: string) => permissions.includes(permission)
+
+  // Check if user has any permission from a list
+  const canAny = (...perms: string[]) => perms.some(p => permissions.includes(p))
+
   return (
     <>
-      {/* Dashboard */}
+      {/* Dashboard - Always visible to authenticated users */}
       <MenuItem
         title={intl.formatMessage({id: 'MENU.DASHBOARD'})}
         to='/dashboard'
       />
 
-      {/* Companies */}
-      <MenuInnerWithSub
-        title={intl.formatMessage({id: 'MENU.COMPANIES'})}
-        to='/companies'
-        menuPlacement='bottom-start'
-        menuTrigger='click'
-      >
-        <MenuItem
-          icon='office-bag'
+      {/* Companies - Show if user has any companies permission */}
+      {canAny('companies.view', 'companies.create', 'companies.edit', 'companies.delete') && (
+        <MenuInnerWithSub
+          title={intl.formatMessage({id: 'MENU.COMPANIES'})}
           to='/companies'
-          title={intl.formatMessage({id: 'MENU.ALL_COMPANIES'})}
-        />
-        <MenuItem
-          icon='plus-square'
-          to='/companies/create'
-          title={intl.formatMessage({id: 'MENU.CREATE_COMPANY'})}
-        />
-      </MenuInnerWithSub>
+          menuPlacement='bottom-start'
+          menuTrigger='click'
+        >
+          {can('companies.view') && (
+            <MenuItem
+              icon='office-bag'
+              to='/companies'
+              title={intl.formatMessage({id: 'MENU.ALL_COMPANIES'})}
+            />
+          )}
+          {can('companies.create') && (
+            <MenuItem
+              icon='plus-square'
+              to='/companies/create'
+              title={intl.formatMessage({id: 'MENU.CREATE_COMPANY'})}
+            />
+          )}
+        </MenuInnerWithSub>
+      )}
 
-      {/* Access Control */}
-      <MenuInnerWithSub
-        title={intl.formatMessage({id: 'MENU.ACCESS_CONTROL'})}
-        to='/access-control'
-        menuPlacement='bottom-start'
-        menuTrigger='click'
-      >
-        <MenuItem
-          icon='shield-tick'
-          to='/roles'
-          title={intl.formatMessage({id: 'MENU.ROLES'})}
-        />
-        <MenuItem
-          icon='security-user'
-          to='/permissions'
-          title={intl.formatMessage({id: 'MENU.PERMISSIONS'})}
-        />
-      </MenuInnerWithSub>
+      {/* Access Control - Show if user has any access control permission */}
+      {canAny('super-admins.view', 'roles.view', 'permissions.view', 'languages.view') && (
+        <MenuInnerWithSub
+          title={intl.formatMessage({id: 'MENU.ACCESS_CONTROL'})}
+          to='/access-control'
+          menuPlacement='bottom-start'
+          menuTrigger='click'
+        >
+          {can('super-admins.view') && (
+            <MenuItem
+              icon='user-tick'
+              to='/super-admins'
+              title={intl.formatMessage({id: 'MENU.SUPER_ADMINS'})}
+            />
+          )}
+          {can('roles.view') && (
+            <MenuItem
+              icon='shield-tick'
+              to='/roles'
+              title={intl.formatMessage({id: 'MENU.ROLES'})}
+            />
+          )}
+          {can('permissions.view') && (
+            <MenuItem
+              icon='security-user'
+              to='/permissions'
+              title={intl.formatMessage({id: 'MENU.PERMISSIONS'})}
+            />
+          )}
+          {can('languages.view') && (
+            <MenuItem
+              icon='message-text'
+              to='/languages'
+              title={intl.formatMessage({id: 'MENU.LANGUAGES'})}
+            />
+          )}
+        </MenuInnerWithSub>
+      )}
 
-      {/* Monitoring */}
-      <MenuItem
-        icon='menu'
-        title={intl.formatMessage({id: 'MENU.AUDIT_LOGS'})}
-        to='/activity-logs'
-      />
+      {/* Monitoring - Show if user has monitoring permissions */}
+      {can('global-activity-log.view') && (
+        <MenuInnerWithSub
+          title={intl.formatMessage({id: 'MENU.MONITORING'})}
+          to='/monitoring'
+          menuPlacement='bottom-start'
+          menuTrigger='click'
+        >
+          <MenuItem
+            icon='menu'
+            to='/activity-logs'
+            title={intl.formatMessage({id: 'MENU.AUDIT_LOGS'})}
+          />
+          <MenuItem
+            icon='abstract-26'
+            to='/health'
+            title={intl.formatMessage({id: 'MENU.SYSTEM_HEALTH'})}
+          />
+        </MenuInnerWithSub>
+      )}
 
-      {/* Settings */}
+      {/* Settings - Always visible to authenticated users */}
       <MenuInnerWithSub
         title={intl.formatMessage({id: 'MENU.SETTINGS'})}
         to='/settings'

@@ -31,6 +31,8 @@ class SuperAdmin extends Authenticatable
         'password',
         'is_active',
         'role_type',
+        'avatar',
+        'preferences',
     ];
 
     /**
@@ -54,6 +56,7 @@ class SuperAdmin extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'is_active' => 'boolean',
+            'preferences' => 'array',
         ];
     }
 

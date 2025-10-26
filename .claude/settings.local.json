@@ -19,7 +19,9 @@
       "Bash(npm install:*)",
       "Bash(chown:*)",
       "Bash(chmod:*)",
-      "Bash(xargs basename:*)"
+      "Bash(xargs basename:*)",
+      "Bash(npm run type-check:*)",
+      "Bash(awk:*)"
     ],
     "deny": [],
     "ask": []

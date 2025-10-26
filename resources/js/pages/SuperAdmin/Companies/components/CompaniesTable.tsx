@@ -84,19 +84,26 @@ export const CompaniesTable: React.FC<Props> = ({
                 id: 'domain',
                 cell: (info) => {
                     const company = info.row.original;
-                    return company.domains.length > 0 ? (
+                    if (company.domains.length === 0) {
+                        return (
+                            <span className='text-muted'>
+                                {intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.NO_DOMAIN' })}
+                            </span>
+                        );
+                    }
+
+                    const domain = company.domains[0].domain;
+                    const fullDomain = domain.includes('.alnisf.group') ? domain : `${domain}.alnisf.group`;
+
+                    return (
                         <a
-                            href={`https://${company.domains[0].domain}.alnisf.group`}
+                            href={`https://${fullDomain}`}
                             target='_blank'
                             rel='noopener noreferrer'
                             className='text-gray-800 text-hover-primary'
                         >
-                            {company.domains[0].domain}.alnisf.group
+                            {fullDomain}
                         </a>
-                    ) : (
-                        <span className='text-muted'>
-                            {intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.NO_DOMAIN' })}
-                        </span>
                     );
                 },
             },

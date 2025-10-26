@@ -14,6 +14,7 @@ class ActivityLogController extends Controller
      */
     public function index(Request $request)
     {
+        abort_unless(auth('super_admin')->user()?->can('global-activity-log.view'), 403);
         $query = Activity::query()
             ->with(['causer', 'subject'])
             ->latest();
@@ -106,6 +107,7 @@ class ActivityLogController extends Controller
      */
     public function show(Activity $activity)
     {
+        abort_unless(auth('super_admin')->user()?->can('global-activity-log.view'), 403);
         $activity->load(['causer', 'subject']);
 
         return Inertia::render('SuperAdmin/ActivityLogs/Show', [

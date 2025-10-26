@@ -1,15 +1,28 @@
-
 import {FC} from 'react'
 import {Link, usePage, router} from '@inertiajs/react'
+import {useIntl} from 'react-intl'
 import {LanguageSwitcher} from '@/components/LanguageSwitcher'
-import {toAbsoluteUrl} from '../../../helpers'
+import {KTIcon} from '../../../helpers'
+import * as settingsRoutes from '@/routes/super-admin/settings'
+import * as superAdminRoutes from '@/routes/super-admin'
 
 const HeaderUserMenu: FC = () => {
+  const intl = useIntl()
   const { auth } = usePage().props as any
   const currentUser = auth?.user
 
   const logout = () => {
-    router.post(route('logout'))
+    router.post(superAdminRoutes.logout().url)
+  }
+
+  // Get user initials for avatar
+  const getInitials = (name: string) => {
+    if (!name) return '?'
+    const parts = name.trim().split(' ')
+    if (parts.length >= 2) {
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
+    }
+    return name.substring(0, 2).toUpperCase()
   }
 
   return (
@@ -17,121 +30,80 @@ const HeaderUserMenu: FC = () => {
       className='menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg menu-state-primary fw-semibold py-4 fs-6 w-275px'
       data-kt-menu='true'
     >
+      {/* begin::Menu item - User Info */}
       <div className='menu-item px-3'>
         <div className='menu-content d-flex align-items-center px-3'>
           <div className='symbol symbol-50px me-5'>
-            <img alt='Logo' src={toAbsoluteUrl('media/avatars/300-2.jpg')} />
+            <div className='symbol-label fs-2 fw-bold bg-light-primary text-primary'>
+              {getInitials(currentUser?.name || 'Guest')}
+            </div>
           </div>
 
           <div className='d-flex flex-column'>
             <div className='fw-bold d-flex align-items-center fs-5'>
               {currentUser?.name || 'Guest'}
             </div>
-            <a href='#' className='fw-semibold text-muted text-hover-primary fs-7'>
+            <span className='fw-semibold text-muted fs-7'>
               {currentUser?.email || ''}
-            </a>
+            </span>
           </div>
         </div>
       </div>
+      {/* end::Menu item */}
 
       <div className='separator my-2'></div>
 
+      {/* begin::Menu item - Profile */}
       <div className='menu-item px-5'>
-        <a href='#' className='menu-link px-5'>
-          My Profile
-        </a>
-      </div>
-
-      <div className='menu-item px-5'>
-        <a href='#' className='menu-link px-5'>
-          <span className='menu-text'>My Projects</span>
-          <span className='menu-badge'>
-            <span className='badge badge-light-danger badge-circle fw-bold fs-7'>3</span>
+        <Link href={settingsRoutes.profile().url} className='menu-link px-5'>
+          <span className='menu-icon'>
+            <KTIcon iconName='profile-circle' className='fs-3' />
           </span>
-        </a>
+          <span className='menu-title'>{intl.formatMessage({ id: 'MENU.PROFILE' })}</span>
+        </Link>
       </div>
+      {/* end::Menu item */}
 
-      <div
-        className='menu-item px-5'
-        data-kt-menu-trigger='hover'
-        data-kt-menu-placement='left-start'
-        data-kt-menu-flip='bottom'
-      >
-        <a href='#' className='menu-link px-5'>
-          <span className='menu-title'>My Subscription</span>
-          <span className='menu-arrow'></span>
-        </a>
-
-        <div className='menu-sub menu-sub-dropdown w-175px py-4'>
-          <div className='menu-item px-3'>
-            <a href='#' className='menu-link px-5'>
-              Referrals
-            </a>
-          </div>
-
-          <div className='menu-item px-3'>
-            <a href='#' className='menu-link px-5'>
-              Billing
-            </a>
-          </div>
-
-          <div className='menu-item px-3'>
-            <a href='#' className='menu-link px-5'>
-              Payments
-            </a>
-          </div>
-
-          <div className='menu-item px-3'>
-            <a href='#' className='menu-link d-flex flex-stack px-5'>
-              Statements
-              <i
-                className='fas fa-exclamation-circle ms-2 fs-7'
-                data-bs-toggle='tooltip'
-                title='View your statements'
-              ></i>
-            </a>
-          </div>
-
-          <div className='separator my-2'></div>
-
-          <div className='menu-item px-3'>
-            <div className='menu-content px-3'>
-              <label className='form-check form-switch form-check-custom form-check-solid'>
-                <input
-                  className='form-check-input w-30px h-20px'
-                  type='checkbox'
-                  value='1'
-                  defaultChecked={true}
-                  name='notifications'
-                />
-                <span className='form-check-label text-muted fs-7'>Notifications</span>
-              </label>
-            </div>
-          </div>
-        </div>
-      </div>
-
+      {/* begin::Menu item - Security */}
       <div className='menu-item px-5'>
-        <a href='#' className='menu-link px-5'>
-          My Statements
-        </a>
+        <Link href={settingsRoutes.security().url} className='menu-link px-5'>
+          <span className='menu-icon'>
+            <KTIcon iconName='security-user' className='fs-3' />
+          </span>
+          <span className='menu-title'>{intl.formatMessage({ id: 'MENU.SECURITY' })}</span>
+        </Link>
       </div>
+      {/* end::Menu item */}
+
+      {/* begin::Menu item - Preferences */}
+      <div className='menu-item px-5'>
+        <Link href={settingsRoutes.preferences().url} className='menu-link px-5'>
+          <span className='menu-icon'>
+            <KTIcon iconName='setting-2' className='fs-3' />
+          </span>
+          <span className='menu-title'>{intl.formatMessage({ id: 'MENU.PREFERENCES' })}</span>
+        </Link>
+      </div>
+      {/* end::Menu item */}
 
       <div className='separator my-2'></div>
 
+      {/* begin::Language switcher */}
       <LanguageSwitcher />
+      {/* end::Language switcher */}
 
-      <div className='menu-item px-5 my-1'>
-        <a href='#' className='menu-link px-5'>
-          Account Settings
-        </a>
-      </div>
+      <div className='separator my-2'></div>
 
+      {/* begin::Menu item - Sign Out */}
       <div className='menu-item px-5'>
-        <a onClick={logout} className='menu-link px-5'>
-          Sign Out
+        <a onClick={logout} className='menu-link px-5' style={{ cursor: 'pointer' }}>
+          <span className='menu-icon'>
+            <KTIcon iconName='exit-right' className='fs-3' />
+          </span>
+          <span className='menu-title'>{intl.formatMessage({ id: 'AUTH.GENERAL.SIGN_OUT' }) || 'Sign Out'}</span>
         </a>
       </div>
+      {/* end::Menu item */}
     </div>
   )
 }

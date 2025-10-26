@@ -1,11 +1,12 @@
-import { Head, Link } from '@inertiajs/react';
-import { FC } from 'react';
+import { Head, Link, useForm, usePage } from '@inertiajs/react';
+import { FC, FormEvent, useState } from 'react';
 import { useIntl } from 'react-intl';
 import { MetronicLayout } from '@/layouts/MetronicLayout';
 import { KTCard, KTCardBody, KTIcon } from '@/_metronic/helpers';
 import { Toolbar } from '@/_metronic/layout/components/toolbar/Toolbar';
 import { Content } from '@/_metronic/layout/components/Content';
 import * as companyRoutes from '@/routes/super-admin/companies';
+import { confirm } from '@/utils/confirm';
 
 interface Domain {
     id: number;
@@ -39,6 +40,13 @@ interface Props {
 
 const Show: FC<Props> = ({ company }) => {
     const intl = useIntl();
+    const { auth } = usePage<{ auth: { permissions: string[] } }>().props;
+    const [showPasswordForm, setShowPasswordForm] = useState(false);
+
+    const { data, setData, post, processing, errors, reset } = useForm({
+        new_password: '',
+        new_password_confirmation: '',
+    });
 
     const formatDate = (dateString?: string) => {
         if (!dateString) return '-';
@@ -47,6 +55,30 @@ const Show: FC<Props> = ({ company }) => {
 
     const formatDateTime = (dateString: string) => {
         return new Date(dateString).toLocaleString();
+    };
+
+    const handlePasswordReset = async (e: FormEvent) => {
+        e.preventDefault();
+
+        const confirmed = await confirm({
+            title: intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.RESET_PASSWORD_TITLE' }),
+            text: intl.formatMessage(
+                { id: 'SUPERADMIN.COMPANIES.RESET_PASSWORD_DESC' },
+                { email: company.email }
+            ),
+            icon: 'warning',
+            confirmButtonText: intl.formatMessage({ id: 'COMMON.RESET_PASSWORD' }),
+            cancelButtonText: intl.formatMessage({ id: 'COMMON.CANCEL' }),
+        });
+
+        if (confirmed) {
+            post(companyRoutes.resetAdminPassword(company.id).url, {
+                onSuccess: () => {
+                    reset();
+                    setShowPasswordForm(false);
+                },
+            });
+        }
     };
 
     return (
@@ -142,15 +174,21 @@ const Show: FC<Props> = ({ company }) => {
                                     <label className='col-lg-4 fw-bold text-muted'>Domain</label>
                                     <div className='col-lg-8'>
                                         {company.domains.length > 0 ? (
-                                            <a
-                                                href={`https://${company.domains[0].domain}.alnisf.group`}
-                                                target='_blank'
-                                                rel='noopener noreferrer'
-                                                className='fw-bold fs-6 text-primary text-hover-success'
-                                            >
-                                                {company.domains[0].domain}.alnisf.group
-                                                <KTIcon iconName='arrow-up-right' className='fs-6 ms-1' />
-                                            </a>
+                                            (() => {
+                                                const domain = company.domains[0].domain;
+                                                const fullDomain = domain.includes('.alnisf.group') ? domain : `${domain}.alnisf.group`;
+                                                return (
+                                                    <a
+                                                        href={`https://${fullDomain}`}
+                                                        target='_blank'
+                                                        rel='noopener noreferrer'
+                                                        className='fw-bold fs-6 text-primary text-hover-success'
+                                                    >
+                                                        {fullDomain}
+                                                        <KTIcon iconName='arrow-up-right' className='fs-6 ms-1' />
+                                                    </a>
+                                                );
+                                            })()
                                         ) : (
                                             <span className='fw-bold fs-6 text-gray-400'>No domain</span>
                                         )}
@@ -200,20 +238,118 @@ const Show: FC<Props> = ({ company }) => {
                                     </Link>
 
                                     {company.domains.length > 0 && (
-                                        <a
-                                            href={`https://${company.domains[0].domain}.alnisf.group`}
-                                            target='_blank'
-                                            rel='noopener noreferrer'
-                                            className='btn btn-light-success'
-                                        >
-                                            <KTIcon iconName='rocket' className='fs-3' />
-                                            Visit Tenant Site
-                                        </a>
+                                        (() => {
+                                            const domain = company.domains[0].domain;
+                                            const fullDomain = domain.includes('.alnisf.group') ? domain : `${domain}.alnisf.group`;
+                                            return (
+                                                <a
+                                                    href={`https://${fullDomain}`}
+                                                    target='_blank'
+                                                    rel='noopener noreferrer'
+                                                    className='btn btn-light-success'
+                                                >
+                                                    <KTIcon iconName='rocket' className='fs-3' />
+                                                    Visit Tenant Site
+                                                </a>
+                                            );
+                                        })()
                                     )}
                                 </div>
                             </KTCardBody>
                         </KTCard>
                         {/* end::Quick Actions */}
+
+                        {/* begin::Reset Admin Password */}
+                        {auth.permissions.includes('companies.reset-admin-password') && (
+                            <KTCard className='mb-5 mb-xxl-8'>
+                                <div className='card-header border-0 pt-6'>
+                                    <h3 className='card-title align-items-start flex-column'>
+                                        <span className='card-label fw-bold fs-3 mb-1'>
+                                            {intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.RESET_ADMIN_PASSWORD' })}
+                                        </span>
+                                        <span className='text-muted mt-1 fw-semibold fs-7'>
+                                            {intl.formatMessage(
+                                                { id: 'SUPERADMIN.COMPANIES.DEFAULT_PASSWORD_INFO' },
+                                                { email: company.email }
+                                            )}
+                                        </span>
+                                    </h3>
+                                </div>
+                                <KTCardBody className='py-4'>
+                                    {!showPasswordForm ? (
+                                        <button
+                                            type='button'
+                                            className='btn btn-light-warning w-100'
+                                            onClick={() => setShowPasswordForm(true)}
+                                        >
+                                            <KTIcon iconName='lock' className='fs-3' />
+                                            {intl.formatMessage({ id: 'COMMON.RESET_PASSWORD' })}
+                                        </button>
+                                    ) : (
+                                        <form onSubmit={handlePasswordReset}>
+                                            <div className='mb-5'>
+                                                <label className='form-label required fw-bold'>
+                                                    {intl.formatMessage({ id: 'COMMON.NEW_PASSWORD' })}
+                                                </label>
+                                                <input
+                                                    type='password'
+                                                    className={`form-control ${errors.new_password ? 'is-invalid' : ''}`}
+                                                    value={data.new_password}
+                                                    onChange={(e) => setData('new_password', e.target.value)}
+                                                    required
+                                                    minLength={8}
+                                                    autoComplete='new-password'
+                                                />
+                                                {errors.new_password && (
+                                                    <div className='invalid-feedback'>{errors.new_password}</div>
+                                                )}
+                                            </div>
+
+                                            <div className='mb-7'>
+                                                <label className='form-label required fw-bold'>
+                                                    {intl.formatMessage({ id: 'COMMON.CONFIRM_PASSWORD' })}
+                                                </label>
+                                                <input
+                                                    type='password'
+                                                    className='form-control'
+                                                    value={data.new_password_confirmation}
+                                                    onChange={(e) => setData('new_password_confirmation', e.target.value)}
+                                                    required
+                                                    minLength={8}
+                                                    autoComplete='new-password'
+                                                />
+                                            </div>
+
+                                            <div className='d-flex gap-3'>
+                                                <button
+                                                    type='submit'
+                                                    className='btn btn-warning flex-grow-1'
+                                                    disabled={processing}
+                                                >
+                                                    {processing ? (
+                                                        <span>{intl.formatMessage({ id: 'COMMON.PROCESSING' })}</span>
+                                                    ) : (
+                                                        <span>{intl.formatMessage({ id: 'COMMON.RESET_PASSWORD' })}</span>
+                                                    )}
+                                                </button>
+                                                <button
+                                                    type='button'
+                                                    className='btn btn-light'
+                                                    onClick={() => {
+                                                        setShowPasswordForm(false);
+                                                        reset();
+                                                    }}
+                                                    disabled={processing}
+                                                >
+                                                    {intl.formatMessage({ id: 'COMMON.CANCEL' })}
+                                                </button>
+                                            </div>
+                                        </form>
+                                    )}
+                                </KTCardBody>
+                            </KTCard>
+                        )}
+                        {/* end::Reset Admin Password */}
 
                         {/* begin::Super Admins */}
                         {company.superAdmins && company.superAdmins.length > 0 && (

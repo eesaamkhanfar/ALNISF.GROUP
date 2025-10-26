@@ -16,6 +16,7 @@ class CompanyController extends Controller
      */
     public function index(Request $request)
     {
+        abort_unless(auth('super_admin')->user()?->can('companies.view'), 403);
         $superAdmin = auth('super_admin')->user();
 
         $query = Tenant::with('domains')->latest();
@@ -71,6 +72,7 @@ class CompanyController extends Controller
      */
     public function create()
     {
+        abort_unless(auth('super_admin')->user()?->can('companies.create'), 403);
         return inertia('SuperAdmin/Companies/Create');
     }
 
@@ -175,6 +177,7 @@ class CompanyController extends Controller
      */
     public function show(Tenant $tenant)
     {
+        abort_unless(auth('super_admin')->user()?->can('companies.view'), 403);
         $tenant->load(['domains', 'superAdmins']);
 
         // Transform translatable fields for frontend
@@ -210,6 +213,7 @@ class CompanyController extends Controller
      */
     public function edit(Tenant $tenant)
     {
+        abort_unless(auth('super_admin')->user()?->can('companies.edit'), 403);
         $tenant->load('domains');
 
         // Keep translatable fields as objects for LanguageTabsInput component
@@ -237,6 +241,7 @@ class CompanyController extends Controller
      */
     public function update(Request $request, Tenant $tenant)
     {
+        abort_unless(auth('super_admin')->user()?->can('companies.edit'), 403);
         $validated = $request->validate([
             'name' => ['required', 'array'], // Translatable field - array of locale => value
             'name.*' => ['required', 'string', 'max:255'], // Each translation must be a string
@@ -260,6 +265,7 @@ class CompanyController extends Controller
      */
     public function destroy(Tenant $tenant)
     {
+        abort_unless(auth('super_admin')->user()?->can('companies.delete'), 403);
         $tenant->delete();
 
         return redirect()
@@ -272,6 +278,7 @@ class CompanyController extends Controller
      */
     public function toggleStatus(Tenant $tenant)
     {
+        abort_unless(auth('super_admin')->user()?->can('companies.toggle-status'), 403);
         $tenant->update([
             'is_active' => !$tenant->is_active,
         ]);
@@ -284,6 +291,7 @@ class CompanyController extends Controller
      */
     public function impersonate(Tenant $tenant)
     {
+        abort_unless(auth('super_admin')->user()?->can('companies.impersonate'), 403);
         $primaryDomain = $tenant->domains()->first()?->domain;
 
         if (!$primaryDomain) {
@@ -295,5 +303,69 @@ class CompanyController extends Controller
         $token = tenancy()->impersonate($tenant, 1, $redirectUrl); // User ID 1 for demo
 
         return redirect("https://{$primaryDomain}.alnisf.group/impersonate/{$token->token}");
+    }
+
+    /**
+     * Reset admin password for a company.
+     */
+    public function resetAdminPassword(Request $request, Tenant $tenant)
+    {
+        abort_unless(auth('super_admin')->user()?->can('companies.reset-admin-password'), 403);
+
+        $validated = $request->validate([
+            'new_password' => ['required', 'string', 'min:8', 'confirmed'],
+        ]);
+
+        try {
+            // Initialize tenancy for this company
+            tenancy()->initialize($tenant);
+
+            // Find the admin user (the one with the tenant's email)
+            $adminUser = \App\Models\User::where('email', $tenant->email)->first();
+
+            if (!$adminUser) {
+                tenancy()->end();
+                return redirect()
+                    ->back()
+                    ->with('error', __('Admin user not found for this company.'));
+            }
+
+            // Update password
+            $adminUser->update([
+                'password' => \Illuminate\Support\Facades\Hash::make($validated['new_password']),
+            ]);
+
+            // Log activity in tenant database
+            activity()
+                ->causedBy(auth('super_admin')->user())
+                ->performedOn($adminUser)
+                ->log('password reset by super admin');
+
+            // End tenancy
+            tenancy()->end();
+
+            // Log activity in central database
+            activity('super_admin')
+                ->performedOn($tenant)
+                ->causedBy(auth('super_admin')->user())
+                ->log('reset admin password');
+
+            return redirect()
+                ->back()
+                ->with('success', __('Admin password has been reset successfully.'));
+
+        } catch (\Exception $e) {
+            tenancy()->end(); // Ensure tenancy is ended
+
+            \Log::error('Admin password reset failed', [
+                'tenant_id' => $tenant->id,
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+
+            return redirect()
+                ->back()
+                ->with('error', 'Failed to reset password: ' . $e->getMessage());
+        }
     }
 }

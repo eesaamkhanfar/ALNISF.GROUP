@@ -39,9 +39,15 @@ class HandleInertiaRequests extends Middleware
     {
         [$message, $author] = str(Inspiring::quotes()->random())->explode('-');
 
+        // Extract base domain from APP_URL (e.g., https://admin.alnisf.group -> alnisf.group)
+        $appUrl = config('app.url');
+        $baseDomain = parse_url($appUrl, PHP_URL_HOST);
+        $baseDomain = preg_replace('/^(admin\.|www\.)/', '', $baseDomain);
+
         return [
             ...parent::share($request),
             'name' => config('app.name'),
+            'baseDomain' => $baseDomain, // Share base domain globally (e.g., alnisf.group)
             'quote' => ['message' => trim($message), 'author' => trim($author)],
             'auth' => [
                 'user' => $request->user(),
@@ -49,6 +55,12 @@ class HandleInertiaRequests extends Middleware
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
             'locale' => app()->getLocale(),
             'languages' => Language::active()->get(),
+            'flash' => [
+                'success' => $request->session()->get('success'),
+                'error' => $request->session()->get('error'),
+                'warning' => $request->session()->get('warning'),
+                'info' => $request->session()->get('info'),
+            ],
         ];
     }
 }

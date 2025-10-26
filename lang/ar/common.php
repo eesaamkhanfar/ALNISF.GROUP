@@ -62,4 +62,14 @@ return [
     'email_invalid' => 'يرجى إدخال عنوان بريد إلكتروني صالح',
     'min_length' => 'الحد الأدنى للطول هو :min حرف',
     'max_length' => 'الحد الأقصى للطول هو :max حرف',
+
+    // Errors
+    'Company Not Found' => 'الشركة غير موجودة',
+    'The company you are trying to access does not exist or has been removed.' => 'الشركة التي تحاول الوصول إليها غير موجودة أو تم حذفها.',
+    'Requested Domain' => 'النطاق المطلوب',
+    'What you can do:' => 'ما يمكنك فعله:',
+    'Check if the domain name is spelled correctly' => 'تحقق من صحة كتابة اسم النطاق',
+    'Verify the company subdomain with your administrator' => 'تحقق من النطاق الفرعي للشركة مع المسؤول',
+    'Contact support if you believe this is an error' => 'اتصل بالدعم إذا كنت تعتقد أن هذا خطأ',
+    'Go to Main Site' => 'الذهاب إلى الموقع الرئيسي',
 ];

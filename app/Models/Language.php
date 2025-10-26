@@ -6,6 +6,18 @@ use Illuminate\Database\Eloquent\Model;
 
 class Language extends Model
 {
+    /**
+     * IMPORTANT: Languages are stored in the CENTRAL database and shared across all tenants.
+     * This table exists in: sql_alnisf_group (central DB)
+     * NOT in tenant databases: sql_alnisf_group_companyname_uuid
+     *
+     * We use the central connection (mysql) to ensure this model ALWAYS reads from central DB,
+     * regardless of whether we're in tenant context or not.
+     *
+     * Connection name comes from: config('tenancy.database.central_connection') = DB_CONNECTION = 'mysql'
+     */
+    protected $connection = 'mysql';
+
     protected $fillable = [
         'code',
         'name',

@@ -17,7 +17,9 @@ return [
      * Only relevant if you're using the domain or subdomain identification middleware.
      */
     'central_domains' => [
-        'alnisf.group',        // Main central domain
+        'alnisf.group',        // Main central domain (public landing page)
+        'www.alnisf.group',    // WWW redirect
+        'admin.alnisf.group',  // Super Admin panel
     ],
 
     /**

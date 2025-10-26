@@ -66,34 +66,87 @@ public function store(Request $request)
 ### When To Use Transactions
 
 ✅ **ALWAYS** for:
-- Creating tenants + domains
-- Creating users + assigning roles
+- Creating users + assigning roles (in seeders/regular controllers)
 - Creating orders + updating inventory
-- Any operation with 2+ related database writes
+- Any operation with 2+ related database writes **in the same database context**
 - Importing data
 - Bulk operations
+
+❌ **NEVER** for:
+- **Tenant creation** - Stancl/Tenancy uses event-driven JobPipeline that switches database contexts
+- Operations that trigger events with database-switching side effects
 
 ❌ **NOT NEEDED** for:
 - Single record updates
 - Read-only operations
 - Simple queries
 
+### ⚠️ CRITICAL EXCEPTION: Tenant Creation
+
+**DO NOT use DB::transaction() for tenant creation!** The Stancl/Tenancy package uses an event-driven system that conflicts with manual transactions.
+
+**Why?**
+- `Tenant::create()` fires a `TenantCreated` event
+- This event triggers a `JobPipeline` that runs **synchronously** (CreateDatabase, MigrateDatabase, SeedDatabase)
+- These jobs **switch database contexts**, which breaks manual transaction wrappers
+- Result: "There is no active transaction" error
+
+**Correct Pattern:**
+```php
+try {
+    // Step 1: Create tenant (database will be created automatically via events)
+    $tenant = Tenant::create([...]);
+
+    // Step 2: Create domain - if this fails, manually clean up
+    try {
+        $tenant->domains()->create(['domain' => $subdomain]);
+    } catch (\Exception $e) {
+        $tenant->delete(); // Clean up tenant if domain creation fails
+        throw $e;
+    }
+
+    return redirect()->with('success', '...');
+} catch (\Exception $e) {
+    \Log::error('Company creation failed', ['error' => $e->getMessage()]);
+    return redirect()->back()->withInput()->with('error', '...');
+}
+```
+
+**Reference:** See `tenancy_doc/v3/event-system.blade.md` and `tenancy_doc/v3/quickstart.blade.md`
+
 ### Examples
 
-**✅ CORRECT - With Transaction:**
+**✅ CORRECT - User + Role Assignment:**
 ```php
 DB::transaction(function () {
-    $tenant = Tenant::create([...]);
-    $tenant->domains()->create([...]);
-    $tenant->users()->create([...]);
+    $user = User::create([...]);
+    $user->assignRole('Admin');
+    $user->givePermissionTo('edit posts');
 });
 ```
 
-**❌ WRONG - No Transaction:**
+**❌ WRONG - Tenant Creation (DO NOT USE TRANSACTION):**
 ```php
-$tenant = Tenant::create([...]);  // ← If this succeeds...
-$tenant->domains()->create([...]); // ← But this fails...
-// Result: Orphaned tenant with no domain!
+// ❌ This will cause "There is no active transaction" error
+DB::transaction(function () {
+    $tenant = Tenant::create([...]);
+    $tenant->domains()->create([...]);
+});
+```
+
+**✅ CORRECT - Tenant Creation (No Transaction):**
+```php
+try {
+    $tenant = Tenant::create([...]);
+    try {
+        $tenant->domains()->create([...]);
+    } catch (\Exception $e) {
+        $tenant->delete();
+        throw $e;
+    }
+} catch (\Exception $e) {
+    // Handle error
+}
 ```
 
 ### File Permissions
@@ -123,14 +176,65 @@ This is a **multi-tenant SaaS application** built with:
 
 ## Multi-Tenant Architecture
 
-### Domain Structure
-- **Super Admin**: `admin.alnisf.group` (central database)
-- **Tenant Sites**: `{subdomain}.alnisf.group` (separate databases per tenant)
-- **Main Site**: `alnisf.group` (public landing page)
+This is a **multi-vendor marketplace platform** with three distinct applications:
+
+### 1. Super Admin Panel (`admin.alnisf.group`) - CENTRAL
+- **Database**: `sql_alnisf_group` (central database)
+- **Purpose**:
+  - Create and manage all companies
+  - View ALL companies' data across all tenant databases
+  - System-wide administration
+  - Access to everything
+- **Users**: Super administrators only
+
+### 2. Company Dashboards (`{company}.alnisf.group`) - TENANT
+- **Database**: `sql_alnisf_group_companyname_uuid` (isolated per company)
+- **Purpose**:
+  - Each company manages their own business
+  - Create products, categories, services
+  - Accept and manage orders (orders stored in company's database)
+  - Company-specific users and permissions
+- **Users**: Company employees and admins
+- **Examples**: `waleed.alnisf.group`, `acme.alnisf.group`
+
+### 3. Main Marketplace (`www.alnisf.group`, `alnisf.group`) - CENTRAL + AGGREGATED
+- **Database**: `sql_alnisf_group` (central) + **reads from all tenant databases**
+- **Purpose**:
+  - Multi-vendor eCommerce platform
+  - Shows products/services from **ALL companies**
+  - Customers browse and purchase from any vendor
+  - Aggregates data from all tenant databases
+- **Users**: Public customers and buyers
+
+### Database Schema Distribution
+
+**Central Database** (`sql_alnisf_group`):
+- ✅ `tenants` - All companies/tenants
+- ✅ `domains` - All subdomains
+- ✅ `super_admins` - Super admin users
+- ✅ `languages` - **SHARED** across all applications (Super Admin, Marketplace, Tenants)
+- ✅ `model_has_roles`, `model_has_permissions`, `roles`, `permissions` - Super Admin permissions
+- ✅ Future marketplace tables: `marketplace_orders`, `customers`, `reviews`, etc.
+
+**Tenant Databases** (`sql_alnisf_group_companyname_uuid`):
+- ✅ `users` - Company employees
+- ✅ `categories` - Company's product categories
+- ✅ `products` - Company's products/services
+- ✅ `orders` - **Company's orders** (each company owns their order data)
+- ✅ `model_has_roles`, `model_has_permissions`, `roles`, `permissions` - Company-specific permissions
+- ✅ All Spatie package tables (activity_log, media, tags, statuses, etc.)
+
+**Data Flow:**
+- 📥 **Main Marketplace** → Queries **all tenant databases** to aggregate products
+- 📤 **Super Admin** → Can query **any tenant database** to view company data
+- 🔒 **Company Dashboard** → Only accesses **its own tenant database**
 
 ### Database Strategy
 - **Multi-database tenancy** - each tenant has its own MySQL database
 - **Automatic database creation** when new company/tenant is created
+- **Database naming format**: `sql_alnisf_group_companyname_uuid`
+  - Example: `sql_alnisf_group_acme_corp_cc3a7efb-1c13-4dd9-9876-57ba4562ab75`
+  - Company name is sanitized (lowercase, spaces to underscores, special chars removed)
 - **Cloudflare wildcard DNS** configured for `*.alnisf.group`
 
 ### Database Credentials

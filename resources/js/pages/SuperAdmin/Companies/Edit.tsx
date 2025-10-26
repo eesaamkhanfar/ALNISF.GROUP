@@ -95,7 +95,8 @@ const Edit: FC<Props> = ({ company }) => {
                                         required={true}
                                         value={data.name as Record<string, string>}
                                         onChange={(value) => setData('name', value)}
-                                        error={errors.name}
+                                        error={errors}
+                                        fieldName="name"
                                         placeholder={intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.PLACEHOLDER_NAME' })}
                                     />
 
@@ -135,7 +136,8 @@ const Edit: FC<Props> = ({ company }) => {
                                         required={false}
                                         value={data.address as Record<string, string>}
                                         onChange={(value) => setData('address', value)}
-                                        error={errors.address}
+                                        error={errors}
+                                        fieldName="address"
                                         type='textarea'
                                         rows={3}
                                         placeholder={intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.PLACEHOLDER_ADDRESS' })}

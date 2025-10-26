@@ -80,6 +80,11 @@ class CompanyController extends Controller
      */
     public function store(Request $request)
     {
+        // Extract base domain from APP_URL for validation
+        $appUrl = config('app.url');
+        $baseDomain = parse_url($appUrl, PHP_URL_HOST);
+        $baseDomain = preg_replace('/^(admin\.|www\.)/', '', $baseDomain);
+
         $validated = $request->validate([
             'name' => ['required', 'array'], // Translatable field - array of locale => value
             'name.*' => ['required', 'string', 'max:255'], // Each translation must be a string
@@ -87,28 +92,65 @@ class CompanyController extends Controller
             'phone' => ['nullable', 'string', 'max:20'],
             'address' => ['nullable', 'array'], // Translatable field
             'address.*' => ['nullable', 'string', 'max:500'],
-            'subdomain' => ['required', 'string', 'max:63', 'regex:/^[a-z0-9-]+$/', Rule::unique('domains', 'domain')],
+            'subdomain' => [
+                'required',
+                'string',
+                'max:63',
+                'regex:/^[a-z0-9-]+$/',
+                // Check if full domain (subdomain + base domain) already exists
+                function ($attribute, $value, $fail) use ($baseDomain) {
+                    $fullDomain = $value . '.' . $baseDomain;
+                    if (\Stancl\Tenancy\Database\Models\Domain::where('domain', $fullDomain)->exists()) {
+                        $fail('This subdomain is already taken.');
+                    }
+                },
+            ],
         ]);
 
         try {
-            // Wrap everything in a database transaction for automatic rollback on error
-            $tenant = DB::transaction(function () use ($validated) {
-                // Create tenant (database will be created automatically via event)
-                $tenant = Tenant::create([
-                    'name' => $validated['name'],
-                    'email' => $validated['email'],
-                    'phone' => $validated['phone'] ?? null,
-                    'address' => $validated['address'] ?? null,
-                    'is_active' => true,
-                ]);
+            // Create tenant first
+            // NOTE: Do NOT use DB::transaction() here! The TenantCreated event triggers
+            // a JobPipeline that creates/migrates/seeds the database synchronously.
+            // This pipeline switches database contexts, which conflicts with manual transactions.
+            // See: tenancy_doc/v3/event-system.blade.md and quickstart.blade.md
 
-                // Create subdomain - will work automatically with Cloudflare wildcard DNS!
+            // Generate custom database name with company name
+            // Format: sql_alnisf_group_companyname_uuid
+            $companyName = $validated['name']['en'] ?? reset($validated['name']);
+            $sanitizedName = strtolower($companyName);
+            $sanitizedName = preg_replace('/[^a-z0-9_]/', '_', $sanitizedName);
+            $sanitizedName = preg_replace('/_+/', '_', $sanitizedName); // Remove multiple underscores
+            $sanitizedName = trim($sanitizedName, '_'); // Remove leading/trailing underscores
+
+            $tenant = Tenant::create([
+                'name' => $validated['name'],
+                'email' => $validated['email'],
+                'phone' => $validated['phone'] ?? null,
+                'address' => $validated['address'] ?? null,
+                'is_active' => true,
+                // Set custom database name: prefix + companyname + _ + uuid + suffix
+                // See: tenancy_doc/v3/customizing-databases.blade.md
+                'tenancy_db_name' => config('tenancy.database.prefix') . $sanitizedName . '_' . \Illuminate\Support\Str::uuid(),
+            ]);
+
+            // Create full domain from subdomain + base domain (extracted from APP_URL)
+            // If this fails, we clean up the tenant manually
+            try {
+                // Extract base domain from APP_URL (e.g., https://alnisf.group -> alnisf.group)
+                $appUrl = config('app.url');
+                $baseDomain = parse_url($appUrl, PHP_URL_HOST);
+
+                // Remove 'admin.' or 'www.' prefix if present to get root domain
+                $baseDomain = preg_replace('/^(admin\.|www\.)/', '', $baseDomain);
+
                 $tenant->domains()->create([
-                    'domain' => $validated['subdomain'],
+                    'domain' => $validated['subdomain'] . '.' . $baseDomain,
                 ]);
-
-                return $tenant;
-            });
+            } catch (\Exception $e) {
+                // Domain creation failed - clean up the tenant
+                $tenant->delete();
+                throw $e;
+            }
 
             return redirect()
                 ->route('super-admin.companies.index')

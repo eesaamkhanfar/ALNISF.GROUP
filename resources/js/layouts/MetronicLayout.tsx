@@ -13,6 +13,7 @@ import {
     SwapperComponent,
     ToggleComponent
 } from '../_metronic/assets/ts/components';
+import { FlashMessages } from '../components/FlashMessages';
 
 interface MetronicLayoutProps extends PropsWithChildren {
     showHeader?: boolean;
@@ -56,6 +57,7 @@ const MetronicLayout: FC<MetronicLayoutProps> = ({
                 </div>
             </div>
 
+            <FlashMessages />
             <ScrollTop />
         </PageDataProvider>
     );

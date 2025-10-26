@@ -249,5 +249,28 @@
   "SUPERADMIN.ACTIVITY_LOGS.NO_LOGS": "لا توجد سجلات نشاطات",
   "SUPERADMIN.ACTIVITY_LOGS.DETAILS": "تفاصيل سجل النشاط",
   "SUPERADMIN.ACTIVITY_LOGS.PROPERTIES": "الخصائص",
-  "SUPERADMIN.ACTIVITY_LOGS.VIEW_ALL": "عرض جميع السجلات"
+  "SUPERADMIN.ACTIVITY_LOGS.VIEW_ALL": "عرض جميع السجلات",
+
+  "SIGN_IN": "تسجيل الدخول",
+  "SIGNING_IN": "جاري تسجيل الدخول...",
+  "EMAIL": "البريد الإلكتروني",
+  "PASSWORD": "كلمة المرور",
+  "REMEMBER_ME": "تذكرني",
+
+  "SUPER_ADMIN_LOGIN": "تسجيل دخول المدير العام",
+  "SUPER_ADMIN_PORTAL": "بوابة المدير العام",
+  "SUPER_ADMIN_PORTAL_DESC": "إدارة تطبيقك متعدد المستأجرين بأدوات ورؤى قوية.",
+  "SUPER_ADMIN_PORTAL_DESC2": "مراقبة المستأجرين والصلاحيات وصحة النظام.",
+  "ACCESS_SUPER_ADMIN_ACCOUNT": "الوصول إلى حساب المدير العام",
+
+  "TENANT.LOGIN.TITLE": "تسجيل دخول الشركة",
+  "TENANT.LOGIN.PORTAL_DESC": "إدارة عملك بأدوات ورؤى قوية.",
+  "TENANT.LOGIN.PORTAL_DESC2": "الوصول إلى منتجاتك وطلباتك وبيانات العملاء.",
+  "TENANT.LOGIN.SUBTITLE": "الوصول إلى حساب شركتك",
+
+  "TENANT.DASHBOARD.TITLE": "لوحة التحكم",
+  "TENANT.DASHBOARD.WELCOME": "مرحباً بك في",
+  "TENANT.DASHBOARD.WELCOME_DESC": "إدارة عمليات عملك ومنتجاتك وطلباتك من لوحة التحكم.",
+  "TENANT.DASHBOARD.TOTAL_USERS": "إجمالي المستخدمين",
+  "TENANT.DASHBOARD.TOTAL_ORDERS": "إجمالي الطلبات"
 }

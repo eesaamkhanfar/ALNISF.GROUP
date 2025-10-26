@@ -253,5 +253,28 @@
   "SUPERADMIN.ACTIVITY_LOGS.NO_LOGS": "No activity logs found",
   "SUPERADMIN.ACTIVITY_LOGS.DETAILS": "Activity Log Details",
   "SUPERADMIN.ACTIVITY_LOGS.PROPERTIES": "Properties",
-  "SUPERADMIN.ACTIVITY_LOGS.VIEW_ALL": "View All Logs"
+  "SUPERADMIN.ACTIVITY_LOGS.VIEW_ALL": "View All Logs",
+
+  "SIGN_IN": "Sign In",
+  "SIGNING_IN": "Signing In...",
+  "EMAIL": "Email",
+  "PASSWORD": "Password",
+  "REMEMBER_ME": "Remember Me",
+
+  "SUPER_ADMIN_LOGIN": "Super Admin Login",
+  "SUPER_ADMIN_PORTAL": "Super Admin Portal",
+  "SUPER_ADMIN_PORTAL_DESC": "Manage your multi-tenant application with powerful tools and insights.",
+  "SUPER_ADMIN_PORTAL_DESC2": "Monitor tenants, permissions, and system health.",
+  "ACCESS_SUPER_ADMIN_ACCOUNT": "Access Your Super Admin Account",
+
+  "TENANT.LOGIN.TITLE": "Company Login",
+  "TENANT.LOGIN.PORTAL_DESC": "Manage your business with powerful tools and insights.",
+  "TENANT.LOGIN.PORTAL_DESC2": "Access your products, orders, and customer data.",
+  "TENANT.LOGIN.SUBTITLE": "Access Your Company Account",
+
+  "TENANT.DASHBOARD.TITLE": "Dashboard",
+  "TENANT.DASHBOARD.WELCOME": "Welcome to",
+  "TENANT.DASHBOARD.WELCOME_DESC": "Manage your business operations, products, and orders from your dashboard.",
+  "TENANT.DASHBOARD.TOTAL_USERS": "Total Users",
+  "TENANT.DASHBOARD.TOTAL_ORDERS": "Total Orders"
 }

@@ -34,5 +34,10 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
-        //
+        // Handle tenant not found gracefully
+        $exceptions->render(function (\Stancl\Tenancy\Exceptions\TenantCouldNotBeIdentifiedOnDomainException $e, $request) {
+            return response()->view('errors.tenant-not-found', [
+                'domain' => $request->getHost(),
+            ], 404);
+        });
     })->create();

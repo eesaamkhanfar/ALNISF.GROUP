@@ -62,4 +62,14 @@ return [
     'email_invalid' => 'Please enter a valid email address',
     'min_length' => 'Minimum length is :min characters',
     'max_length' => 'Maximum length is :max characters',
+
+    // Errors
+    'Company Not Found' => 'Company Not Found',
+    'The company you are trying to access does not exist or has been removed.' => 'The company you are trying to access does not exist or has been removed.',
+    'Requested Domain' => 'Requested Domain',
+    'What you can do:' => 'What you can do:',
+    'Check if the domain name is spelled correctly' => 'Check if the domain name is spelled correctly',
+    'Verify the company subdomain with your administrator' => 'Verify the company subdomain with your administrator',
+    'Contact support if you believe this is an error' => 'Contact support if you believe this is an error',
+    'Go to Main Site' => 'Go to Main Site',
 ];

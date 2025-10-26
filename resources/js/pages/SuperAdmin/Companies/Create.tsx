@@ -10,7 +10,7 @@ import * as companyRoutes from '@/routes/super-admin/companies';
 
 const Create: FC = () => {
     const intl = useIntl();
-    const { languages } = usePage<{ languages: Language[] }>().props;
+    const { languages, baseDomain } = usePage<{ languages: Language[]; baseDomain: string }>().props;
 
     // Initialize translatable fields dynamically based on available languages
     const initializeTranslatableField = () => {
@@ -67,7 +67,8 @@ const Create: FC = () => {
                                         required={true}
                                         value={data.name as Record<string, string>}
                                         onChange={(value) => setData('name', value)}
-                                        error={errors.name}
+                                        error={errors}
+                                        fieldName="name"
                                         placeholder={intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.PLACEHOLDER_NAME' })}
                                     />
 
@@ -111,7 +112,8 @@ const Create: FC = () => {
                                         required={false}
                                         value={data.address as Record<string, string>}
                                         onChange={(value) => setData('address', value)}
-                                        error={errors.address}
+                                        error={errors}
+                                        fieldName="address"
                                         type='textarea'
                                         rows={3}
                                         placeholder={intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.PLACEHOLDER_ADDRESS' })}
@@ -132,7 +134,7 @@ const Create: FC = () => {
                                                 value={data.subdomain}
                                                 onChange={(e) => setData('subdomain', e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ''))}
                                             />
-                                            <span className='input-group-text'>.alnisf.group</span>
+                                            <span className='input-group-text'>.{baseDomain}</span>
                                         </div>
                                         {errors.subdomain && (
                                             <div className='invalid-feedback d-block'>{errors.subdomain}</div>

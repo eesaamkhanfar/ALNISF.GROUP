@@ -1,16 +1,24 @@
+import {ReactNode} from 'react'
+import clsx from 'clsx'
 import {useLayout} from '../../core/LayoutProvider'
-import {Toolbar1} from './Toolbar1'
 
-const Toolbar = () => {
-  const {config} = useLayout()
+interface ToolbarProps {
+  children?: ReactNode
+}
 
-  switch (config.toolbar.layout) {
-    case 'toolbar1':
-      return <Toolbar1 />
+const Toolbar = ({children}: ToolbarProps) => {
+  const {classes} = useLayout()
 
-    default:
-      return <Toolbar1 />
-  }
+  return (
+    <div className='toolbar py-5 py-lg-15' id='kt_toolbar'>
+      <div
+        id='kt_toolbar_container'
+        className={clsx(classes.toolbarContainer.join(' '), 'd-flex flex-stack')}
+      >
+        {children}
+      </div>
+    </div>
+  )
 }
 
 export {Toolbar}

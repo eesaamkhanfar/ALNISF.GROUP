@@ -196,6 +196,122 @@ chown -R www:www /www/wwwroot/alnisf.group/bootstrap/cache
 
 ---
 
+## CRITICAL: AUTHENTICATION GUARDS & PERMISSION SYSTEM
+
+### Authentication Guards Architecture
+
+**Three-Tier Guard System** for clear separation of concerns:
+
+```php
+// config/auth.php
+'defaults' => [
+    'guard' => env('AUTH_GUARD', 'tenant'),  // Default guard is 'tenant'
+    'passwords' => env('AUTH_PASSWORD_BROKER', 'users'),
+],
+
+'guards' => [
+    'tenant' => [          // Company employees (tenant databases)
+        'driver' => 'session',
+        'provider' => 'users',
+    ],
+    'super_admin' => [     // Platform administrators (central database)
+        'driver' => 'session',
+        'provider' => 'super_admins',
+    ],
+    // 'web' => [          // Marketplace customers - COMMENTED OUT (reserved for future)
+    //     'driver' => 'session',
+    //     'provider' => 'customers',
+    // ],
+],
+```
+
+**IMPORTANT**: The default guard is set to `'tenant'` because most application users are tenant company employees. Super Admin routes explicitly use `auth:super_admin` middleware, and the marketplace `'web'` guard is commented out until the Customer model is implemented.
+
+**Guard Usage by Application:**
+
+| Application | Domain | Guard | Model | Database | Purpose |
+|------------|--------|-------|-------|----------|---------|
+| **Super Admin Panel** | `admin.alnisf.group` | `super_admin` | `SuperAdmin` | Central | Platform management |
+| **Company Dashboards** | `{company}.alnisf.group` | `tenant` | `User` | Tenant-specific | Company operations |
+| **Marketplace** | `www.alnisf.group` | `web` | `Customer` | Central | Public customers (future) |
+
+### Permission Naming Convention
+
+**ALL PERMISSIONS MUST USE DOT NOTATION: `resource.action`**
+
+**Standard Format:**
+```
+resource.action
+```
+
+**Examples:**
+- ✅ `users.view` - View users
+- ✅ `companies.create` - Create companies
+- ✅ `activity-log.view` - View activity logs
+- ❌ `view users` - WRONG (space notation)
+- ❌ `create companies` - WRONG (space notation)
+
+### Guard-Specific Permissions
+
+1. **Super Admin Permissions** (Central Database, `super_admin` guard):
+   - `companies.view`, `companies.create`, `companies.edit`, `companies.delete`
+   - `super-admins.view`, `super-admins.create`, `super-admins.edit`
+   - `global-activity-log.view`, `global-activity-log.export`
+   - `languages.view`, `languages.create`, `languages.edit`
+
+2. **Tenant Permissions** (Tenant Databases, `tenant` guard):
+   - `users.view`, `users.create`, `users.edit`, `users.delete`
+   - `roles.view`, `roles.create`, `roles.edit`, `roles.delete`
+   - `permissions.view`, `permissions.assign`
+   - `activity-log.view`, `activity-log.export`
+   - `products.view`, `products.create`, `products.edit`, `products.delete`
+   - `categories.view`, `categories.create`, `categories.edit`, `categories.delete`
+
+### Implementation
+
+- **Central**: Defined in `config/permissions.php` → Guard: `super_admin`
+- **Tenant**: Defined in `app/Enums/PermissionEnum.php` (type-safe enum) → Guard: `tenant`
+- **Sync Commands**:
+  ```bash
+  # Sync Super Admin permissions
+  php artisan permissions:sync --context=central
+
+  # Sync Tenant permissions (run for each tenant)
+  php artisan tenants:run permissions:sync --tenants={tenant_id} --option=context=tenant
+  ```
+- **Frontend**: Use exact permission strings in `MenuInner.tsx` and all authorization checks
+- **Routes**:
+  - Tenant routes use `auth:tenant` and `guest:tenant` middleware
+  - Super Admin routes use `auth:super_admin` and `guest:super_admin` middleware
+- **Controllers**:
+  - Tenant auth controllers (`App\Http\Controllers\Auth\Tenant\LoginController`) use `Auth::guard('tenant')`
+  - Super Admin auth controllers use `Auth::guard('super_admin')`
+- **Models** (CRITICAL - Required for Spatie Permission to work):
+  ```php
+  // app/Models/User.php (Tenant users)
+  protected $guard_name = 'tenant';
+
+  // app/Models/SuperAdmin.php (Super admins)
+  protected $guard_name = 'super_admin';
+  ```
+  **Without this, permission checks will fail even if user has correct roles!**
+
+### Why This Matters
+
+- ✅ **Clear Separation**: Each user type has its own guard
+- ✅ **Future-Proof**: `web` guard reserved for marketplace customers
+- ✅ **Consistency**: Same format everywhere (central + tenant)
+- ✅ **Maintainability**: Easy to search and refactor
+- ✅ **Type Safety**: PermissionEnum provides IDE autocomplete and prevents typos
+- ✅ **Frontend Compatibility**: Menu authorization works correctly
+
+**NEVER:**
+- ❌ Use space notation (e.g., "view users") - it will break menu authorization!
+- ❌ Use `web` guard for tenant users - reserved for marketplace customers!
+- ❌ Mix guards - always use the correct guard for the context!
+
+---
+
 ## Project Overview
 
 This is a **multi-tenant SaaS application** built with:
@@ -334,11 +450,18 @@ mysql -u root -p15ef0c2222da8989 -e "SHOW DATABASES LIKE 'sql_alnisf_group_%';"
   - Example: `SUPERADMIN.COMPANIES.DELETE_CONFIRM`
 
 ### UI Components (Metronic)
-- `KTCard`, `KTCardBody` - Card components
-- `KTIcon` - Icon component
-- `Toolbar` - Page toolbar
-- `Content` - Page content wrapper
-- `MetronicLayout` - Main layout wrapper
+- **Layout**: Metronic Demo2 with **Horizontal Menu** (NOT sidebar)
+- **Menu File**: `/resources/js/_metronic/layout/components/header/MenuInner.tsx`
+  - Permission-based rendering using `auth.permissions`
+  - Supports both Super Admin permissions (e.g., `companies.view`, `super-admins.view`)
+  - Supports Tenant permissions (e.g., `users.view`, `roles.view`, `activity-log.view`)
+  - Menu items automatically show/hide based on user's permissions
+- **Components**:
+  - `MetronicLayout` - Main layout wrapper
+  - `KTCard`, `KTCardBody` - Card components
+  - `KTIcon` - Icon component
+  - `Toolbar` - Page toolbar
+  - `Content` - Page content wrapper
 
 ### Data Tables
 - **Library**: TanStack Table v8 (@tanstack/react-table)
@@ -1168,7 +1291,7 @@ $this->call([
 - ✅ Database, Cache, Queue, Disk Space, Debug Mode monitoring
 - ✅ Health dashboard at `/health` endpoint
 - ✅ Automatic health checks stored in central database
-- ✅ Menu item in sidebar navigation
+- ✅ Menu item in MenuInner Horizontal navigation
 
 **Complete Spatie Ecosystem** (October 21, 2025):
 - ✅ All 19 Spatie packages documented

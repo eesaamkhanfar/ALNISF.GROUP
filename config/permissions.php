@@ -76,8 +76,9 @@ return [
     | Tenant App Permissions (Company Dashboards)
     |--------------------------------------------------------------------------
     |
-    | Define permissions for tenant applications (*.alnisf.group)
-    | These will be created in each tenant's database
+    | Define permissions for tenant applications ({company}.alnisf.group)
+    | Guard: 'tenant'
+    | These will be created in each tenant's database with guard_name='tenant'
     |
     */
     'tenant' => [

@@ -1,18 +1,46 @@
-import {FC} from 'react'
+import {FC, useMemo} from 'react'
 import {Link, usePage, router} from '@inertiajs/react'
 import {useIntl} from 'react-intl'
 import {LanguageSwitcher} from '@/components/LanguageSwitcher'
 import {KTIcon} from '../../../helpers'
-import * as settingsRoutes from '@/routes/super-admin/settings'
+import * as superAdminSettingsRoutes from '@/routes/super-admin/settings'
 import * as superAdminRoutes from '@/routes/super-admin'
+import * as tenantSettingsRoutes from '@/routes/tenant/settings'
+import * as tenantRoutes from '@/routes/tenant'
 
 const HeaderUserMenu: FC = () => {
   const intl = useIntl()
   const { auth } = usePage().props as any
   const currentUser = auth?.user
 
+  // Detect if we're in Super Admin context or Tenant context
+  const isSuperAdmin = useMemo(() => {
+    return window.location.hostname === 'admin.alnisf.group'
+  }, [])
+
+  // Use appropriate routes based on context
+  const settingsRoutes = useMemo(() => {
+    if (isSuperAdmin) {
+      return {
+        profile: () => ({ url: superAdminSettingsRoutes.profile().url }),
+        security: () => ({ url: superAdminSettingsRoutes.security().url }),
+        preferences: () => ({ url: superAdminSettingsRoutes.preferences().url }),
+      }
+    }
+    // For tenant context, use generated Wayfinder routes
+    return {
+      profile: () => ({ url: tenantSettingsRoutes.profile().url }),
+      security: () => ({ url: tenantSettingsRoutes.security().url }),
+      preferences: () => ({ url: tenantSettingsRoutes.preferences().url }),
+    }
+  }, [isSuperAdmin])
+
   const logout = () => {
-    router.post(superAdminRoutes.logout().url)
+    if (isSuperAdmin) {
+      router.post(superAdminRoutes.logout().url)
+    } else {
+      router.post(tenantRoutes.logout().url)
+    }
   }
 
   // Get user initials for avatar

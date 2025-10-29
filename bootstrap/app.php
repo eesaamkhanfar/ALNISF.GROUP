@@ -4,6 +4,7 @@ use App\Http\Middleware\HandleAppearance;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\LogPageView;
 use App\Http\Middleware\SetLocale;
+use Illuminate\Auth\Middleware\Authenticate;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -32,6 +33,21 @@ return Application::configure(basePath: dirname(__DIR__))
             'super_admin.guest' => \App\Http\Middleware\RedirectIfSuperAdminAuthenticated::class,
             'universal' => [],
         ]);
+
+        // Configure authentication redirect based on domain context
+        Authenticate::redirectUsing(function ($request) {
+            // Check if we're on a central domain (super admin or main site)
+            $centralDomains = config('tenancy.central_domains', []);
+            $currentHost = $request->getHost();
+
+            if (in_array($currentHost, $centralDomains)) {
+                // Super Admin context - redirect to super admin login
+                return route('super-admin.login');
+            }
+
+            // Tenant context - redirect to tenant login
+            return route('tenant.login');
+        });
     })
     ->withExceptions(function (Exceptions $exceptions) {
         // Handle tenant not found gracefully

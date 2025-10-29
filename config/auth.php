@@ -14,7 +14,7 @@ return [
     */
 
     'defaults' => [
-        'guard' => env('AUTH_GUARD', 'web'),
+        'guard' => env('AUTH_GUARD', 'tenant'),
         'passwords' => env('AUTH_PASSWORD_BROKER', 'users'),
     ],
 
@@ -31,20 +31,34 @@ return [
     | users are actually retrieved out of your database or other storage
     | system used by the application. Typically, Eloquent is utilized.
     |
+    | Multi-Tenant Architecture:
+    | - super_admin: Platform administrators (admin.alnisf.group)
+    | - tenant: Company employees ({company}.alnisf.group)
+    | - web: Marketplace customers (www.alnisf.group) - RESERVED FOR FUTURE
+    |
     | Supported: "session"
     |
     */
 
     'guards' => [
-        'web' => [
+        // Tenant company employees (multi-tenant databases)
+        'tenant' => [
             'driver' => 'session',
             'provider' => 'users',
         ],
 
+        // Platform super administrators (central database)
         'super_admin' => [
             'driver' => 'session',
             'provider' => 'super_admins',
         ],
+
+        // Marketplace customers (central database) - RESERVED FOR FUTURE USE
+        // Uncomment when Customer model and marketplace are implemented
+        // 'web' => [
+        //     'driver' => 'session',
+        //     'provider' => 'customers',
+        // ],
     ],
 
     /*
@@ -65,15 +79,24 @@ return [
     */
 
     'providers' => [
+        // Tenant company employees (User model in tenant databases)
         'users' => [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', App\Models\User::class),
         ],
 
+        // Platform super administrators (SuperAdmin model in central database)
         'super_admins' => [
             'driver' => 'eloquent',
             'model' => App\Models\SuperAdmin::class,
         ],
+
+        // Marketplace customers (Customer model in central database) - FUTURE
+        // Uncomment when Customer model is created for marketplace
+        // 'customers' => [
+        //     'driver' => 'eloquent',
+        //     'model' => App\Models\Customer::class,
+        // ],
 
         // 'users' => [
         //     'driver' => 'database',

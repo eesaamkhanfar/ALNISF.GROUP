@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Http\Controllers\Auth\Tenant\LoginController;
 use App\Http\Controllers\Tenant\DashboardController;
 use App\Http\Controllers\Tenant\CategoryController;
+use App\Http\Controllers\LocaleController;
 use Illuminate\Support\Facades\Route;
 use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
 use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
@@ -27,14 +28,17 @@ Route::middleware([
     PreventAccessFromCentralDomains::class,
 ])->group(function () {
 
+    // Language switching route - available for tenant domains
+    Route::post('/language', [LocaleController::class, 'update'])->name('tenant.language.update');
+
     // Guest routes (login)
-    Route::middleware('guest')->group(function () {
+    Route::middleware('guest:tenant')->group(function () {
         Route::get('/login', [LoginController::class, 'showLoginForm'])->name('tenant.login');
         Route::post('/login', [LoginController::class, 'login']);
     });
 
     // Authenticated tenant routes
-    Route::middleware(['auth:web'])->group(function () {
+    Route::middleware(['auth:tenant'])->group(function () {
         Route::post('/logout', [LoginController::class, 'logout'])->name('tenant.logout');
 
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('tenant.dashboard');
@@ -51,6 +55,56 @@ Route::middleware([
             ->name('tenant.categories.toggle-featured');
         Route::get('/categories-tree', [CategoryController::class, 'tree'])
             ->name('tenant.categories.tree');
+
+        // Settings - Profile, Security, Preferences
+        Route::prefix('settings')->name('tenant.settings.')->group(function () {
+            // Profile
+            Route::get('/profile', [\App\Http\Controllers\Tenant\ProfileController::class, 'index'])->name('profile');
+            Route::put('/profile', [\App\Http\Controllers\Tenant\ProfileController::class, 'update'])->name('profile.update');
+
+            // Security
+            Route::get('/security', [\App\Http\Controllers\Tenant\SecurityController::class, 'index'])->name('security');
+            Route::put('/security/password', [\App\Http\Controllers\Tenant\SecurityController::class, 'updatePassword'])->name('security.password');
+            Route::post('/security/two-factor/enable', [\App\Http\Controllers\Tenant\SecurityController::class, 'enableTwoFactor'])->name('security.two-factor.enable');
+            Route::delete('/security/two-factor/disable', [\App\Http\Controllers\Tenant\SecurityController::class, 'disableTwoFactor'])->name('security.two-factor.disable');
+
+            // Preferences
+            Route::get('/preferences', [\App\Http\Controllers\Tenant\PreferencesController::class, 'index'])->name('preferences');
+            Route::put('/preferences', [\App\Http\Controllers\Tenant\PreferencesController::class, 'update'])->name('preferences.update');
+        });
+
+        // User Management
+        Route::prefix('users')->name('tenant.users.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\Tenant\UserController::class, 'index'])->name('index');
+            Route::get('/create', [\App\Http\Controllers\Tenant\UserController::class, 'create'])->name('create');
+            Route::post('/', [\App\Http\Controllers\Tenant\UserController::class, 'store'])->name('store');
+            Route::get('/{user}', [\App\Http\Controllers\Tenant\UserController::class, 'show'])->name('show');
+            Route::get('/{user}/edit', [\App\Http\Controllers\Tenant\UserController::class, 'edit'])->name('edit');
+            Route::put('/{user}', [\App\Http\Controllers\Tenant\UserController::class, 'update'])->name('update');
+            Route::delete('/{user}', [\App\Http\Controllers\Tenant\UserController::class, 'destroy'])->name('destroy');
+            Route::post('/{user}/toggle-status', [\App\Http\Controllers\Tenant\UserController::class, 'toggleStatus'])->name('toggle-status');
+        });
+
+        // Role Management
+        Route::prefix('roles')->name('tenant.roles.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\Tenant\RoleController::class, 'index'])->name('index');
+            Route::get('/create', [\App\Http\Controllers\Tenant\RoleController::class, 'create'])->name('create');
+            Route::post('/', [\App\Http\Controllers\Tenant\RoleController::class, 'store'])->name('store');
+            Route::get('/{role}/edit', [\App\Http\Controllers\Tenant\RoleController::class, 'edit'])->name('edit');
+            Route::put('/{role}', [\App\Http\Controllers\Tenant\RoleController::class, 'update'])->name('update');
+            Route::delete('/{role}', [\App\Http\Controllers\Tenant\RoleController::class, 'destroy'])->name('destroy');
+        });
+
+        // Permission Management (View-only)
+        Route::prefix('permissions')->name('tenant.permissions.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\Tenant\PermissionController::class, 'index'])->name('index');
+        });
+
+        // Activity Logs (View-only)
+        Route::prefix('activity-logs')->name('tenant.activity-logs.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\Tenant\ActivityLogController::class, 'index'])->name('index');
+            Route::get('/{activity}', [\App\Http\Controllers\Tenant\ActivityLogController::class, 'show'])->name('show');
+        });
 
         // Add more authenticated tenant routes here
     });

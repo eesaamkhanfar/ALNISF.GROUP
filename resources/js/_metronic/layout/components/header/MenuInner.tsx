@@ -48,7 +48,7 @@ export function MenuInner() {
       )}
 
       {/* Access Control - Show if user has any access control permission */}
-      {canAny('super-admins.view', 'roles.view', 'permissions.view', 'languages.view') && (
+      {canAny('super-admins.view', 'users.view', 'roles.view', 'permissions.view', 'languages.view') && (
         <MenuInnerWithSub
           title={intl.formatMessage({id: 'MENU.ACCESS_CONTROL'})}
           to='/access-control'
@@ -60,6 +60,13 @@ export function MenuInner() {
               icon='user-tick'
               to='/super-admins'
               title={intl.formatMessage({id: 'MENU.SUPER_ADMINS'})}
+            />
+          )}
+          {can('users.view') && (
+            <MenuItem
+              icon='people'
+              to='/users'
+              title={intl.formatMessage({id: 'MENU.USERS'})}
             />
           )}
           {can('roles.view') && (
@@ -87,23 +94,27 @@ export function MenuInner() {
       )}
 
       {/* Monitoring - Show if user has monitoring permissions */}
-      {can('global-activity-log.view') && (
+      {canAny('global-activity-log.view', 'activity-log.view') && (
         <MenuInnerWithSub
           title={intl.formatMessage({id: 'MENU.MONITORING'})}
           to='/monitoring'
           menuPlacement='bottom-start'
           menuTrigger='click'
         >
-          <MenuItem
-            icon='menu'
-            to='/activity-logs'
-            title={intl.formatMessage({id: 'MENU.AUDIT_LOGS'})}
-          />
-          <MenuItem
-            icon='abstract-26'
-            to='/health'
-            title={intl.formatMessage({id: 'MENU.SYSTEM_HEALTH'})}
-          />
+          {canAny('global-activity-log.view', 'activity-log.view') && (
+            <MenuItem
+              icon='menu'
+              to='/activity-logs'
+              title={intl.formatMessage({id: 'MENU.AUDIT_LOGS'})}
+            />
+          )}
+          {can('global-activity-log.view') && (
+            <MenuItem
+              icon='abstract-26'
+              to='/health'
+              title={intl.formatMessage({id: 'MENU.SYSTEM_HEALTH'})}
+            />
+          )}
         </MenuInnerWithSub>
       )}
 

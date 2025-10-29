@@ -21,7 +21,9 @@
       "Bash(chmod:*)",
       "Bash(xargs basename:*)",
       "Bash(npm run type-check:*)",
-      "Bash(awk:*)"
+      "Bash(awk:*)",
+      "Bash(php:*)",
+      "Bash(curl -I http://waleed.alnisf.group)"
     ],
     "deny": [],
     "ask": []

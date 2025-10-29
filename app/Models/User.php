@@ -19,9 +19,9 @@ class User extends Authenticatable
     use HasFactory, Notifiable, TwoFactorAuthenticatable, HasRoles, HasStatuses, SoftDeletes, LogsActivity;
 
     /**
-     * The guard name for Spatie Permission (tenant users use 'web' guard)
+     * The guard name for Spatie Permission (tenant users use 'tenant' guard)
      */
-    protected $guard_name = 'web';
+    protected $guard_name = 'tenant';
 
     /**
      * The attributes that are mass assignable.

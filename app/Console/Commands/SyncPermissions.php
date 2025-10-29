@@ -42,7 +42,7 @@ class SyncPermissions extends Command
         app()[PermissionRegistrar::class]->forgetCachedPermissions();
 
         // Get guard name based on context
-        $guardName = $context === 'central' ? 'super_admin' : 'web';
+        $guardName = $context === 'central' ? 'super_admin' : 'tenant';
 
         if ($context === 'tenant') {
             // Use PermissionEnum for tenant permissions (type-safe, no magic strings)

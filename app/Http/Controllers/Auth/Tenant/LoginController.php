@@ -30,7 +30,7 @@ class LoginController extends Controller
             'password' => ['required'],
         ]);
 
-        if (Auth::guard('web')->attempt(
+        if (Auth::guard('tenant')->attempt(
             $request->only('email', 'password'),
             $request->boolean('remember')
         )) {
@@ -49,7 +49,7 @@ class LoginController extends Controller
      */
     public function logout(Request $request)
     {
-        Auth::guard('web')->logout();
+        Auth::guard('tenant')->logout();
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();

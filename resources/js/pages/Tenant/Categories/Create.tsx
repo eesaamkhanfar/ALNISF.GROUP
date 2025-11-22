@@ -6,11 +6,13 @@ import { KTCard, KTCardBody, KTIcon } from '@/_metronic/helpers';
 import { Toolbar } from '@/_metronic/layout/components/toolbar/Toolbar';
 import { Content } from '@/_metronic/layout/components/Content';
 import { LanguageTabsInput, Language } from '@/components/LanguageTabsInput';
+import { ImageUpload } from '@/components/ImageUpload';
 import * as categoryRoutes from '@/routes/tenant/categories';
 
 interface Category {
     id: number;
     name: string;
+    level: number;
 }
 
 interface Props {
@@ -35,6 +37,10 @@ const Create: FC<Props> = ({ categories, parentId }) => {
         name: initializeTranslatableField(),
         description: initializeTranslatableField(),
         parent_id: parentId || '',
+        image: null as File | null,
+        gallery: [] as File[],
+        banner: null as File | null,
+        tags: '',
         sort_order: 0,
         is_active: true,
         is_featured: false,
@@ -43,6 +49,12 @@ const Create: FC<Props> = ({ categories, parentId }) => {
     const submit: FormEventHandler = (e) => {
         e.preventDefault();
         post(categoryRoutes.store().url);
+    };
+
+    // Generate indented category names for hierarchy indication
+    const getCategoryDisplayName = (category: Category) => {
+        const indent = intl.formatMessage({ id: 'TENANT.CATEGORIES.HIERARCHY_INDICATOR' }).repeat(category.level);
+        return `${indent}${category.name}`;
     };
 
     return (
@@ -78,7 +90,8 @@ const Create: FC<Props> = ({ categories, parentId }) => {
                                         required={true}
                                         value={data.name as Record<string, string>}
                                         onChange={(value) => setData('name', value)}
-                                        error={errors.name}
+                                        error={errors}
+                                        fieldName="name"
                                         placeholder={intl.formatMessage({ id: 'TENANT.CATEGORIES.PLACEHOLDER_NAME' })}
                                     />
 
@@ -88,7 +101,8 @@ const Create: FC<Props> = ({ categories, parentId }) => {
                                         required={false}
                                         value={data.description as Record<string, string>}
                                         onChange={(value) => setData('description', value)}
-                                        error={errors.description}
+                                        error={errors}
+                                        fieldName="description"
                                         type='textarea'
                                         rows={3}
                                         placeholder={intl.formatMessage({ id: 'TENANT.CATEGORIES.PLACEHOLDER_DESCRIPTION' })}
@@ -109,7 +123,7 @@ const Create: FC<Props> = ({ categories, parentId }) => {
                                             </option>
                                             {categories.map((category) => (
                                                 <option key={category.id} value={category.id}>
-                                                    {category.name}
+                                                    {getCategoryDisplayName(category)}
                                                 </option>
                                             ))}
                                         </select>
@@ -120,9 +134,51 @@ const Create: FC<Props> = ({ categories, parentId }) => {
                                             {intl.formatMessage({ id: 'TENANT.CATEGORIES.PARENT_HELP' })}
                                         </div>
                                     </div>
+
+                                    {/* Tags */}
+                                    <div className='fv-row mb-7'>
+                                        <label className='fw-bold fs-6 mb-2'>
+                                            {intl.formatMessage({ id: 'TENANT.CATEGORIES.TAGS' })}
+                                        </label>
+                                        <input
+                                            type='text'
+                                            className={`form-control form-control-solid ${errors.tags ? 'is-invalid' : ''}`}
+                                            placeholder={intl.formatMessage({ id: 'TENANT.CATEGORIES.PLACEHOLDER_TAGS' })}
+                                            value={data.tags}
+                                            onChange={(e) => setData('tags', e.target.value)}
+                                        />
+                                        {errors.tags && (
+                                            <div className='invalid-feedback d-block'>{errors.tags}</div>
+                                        )}
+                                        <div className='form-text'>
+                                            {intl.formatMessage({ id: 'TENANT.CATEGORIES.TAGS_HELP' })}
+                                        </div>
+                                    </div>
                                 </div>
 
                                 <div className='col-md-6'>
+                                    {/* Category Image */}
+                                    <ImageUpload
+                                        label={intl.formatMessage({ id: 'TENANT.CATEGORIES.IMAGE' })}
+                                        required={false}
+                                        value={data.image}
+                                        onChange={(file) => setData('image', file)}
+                                        error={errors.image}
+                                        helpText={intl.formatMessage({ id: 'TENANT.CATEGORIES.IMAGE_HELP' })}
+                                        maxSize={5}
+                                    />
+
+                                    {/* Banner Image */}
+                                    <ImageUpload
+                                        label={intl.formatMessage({ id: 'TENANT.CATEGORIES.BANNER' })}
+                                        required={false}
+                                        value={data.banner}
+                                        onChange={(file) => setData('banner', file)}
+                                        error={errors.banner}
+                                        helpText={intl.formatMessage({ id: 'TENANT.CATEGORIES.BANNER_HELP' })}
+                                        maxSize={10}
+                                    />
+
                                     {/* Sort Order */}
                                     <div className='fv-row mb-7'>
                                         <label className='fw-bold fs-6 mb-2'>

@@ -12,6 +12,11 @@ use Spatie\Activitylog\Traits\LogsActivity;
 use Spatie\Activitylog\LogOptions;
 use Spatie\Sluggable\HasSlug;
 use Spatie\Sluggable\SlugOptions;
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
+use Spatie\Tags\HasTags;
+use Spatie\ModelStatus\HasStatuses;
 
 /**
  * Category Model - Multi-level nested categories
@@ -23,22 +28,26 @@ use Spatie\Sluggable\SlugOptions;
  * - Soft deletes
  * - SEO-friendly slugs
  * - Hierarchical relationships
+ * - Media Library (images with auto-generated thumbnails)
+ * - Tags (for flexible categorization)
+ * - Statuses (for workflow management)
  *
  * Each tenant has their own isolated categories
  */
-class Category extends Model
+class Category extends Model implements HasMedia
 {
-    use HasFactory, SoftDeletes, HasTranslations, LogsActivity, HasSlug;
+    use HasFactory, SoftDeletes, HasTranslations, LogsActivity, HasSlug, InteractsWithMedia, HasTags, HasStatuses;
 
     /**
      * The attributes that are mass assignable.
+     *
+     * NOTE: 'image' removed - now handled by Spatie Media Library
      */
     protected $fillable = [
         'parent_id',
         'name',
         'description',
         'slug',
-        'image',
         'sort_order',
         'level',
         'is_active',
@@ -55,6 +64,8 @@ class Category extends Model
      * The attributes that should be cast.
      */
     protected $casts = [
+        'name' => 'array', // Translatable field - stored as JSON
+        'description' => 'array', // Translatable field - stored as JSON
         'is_active' => 'boolean',
         'is_featured' => 'boolean',
         'metadata' => 'array',
@@ -85,6 +96,68 @@ class Category extends Model
                 return $this->getTranslation('name', config('app.fallback_locale'));
             })
             ->saveSlugsTo('slug');
+    }
+
+    /**
+     * Register media collections for this model
+     * Spatie Media Library configuration
+     */
+    public function registerMediaCollections(): void
+    {
+        // Main category image (single file only)
+        $this->addMediaCollection('image')
+            ->singleFile() // Only one main image allowed
+            ->useFallbackUrl('/media/placeholders/category-placeholder.jpg')
+            ->useFallbackPath(public_path('/media/placeholders/category-placeholder.jpg'))
+            ->registerMediaConversions(function (Media $media) {
+                $this->addMediaConversion('thumb')
+                    ->width(150)
+                    ->height(150)
+                    ->sharpen(10)
+                    ->nonQueued(); // Generate immediately
+
+                $this->addMediaConversion('medium')
+                    ->width(500)
+                    ->height(500)
+                    ->sharpen(10)
+                    ->nonQueued();
+
+                $this->addMediaConversion('large')
+                    ->width(1200)
+                    ->height(1200)
+                    ->sharpen(10)
+                    ->nonQueued();
+            });
+
+        // Gallery images (multiple files)
+        $this->addMediaCollection('gallery')
+            ->useFallbackUrl('/media/placeholders/gallery-placeholder.jpg')
+            ->registerMediaConversions(function (Media $media) {
+                $this->addMediaConversion('thumb')
+                    ->width(150)
+                    ->height(150)
+                    ->sharpen(10);
+
+                $this->addMediaConversion('medium')
+                    ->width(800)
+                    ->height(800)
+                    ->sharpen(10);
+            });
+
+        // Banner/header images
+        $this->addMediaCollection('banner')
+            ->singleFile()
+            ->registerMediaConversions(function (Media $media) {
+                $this->addMediaConversion('desktop')
+                    ->width(1920)
+                    ->height(600)
+                    ->sharpen(10);
+
+                $this->addMediaConversion('mobile')
+                    ->width(768)
+                    ->height(400)
+                    ->sharpen(10);
+            });
     }
 
     /**

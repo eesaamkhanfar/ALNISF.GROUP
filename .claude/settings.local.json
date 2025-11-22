@@ -23,7 +23,8 @@
       "Bash(npm run type-check:*)",
       "Bash(awk:*)",
       "Bash(php:*)",
-      "Bash(curl -I http://waleed.alnisf.group)"
+      "Bash(curl -I http://waleed.alnisf.group)",
+      "Bash(curl -I http://waleed.alnisf.group/categories/create)"
     ],
     "deny": [],
     "ask": []

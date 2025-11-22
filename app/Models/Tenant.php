@@ -41,6 +41,8 @@ class Tenant extends BaseTenant implements TenantWithDatabase
      * The attributes that should be cast.
      */
     protected $casts = [
+        'name' => 'array', // Translatable field - stored as JSON
+        'address' => 'array', // Translatable field - stored as JSON
         'is_active' => 'boolean',
     ];
 

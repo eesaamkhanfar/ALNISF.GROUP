@@ -6,22 +6,27 @@ import { KTCard, KTCardBody, KTIcon } from '@/_metronic/helpers';
 import { Toolbar } from '@/_metronic/layout/components/toolbar/Toolbar';
 import { Content } from '@/_metronic/layout/components/Content';
 import { LanguageTabsInput, Language } from '@/components/LanguageTabsInput';
+import { ImageUpload } from '@/components/ImageUpload';
 import * as categoryRoutes from '@/routes/tenant/categories';
 
 interface ParentCategory {
     id: number;
     name: string;
+    level: number;
 }
 
 interface Category {
     id: number;
-    name: Record<string, string> | string; // Can be object (translatable) or string (legacy)
-    description?: Record<string, string> | string; // Can be object (translatable) or string (legacy)
+    name: Record<string, string> | string;
+    description?: Record<string, string> | string;
     parent_id?: number;
     slug: string;
     sort_order: number;
     is_active: boolean;
     is_featured: boolean;
+    image_url?: string | null;
+    banner_url?: string | null;
+    tags?: string[];
 }
 
 interface Props {
@@ -46,44 +51,56 @@ const Edit: FC<Props> = ({ category, categories }) => {
         return obj;
     };
 
-    const { data, setData, put, processing, errors } = useForm({
+    const { data, setData, post, processing, errors } = useForm({
         name: ensureTranslatable(category.name),
         description: ensureTranslatable(category.description),
         parent_id: category.parent_id || '',
+        image: null as File | null,
+        remove_image: false,
+        banner: null as File | null,
+        remove_banner: false,
+        tags: category.tags?.join(', ') || '',
         sort_order: category.sort_order || 0,
         is_active: category.is_active,
         is_featured: category.is_featured,
+        _method: 'PUT',
     });
 
     const submit: FormEventHandler = (e) => {
         e.preventDefault();
-        put(categoryRoutes.update(category.id).url);
+        post(categoryRoutes.update(category.id).url);
+    };
+
+    // Generate indented category names for hierarchy indication
+    const getCategoryDisplayName = (cat: ParentCategory) => {
+        const indent = intl.formatMessage({ id: 'TENANT.CATEGORIES.HIERARCHY_INDICATOR' }).repeat(cat.level);
+        return `${indent}${cat.name}`;
     };
 
     return (
         <>
-            <Head title={`Edit ${category.name}`} />
+            <Head title={intl.formatMessage({ id: 'TENANT.CATEGORIES.EDIT_TITLE' })} />
 
             <Toolbar />
             <Content>
                 <KTCard>
                     {/* begin::Header */}
                     <div className='card-header'>
-                        <h3 className='card-title'>Edit Category: {category.name}</h3>
+                        <h3 className='card-title'>{intl.formatMessage({ id: 'TENANT.CATEGORIES.EDIT_TITLE' })}</h3>
                         <div className='card-toolbar'>
                             <Link
                                 href={categoryRoutes.index().url}
                                 className='btn btn-sm btn-light me-3'
                             >
                                 <KTIcon iconName='arrow-left' className='fs-3' />
-                                Back to List
+                                {intl.formatMessage({ id: 'TENANT.CATEGORIES.BACK_TO_LIST' })}
                             </Link>
                             <Link
                                 href={categoryRoutes.show(category.id).url}
                                 className='btn btn-sm btn-primary'
                             >
                                 <KTIcon iconName='eye' className='fs-3' />
-                                View Details
+                                {intl.formatMessage({ id: 'TENANT.CATEGORIES.VIEW_DETAILS' })}
                             </Link>
                         </div>
                     </div>
@@ -100,7 +117,8 @@ const Edit: FC<Props> = ({ category, categories }) => {
                                         required={true}
                                         value={data.name as Record<string, string>}
                                         onChange={(value) => setData('name', value)}
-                                        error={errors.name}
+                                        error={errors}
+                                        fieldName="name"
                                         placeholder={intl.formatMessage({ id: 'TENANT.CATEGORIES.PLACEHOLDER_NAME' })}
                                     />
 
@@ -110,7 +128,8 @@ const Edit: FC<Props> = ({ category, categories }) => {
                                         required={false}
                                         value={data.description as Record<string, string>}
                                         onChange={(value) => setData('description', value)}
-                                        error={errors.description}
+                                        error={errors}
+                                        fieldName="description"
                                         type='textarea'
                                         rows={3}
                                         placeholder={intl.formatMessage({ id: 'TENANT.CATEGORIES.PLACEHOLDER_DESCRIPTION' })}
@@ -131,7 +150,7 @@ const Edit: FC<Props> = ({ category, categories }) => {
                                             </option>
                                             {categories.map((cat) => (
                                                 <option key={cat.id} value={cat.id}>
-                                                    {cat.name}
+                                                    {getCategoryDisplayName(cat)}
                                                 </option>
                                             ))}
                                         </select>
@@ -142,12 +161,60 @@ const Edit: FC<Props> = ({ category, categories }) => {
                                             {intl.formatMessage({ id: 'TENANT.CATEGORIES.PARENT_HELP' })}
                                         </div>
                                     </div>
+
+                                    {/* Tags */}
+                                    <div className='fv-row mb-7'>
+                                        <label className='fw-bold fs-6 mb-2'>
+                                            {intl.formatMessage({ id: 'TENANT.CATEGORIES.TAGS' })}
+                                        </label>
+                                        <input
+                                            type='text'
+                                            className={`form-control form-control-solid ${errors.tags ? 'is-invalid' : ''}`}
+                                            placeholder={intl.formatMessage({ id: 'TENANT.CATEGORIES.PLACEHOLDER_TAGS' })}
+                                            value={data.tags}
+                                            onChange={(e) => setData('tags', e.target.value)}
+                                        />
+                                        {errors.tags && (
+                                            <div className='invalid-feedback d-block'>{errors.tags}</div>
+                                        )}
+                                        <div className='form-text'>
+                                            {intl.formatMessage({ id: 'TENANT.CATEGORIES.TAGS_HELP' })}
+                                        </div>
+                                    </div>
                                 </div>
 
                                 <div className='col-md-6'>
+                                    {/* Category Image */}
+                                    <ImageUpload
+                                        label={intl.formatMessage({ id: 'TENANT.CATEGORIES.IMAGE' })}
+                                        required={false}
+                                        value={data.image}
+                                        currentImageUrl={category.image_url}
+                                        onChange={(file) => setData('image', file)}
+                                        onRemove={() => setData('remove_image', true)}
+                                        error={errors.image}
+                                        helpText={intl.formatMessage({ id: 'TENANT.CATEGORIES.IMAGE_HELP' })}
+                                        maxSize={5}
+                                    />
+
+                                    {/* Banner Image */}
+                                    <ImageUpload
+                                        label={intl.formatMessage({ id: 'TENANT.CATEGORIES.BANNER' })}
+                                        required={false}
+                                        value={data.banner}
+                                        currentImageUrl={category.banner_url}
+                                        onChange={(file) => setData('banner', file)}
+                                        onRemove={() => setData('remove_banner', true)}
+                                        error={errors.banner}
+                                        helpText={intl.formatMessage({ id: 'TENANT.CATEGORIES.BANNER_HELP' })}
+                                        maxSize={10}
+                                    />
+
                                     {/* Slug (Read-only) */}
                                     <div className='fv-row mb-7'>
-                                        <label className='fw-bold fs-6 mb-2'>Slug</label>
+                                        <label className='fw-bold fs-6 mb-2'>
+                                            {intl.formatMessage({ id: 'TENANT.CATEGORIES.SLUG' })}
+                                        </label>
                                         <input
                                             type='text'
                                             className='form-control form-control-solid'
@@ -155,7 +222,7 @@ const Edit: FC<Props> = ({ category, categories }) => {
                                             disabled
                                         />
                                         <div className='form-text'>
-                                            Slug is auto-generated and cannot be changed
+                                            {intl.formatMessage({ id: 'TENANT.CATEGORIES.SLUG_READONLY' })}
                                         </div>
                                     </div>
 
@@ -175,6 +242,9 @@ const Edit: FC<Props> = ({ category, categories }) => {
                                         {errors.sort_order && (
                                             <div className='invalid-feedback d-block'>{errors.sort_order}</div>
                                         )}
+                                        <div className='form-text'>
+                                            {intl.formatMessage({ id: 'TENANT.CATEGORIES.SORT_ORDER_HELP' })}
+                                        </div>
                                     </div>
 
                                     {/* Is Active */}
@@ -223,7 +293,7 @@ const Edit: FC<Props> = ({ category, categories }) => {
                                     href={categoryRoutes.index().url}
                                     className='btn btn-light me-3'
                                 >
-                                    Cancel
+                                    {intl.formatMessage({ id: 'TENANT.CATEGORIES.CANCEL' })}
                                 </Link>
 
                                 <button
@@ -234,12 +304,12 @@ const Edit: FC<Props> = ({ category, categories }) => {
                                     {processing ? (
                                         <>
                                             <span className='spinner-border spinner-border-sm me-2' />
-                                            Updating...
+                                            {intl.formatMessage({ id: 'TENANT.CATEGORIES.UPDATING' })}
                                         </>
                                     ) : (
                                         <>
                                             <KTIcon iconName='check' className='fs-3' />
-                                            Update Category
+                                            {intl.formatMessage({ id: 'TENANT.CATEGORIES.UPDATE_BUTTON' })}
                                         </>
                                     )}
                                 </button>

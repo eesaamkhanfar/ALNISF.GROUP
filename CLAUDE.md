@@ -419,6 +419,111 @@ mysql -u root -p15ef0c2222da8989 -e "SHOW DATABASES LIKE 'sql_alnisf_group_%';"
 
 ---
 
+## CRITICAL: Running Migrations - Central vs Tenant
+
+**NEVER ASSUME migration commands!** Always use the correct command for the correct database context.
+
+### Central Database Migrations (SuperAdmin, Languages, etc.)
+
+**Location**: `database/migrations/` (root migrations directory)
+
+**Run migrations**:
+```bash
+# Run all pending central migrations
+php artisan migrate
+
+# Rollback central migrations
+php artisan migrate:rollback
+
+# Create new central migration
+php artisan make:migration create_something_table
+```
+
+**Applies to**: Central database (`sql_alnisf_group`)
+- SuperAdmin tables
+- Languages table (shared across all apps)
+- Tenants table
+- Domains table
+- Any tables needed by Super Admin panel or marketplace
+
+---
+
+### Tenant Database Migrations (Categories, Products, Users, etc.)
+
+**Location**: `database/migrations/tenant/`
+
+**Run migrations for ALL tenants** (default):
+```bash
+# Run all pending tenant migrations for ALL tenants
+php artisan tenants:migrate
+
+# Rollback tenant migrations for ALL tenants
+php artisan tenants:rollback
+
+# Seed all tenant databases
+php artisan tenants:seed
+```
+
+**Run migrations for SPECIFIC tenant(s)**:
+```bash
+# Single tenant
+php artisan tenants:migrate --tenants=341bcfc1-f650-400c-b732-54dfaab6bb9b
+
+# Multiple tenants
+php artisan tenants:migrate --tenants=341bcfc1-f650-400c-b732-54dfaab6bb9b --tenants=16d5c91f-42e3-4129-b167-fc11f8a5a36b
+```
+
+**Create new tenant migration**:
+```bash
+# MUST specify --path to put it in tenant directory
+php artisan make:migration create_something_table --path=database/migrations/tenant
+```
+
+**Applies to**: Each tenant's isolated database
+- Categories
+- Products
+- Orders
+- Users (tenant employees)
+- Roles & Permissions (tenant-specific)
+- Activity logs
+- Media, Tags, Statuses (Spatie packages)
+- Any tenant-specific data
+
+---
+
+### Migration Best Practices
+
+✅ **DO**:
+- Always check which database context you need (central vs tenant)
+- Put tenant migrations in `database/migrations/tenant/`
+- Put central migrations in `database/migrations/`
+- Use `php artisan tenants:migrate` for ALL tenants by default
+- Test migrations on one tenant first if risky: `--tenants=xxx`
+- Use descriptive migration names
+
+❌ **DON'T**:
+- Don't manually specify `--tenants` unless targeting specific tenant
+- Don't put tenant migrations in root migrations directory
+- Don't run `php artisan migrate` expecting it to affect tenants
+- Don't forget the `--path` flag when creating tenant migrations
+
+---
+
+### Quick Reference
+
+| What | Command | Database |
+|------|---------|----------|
+| Create central migration | `php artisan make:migration xxx` | Central |
+| Run central migrations | `php artisan migrate` | Central |
+| Create tenant migration | `php artisan make:migration xxx --path=database/migrations/tenant` | Tenant |
+| Run tenant migrations (all) | `php artisan tenants:migrate` | All tenants |
+| Run tenant migrations (one) | `php artisan tenants:migrate --tenants=xxx` | Specific tenant |
+| List all tenants | `php artisan tenants:list` | - |
+
+---
+
+---
+
 ## Frontend Architecture
 
 ### Routing & Navigation

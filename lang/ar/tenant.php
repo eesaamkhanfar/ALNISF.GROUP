@@ -60,4 +60,17 @@ return [
     'no_notifications' => 'لا توجد إشعارات',
     'mark_as_read' => 'تحديد كمقروء',
     'mark_all_as_read' => 'تحديد الكل كمقروء',
+
+    // Categories
+    'category_created' => 'تم إنشاء الفئة بنجاح',
+    'category_updated' => 'تم تحديث الفئة بنجاح',
+    'category_deleted' => 'تم حذف الفئة بنجاح',
+    'category_moved' => 'تم نقل الفئة بنجاح',
+    'category_move_failed' => 'لا يمكن نقل الفئة إلى نفسها أو إلى فئة فرعية منها',
+    'category_has_children' => 'لا يمكن حذف فئة تحتوي على فئات فرعية. يرجى حذف أو نقل الفئات الفرعية أولاً.',
+    'category_status_updated' => 'تم تحديث حالة الفئة بنجاح',
+    'name_required_for_language' => 'حقل الاسم مطلوب لـ :language',
+    'description_max_for_language' => 'حقل الوصف لـ :language يجب ألا يتجاوز :max حرفاً',
+    'category_cannot_be_own_parent' => 'لا يمكن للفئة أن تكون هي الفئة الأم لنفسها',
+    'cannot_set_descendant_as_parent' => 'لا يمكن تعيين فئة فرعية كفئة أم',
 ];

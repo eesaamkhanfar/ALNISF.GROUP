@@ -57,28 +57,28 @@ const Edit: FC<Props> = ({ company }) => {
 
     return (
         <>
-            <Head title={`Edit ${company.name}`} />
+            <Head title={intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.EDIT' })} />
 
             <Toolbar />
             <Content>
                 <KTCard>
                     {/* begin::Header */}
                     <div className='card-header'>
-                        <h3 className='card-title'>Edit Company: {company.name}</h3>
+                        <h3 className='card-title'>{intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.EDIT' })}</h3>
                         <div className='card-toolbar'>
                             <Link
                                 href={companyRoutes.index().url}
                                 className='btn btn-sm btn-light me-3'
                             >
                                 <KTIcon iconName='arrow-left' className='fs-3' />
-                                Back to List
+                                {intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.BACK_TO_LIST' })}
                             </Link>
                             <Link
                                 href={companyRoutes.show(company.id).url}
                                 className='btn btn-sm btn-primary'
                             >
                                 <KTIcon iconName='eye' className='fs-3' />
-                                View Details
+                                {intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.VIEW_DETAILS' })}
                             </Link>
                         </div>
                     </div>
@@ -102,11 +102,13 @@ const Edit: FC<Props> = ({ company }) => {
 
                                     {/* Email */}
                                     <div className='fv-row mb-7'>
-                                        <label className='required fw-bold fs-6 mb-2'>Email</label>
+                                        <label className='required fw-bold fs-6 mb-2'>
+                                            {intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.EMAIL' })}
+                                        </label>
                                         <input
                                             type='email'
                                             className={`form-control form-control-solid ${errors.email ? 'is-invalid' : ''}`}
-                                            placeholder='company@example.com'
+                                            placeholder={intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.PLACEHOLDER_EMAIL' })}
                                             value={data.email}
                                             onChange={(e) => setData('email', e.target.value)}
                                         />
@@ -117,11 +119,13 @@ const Edit: FC<Props> = ({ company }) => {
 
                                     {/* Phone */}
                                     <div className='fv-row mb-7'>
-                                        <label className='fw-bold fs-6 mb-2'>Phone</label>
+                                        <label className='fw-bold fs-6 mb-2'>
+                                            {intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.PHONE' })}
+                                        </label>
                                         <input
                                             type='text'
                                             className={`form-control form-control-solid ${errors.phone ? 'is-invalid' : ''}`}
-                                            placeholder='+1234567890'
+                                            placeholder={intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.PLACEHOLDER_PHONE' })}
                                             value={data.phone}
                                             onChange={(e) => setData('phone', e.target.value)}
                                         />
@@ -147,15 +151,17 @@ const Edit: FC<Props> = ({ company }) => {
                                 <div className='col-md-6'>
                                     {/* Domain (Read-only) */}
                                     <div className='fv-row mb-7'>
-                                        <label className='fw-bold fs-6 mb-2'>Domain</label>
+                                        <label className='fw-bold fs-6 mb-2'>
+                                            {intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.SUBDOMAIN' })}
+                                        </label>
                                         <input
                                             type='text'
                                             className='form-control form-control-solid'
-                                            value={company.domains.length > 0 ? `${company.domains[0].domain}.alnisf.group` : 'No domain'}
+                                            value={company.domains.length > 0 ? `${company.domains[0].domain}.alnisf.group` : intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.NO_DOMAIN' })}
                                             disabled
                                         />
                                         <div className='form-text'>
-                                            Domain cannot be changed after creation
+                                            {intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.DOMAIN_READONLY' })}
                                         </div>
                                     </div>
                                 </div>
@@ -167,7 +173,7 @@ const Edit: FC<Props> = ({ company }) => {
                                     href={companyRoutes.index().url}
                                     className='btn btn-light me-3'
                                 >
-                                    Cancel
+                                    {intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.CANCEL' })}
                                 </Link>
 
                                 <button
@@ -178,12 +184,12 @@ const Edit: FC<Props> = ({ company }) => {
                                     {processing ? (
                                         <>
                                             <span className='spinner-border spinner-border-sm me-2' />
-                                            Updating...
+                                            {intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.UPDATING' })}
                                         </>
                                     ) : (
                                         <>
                                             <KTIcon iconName='check' className='fs-3' />
-                                            Update Company
+                                            {intl.formatMessage({ id: 'SUPERADMIN.COMPANIES.UPDATE_BUTTON' })}
                                         </>
                                     )}
                                 </button>

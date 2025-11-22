@@ -31,6 +31,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'super_admin.auth' => \App\Http\Middleware\SuperAdminAuth::class,
             'super_admin.guest' => \App\Http\Middleware\RedirectIfSuperAdminAuthenticated::class,
+            'permission' => \Spatie\Permission\Middleware\PermissionMiddleware::class,
+            'role' => \Spatie\Permission\Middleware\RoleMiddleware::class,
+            'role_or_permission' => \Spatie\Permission\Middleware\RoleOrPermissionMiddleware::class,
             'universal' => [],
         ]);
 

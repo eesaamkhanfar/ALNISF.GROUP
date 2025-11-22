@@ -140,30 +140,21 @@ export const CategoriesTable: React.FC<Props> = ({
                     return (
                         <div className='d-flex flex-column gap-1'>
                             <div className='d-flex align-items-center gap-2'>
-                                <span
-                                    className={`badge ${
-                                        category.is_active ? 'badge-light-success' : 'badge-light-danger'
+                                <button
+                                    className={`btn btn-sm ${
+                                        category.is_active ? 'btn-light-success' : 'btn-light-danger'
                                     }`}
+                                    onClick={() => onToggleActive(category.id)}
                                 >
+                                    <KTIcon
+                                        iconName={category.is_active ? 'check-circle' : 'cross-circle'}
+                                        className='fs-6 me-1'
+                                    />
                                     {intl.formatMessage({
                                         id: category.is_active
                                             ? 'TENANT.CATEGORIES.ACTIVE'
                                             : 'TENANT.CATEGORIES.INACTIVE',
                                     })}
-                                </span>
-                                <button
-                                    className='btn btn-icon btn-sm btn-light btn-active-light-primary'
-                                    onClick={() => onToggleActive(category.id)}
-                                    title={intl.formatMessage({
-                                        id: category.is_active
-                                            ? 'TENANT.CATEGORIES.DEACTIVATE'
-                                            : 'TENANT.CATEGORIES.ACTIVATE',
-                                    })}
-                                >
-                                    <KTIcon
-                                        iconName={category.is_active ? 'cross-circle' : 'check-circle'}
-                                        className='fs-3'
-                                    />
                                 </button>
                             </div>
                             {category.is_featured && (
@@ -191,7 +182,9 @@ export const CategoriesTable: React.FC<Props> = ({
                                 <KTIcon iconName='pencil' className='fs-3' />
                             </Link>
                             <button
-                                className='btn btn-icon btn-light btn-sm btn-active-light-warning'
+                                className={`btn btn-sm ${
+                                    category.is_featured ? 'btn-light-warning' : 'btn-light'
+                                }`}
                                 onClick={() => onToggleFeatured(category.id)}
                                 title={intl.formatMessage({
                                     id: category.is_featured
@@ -201,7 +194,7 @@ export const CategoriesTable: React.FC<Props> = ({
                             >
                                 <KTIcon
                                     iconName='star'
-                                    className={`fs-3 ${category.is_featured ? 'text-warning' : ''}`}
+                                    className={`fs-6 ${category.is_featured ? 'text-warning' : ''}`}
                                 />
                             </button>
                             <Link

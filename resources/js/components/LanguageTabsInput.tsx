@@ -1,4 +1,4 @@
-import { FC, useState } from 'react';
+import { FC, useState, useMemo } from 'react';
 import { useIntl } from 'react-intl';
 import { usePage } from '@inertiajs/react';
 
@@ -38,9 +38,18 @@ export const LanguageTabsInput: FC<LanguageTabsInputProps> = ({
     fieldName,
 }) => {
     const intl = useIntl();
-    const { languages } = usePage<{ languages: Language[] }>().props;
+    const { languages: rawLanguages, locale: currentLocale } = usePage<{ languages: Language[], locale: string }>().props;
 
-    const [activeTab, setActiveTab] = useState<string>(languages[0]?.code || 'en');
+    // Sort languages to show current locale first
+    const languages = useMemo(() => {
+        return [...rawLanguages].sort((a, b) => {
+            if (a.code === currentLocale) return -1;
+            if (b.code === currentLocale) return 1;
+            return a.sort_order - b.sort_order;
+        });
+    }, [rawLanguages, currentLocale]);
+
+    const [activeTab, setActiveTab] = useState<string>(currentLocale || languages[0]?.code || 'en');
 
     const handleInputChange = (locale: string, inputValue: string) => {
         onChange({

@@ -93,6 +93,15 @@ export function MenuInner() {
         </MenuInnerWithSub>
       )}
 
+      {/* Content Management - Categories */}
+      {can('categories.view') && (
+        <MenuItem
+          to='/categories'
+          title={intl.formatMessage({id: 'MENU.CATEGORIES'})}
+          icon='category'
+        />
+      )}
+
       {/* Monitoring - Show if user has monitoring permissions */}
       {canAny('global-activity-log.view', 'activity-log.view') && (
         <MenuInnerWithSub

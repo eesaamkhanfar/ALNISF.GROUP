@@ -219,10 +219,10 @@ class CompanyController extends Controller
         // Keep translatable fields as objects for LanguageTabsInput component
         $company = [
             'id' => $tenant->id,
-            'name' => $tenant->name, // Keep as object {en: "...", ar: "..."}
+            'name' => $tenant->getTranslations('name'), // Get all translations as object {en: "...", ar: "..."}
             'email' => $tenant->email,
             'phone' => $tenant->phone,
-            'address' => $tenant->address, // Keep as object {en: "...", ar: "..."}
+            'address' => $tenant->getTranslations('address'), // Get all translations as object {en: "...", ar: "..."}
             'trial_ends_at' => $tenant->trial_ends_at?->format('Y-m-d'),
             'subscription_ends_at' => $tenant->subscription_ends_at?->format('Y-m-d'),
             'domains' => $tenant->domains->map(fn($domain) => [

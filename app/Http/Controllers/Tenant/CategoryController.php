@@ -24,19 +24,11 @@ use Illuminate\Validation\Rule;
  * - CREATE_CATEGORIES: Can create new categories
  * - EDIT_CATEGORIES: Can edit existing categories
  * - DELETE_CATEGORIES: Can delete categories
+ *
+ * NOTE: Middleware is applied in routes/tenant.php for Laravel 12 compatibility
  */
 class CategoryController extends Controller
 {
-    /**
-     * Apply permission middleware to all routes
-     */
-    public function __construct()
-    {
-        $this->middleware('permission:' . PermissionEnum::VIEW_CATEGORIES->value)->only(['index', 'show']);
-        $this->middleware('permission:' . PermissionEnum::CREATE_CATEGORIES->value)->only(['create', 'store']);
-        $this->middleware('permission:' . PermissionEnum::EDIT_CATEGORIES->value)->only(['edit', 'update']);
-        $this->middleware('permission:' . PermissionEnum::DELETE_CATEGORIES->value)->only(['destroy']);
-    }
 
     /**
      * Display a listing of categories
@@ -101,6 +93,11 @@ class CategoryController extends Controller
                     'id' => $category->parent->id,
                     'name' => $category->parent->getTranslation('name', app()->getLocale()),
                 ] : null,
+                // Media Library - main image
+                'image_url' => $category->getFirstMediaUrl('image', 'thumb'),
+                'image_original_url' => $category->getFirstMediaUrl('image'),
+                // Tags
+                'tags' => $category->tags->pluck('name')->toArray(),
             ];
         });
 
@@ -124,7 +121,7 @@ class CategoryController extends Controller
      */
     public function create(Request $request)
     {
-        // Get all categories for parent selection - transform for dropdown
+        // Get all categories for parent selection - transform for dropdown with hierarchy
         $categories = Category::active()
             ->ordered()
             ->get(['id', 'name', 'level', 'parent_id'])
@@ -132,6 +129,7 @@ class CategoryController extends Controller
                 return [
                     'id' => $category->id,
                     'name' => $category->getTranslation('name', app()->getLocale()),
+                    'level' => $category->level,
                 ];
             });
 
@@ -149,21 +147,60 @@ class CategoryController extends Controller
      */
     public function store(Request $request)
     {
+        // Get active languages for custom error messages
+        $languages = \App\Models\Language::active()->get();
+        $messages = [];
+        foreach ($languages as $lang) {
+            $messages["name.{$lang->code}.required"] = __('tenant.name_required_for_language', ['language' => $lang->native_name]);
+            $messages["description.{$lang->code}.max"] = __('tenant.description_max_for_language', ['language' => $lang->native_name, 'max' => 1000]);
+        }
+
         $validated = $request->validate([
             'name' => ['required', 'array'], // Translatable field
             'name.*' => ['required', 'string', 'max:255'], // Each translation
             'description' => ['nullable', 'array'], // Translatable field
             'description.*' => ['nullable', 'string', 'max:1000'],
             'parent_id' => ['nullable', 'exists:categories,id'],
-            'image' => ['nullable', 'string', 'max:255'], // Image path/URL
+            // Media Library file upload validation
+            'image' => ['nullable', 'file', 'mimes:jpeg,jpg,png,gif,webp', 'max:5120'], // 5MB max
+            'gallery' => ['nullable', 'array'],
+            'gallery.*' => ['file', 'mimes:jpeg,jpg,png,gif,webp', 'max:5120'],
+            'banner' => ['nullable', 'file', 'mimes:jpeg,jpg,png,gif,webp', 'max:10240'], // 10MB max
+            'tags' => ['nullable', 'string'], // Tags as comma-separated string
             'sort_order' => ['nullable', 'integer', 'min:0'],
             'is_active' => ['required', 'boolean'],
             'is_featured' => ['nullable', 'boolean'],
             'metadata' => ['nullable', 'array'], // Custom metadata
-        ]);
+        ], $messages);
 
         // Create category (slug will be auto-generated, level will be auto-calculated)
         $category = Category::create($validated);
+
+        // Handle main image upload
+        if ($request->hasFile('image')) {
+            $category->addMedia($request->file('image'))
+                ->toMediaCollection('image');
+        }
+
+        // Handle gallery images upload
+        if ($request->hasFile('gallery')) {
+            foreach ($request->file('gallery') as $galleryImage) {
+                $category->addMedia($galleryImage)
+                    ->toMediaCollection('gallery');
+            }
+        }
+
+        // Handle banner image upload
+        if ($request->hasFile('banner')) {
+            $category->addMedia($request->file('banner'))
+                ->toMediaCollection('banner');
+        }
+
+        // Handle tags (convert comma-separated string to array)
+        if ($request->filled('tags')) {
+            $tagsArray = array_map('trim', explode(',', $request->tags));
+            $category->syncTags($tagsArray);
+        }
 
         // Activity log is automatic via LogsActivity trait
 
@@ -228,19 +265,23 @@ class CategoryController extends Controller
                 return [
                     'id' => $cat->id,
                     'name' => $cat->getTranslation('name', app()->getLocale()),
+                    'level' => $cat->level,
                 ];
             });
 
         // Keep category translatable fields as objects for LanguageTabsInput component
         $categoryData = [
             'id' => $category->id,
-            'name' => $category->name, // Keep as object {en: "...", ar: "..."}
-            'description' => $category->description, // Keep as object {en: "...", ar: "..."}
+            'name' => $category->getTranslations('name'), // Get all translations as object {en: "...", ar: "..."}
+            'description' => $category->getTranslations('description'), // Get all translations as object {en: "...", ar: "..."}
             'parent_id' => $category->parent_id,
             'slug' => $category->slug,
             'sort_order' => $category->sort_order,
             'is_active' => $category->is_active,
             'is_featured' => $category->is_featured,
+            'image_url' => $category->getFirstMediaUrl('image'),
+            'banner_url' => $category->getFirstMediaUrl('banner'),
+            'tags' => $category->tags->pluck('name')->toArray(),
         ];
 
         return inertia('Tenant/Categories/Edit', [
@@ -254,6 +295,14 @@ class CategoryController extends Controller
      */
     public function update(Request $request, Category $category)
     {
+        // Get active languages for custom error messages
+        $languages = \App\Models\Language::active()->get();
+        $messages = [];
+        foreach ($languages as $lang) {
+            $messages["name.{$lang->code}.required"] = __('tenant.name_required_for_language', ['language' => $lang->native_name]);
+            $messages["description.{$lang->code}.max"] = __('tenant.description_max_for_language', ['language' => $lang->native_name, 'max' => 1000]);
+        }
+
         $validated = $request->validate([
             'name' => ['required', 'array'], // Translatable field
             'name.*' => ['required', 'string', 'max:255'],
@@ -265,22 +314,77 @@ class CategoryController extends Controller
                 // Prevent setting parent to itself or its descendants
                 function ($attribute, $value, $fail) use ($category) {
                     if ($value == $category->id) {
-                        $fail('A category cannot be its own parent.');
+                        $fail(__('tenant.category_cannot_be_own_parent'));
                     }
                     if ($value && $category->descendants()->pluck('id')->contains($value)) {
-                        $fail('Cannot set a descendant as parent.');
+                        $fail(__('tenant.cannot_set_descendant_as_parent'));
                     }
                 },
             ],
-            'image' => ['nullable', 'string', 'max:255'],
+            // Media Library file upload validation
+            'image' => ['nullable', 'file', 'mimes:jpeg,jpg,png,gif,webp', 'max:5120'],
+            'remove_image' => ['nullable', 'boolean'], // Flag to remove existing image
+            'gallery' => ['nullable', 'array'],
+            'gallery.*' => ['file', 'mimes:jpeg,jpg,png,gif,webp', 'max:5120'],
+            'remove_gallery_ids' => ['nullable', 'array'], // IDs of gallery images to remove
+            'remove_gallery_ids.*' => ['integer'],
+            'banner' => ['nullable', 'file', 'mimes:jpeg,jpg,png,gif,webp', 'max:10240'],
+            'remove_banner' => ['nullable', 'boolean'],
+            'tags' => ['nullable', 'string'], // Tags as comma-separated string
             'sort_order' => ['nullable', 'integer', 'min:0'],
             'is_active' => ['required', 'boolean'],
             'is_featured' => ['nullable', 'boolean'],
             'metadata' => ['nullable', 'array'],
-        ]);
+        ], $messages);
 
         // Update category (level will be recalculated if parent changed)
         $category->update($validated);
+
+        // Handle image removal
+        if ($request->boolean('remove_image')) {
+            $category->clearMediaCollection('image');
+        }
+
+        // Handle main image upload (replaces existing)
+        if ($request->hasFile('image')) {
+            $category->addMedia($request->file('image'))
+                ->toMediaCollection('image');
+        }
+
+        // Handle banner removal
+        if ($request->boolean('remove_banner')) {
+            $category->clearMediaCollection('banner');
+        }
+
+        // Handle banner upload (replaces existing)
+        if ($request->hasFile('banner')) {
+            $category->addMedia($request->file('banner'))
+                ->toMediaCollection('banner');
+        }
+
+        // Handle gallery images removal
+        if ($request->filled('remove_gallery_ids')) {
+            foreach ($request->remove_gallery_ids as $mediaId) {
+                $category->getMedia('gallery')->where('id', $mediaId)->first()?->delete();
+            }
+        }
+
+        // Handle new gallery images upload (adds to existing)
+        if ($request->hasFile('gallery')) {
+            foreach ($request->file('gallery') as $galleryImage) {
+                $category->addMedia($galleryImage)
+                    ->toMediaCollection('gallery');
+            }
+        }
+
+        // Handle tags (convert comma-separated string to array, sync replaces all tags)
+        if ($request->filled('tags')) {
+            $tagsArray = array_map('trim', explode(',', $request->tags));
+            $category->syncTags($tagsArray);
+        } elseif ($request->has('tags')) {
+            // Empty string means remove all tags
+            $category->detachTags($category->tags);
+        }
 
         // Activity log is automatic via LogsActivity trait
 
@@ -311,11 +415,11 @@ class CategoryController extends Controller
 
     /**
      * Move category to a different parent (AJAX endpoint)
+     *
+     * Permission check handled by route middleware
      */
     public function move(Request $request, Category $category)
     {
-        $this->authorize(PermissionEnum::EDIT_CATEGORIES->value);
-
         $validated = $request->validate([
             'new_parent_id' => ['nullable', 'exists:categories,id'],
         ]);
@@ -338,11 +442,11 @@ class CategoryController extends Controller
 
     /**
      * Get category tree (AJAX endpoint for hierarchical displays)
+     *
+     * Permission check handled by route middleware
      */
     public function tree(Request $request)
     {
-        $this->authorize(PermissionEnum::VIEW_CATEGORIES->value);
-
         $includeInactive = $request->boolean('include_inactive', false);
 
         $query = Category::roots()->ordered();
@@ -359,38 +463,34 @@ class CategoryController extends Controller
     }
 
     /**
-     * Toggle category active status (AJAX endpoint)
+     * Toggle category active status
+     *
+     * Permission check handled by route middleware
      */
     public function toggleActive(Category $category)
     {
-        $this->authorize(PermissionEnum::EDIT_CATEGORIES->value);
-
         $category->update([
             'is_active' => !$category->is_active,
         ]);
 
-        return response()->json([
-            'success' => true,
-            'is_active' => $category->is_active,
-            'message' => __('tenant.category_status_updated'),
-        ]);
+        return redirect()
+            ->back()
+            ->with('success', __('tenant.category_status_updated'));
     }
 
     /**
-     * Toggle category featured status (AJAX endpoint)
+     * Toggle category featured status
+     *
+     * Permission check handled by route middleware
      */
     public function toggleFeatured(Category $category)
     {
-        $this->authorize(PermissionEnum::EDIT_CATEGORIES->value);
-
         $category->update([
             'is_featured' => !$category->is_featured,
         ]);
 
-        return response()->json([
-            'success' => true,
-            'is_featured' => $category->is_featured,
-            'message' => __('tenant.category_status_updated'),
-        ]);
+        return redirect()
+            ->back()
+            ->with('success', __('tenant.category_status_updated'));
     }
 }

@@ -43,18 +43,61 @@ Route::middleware([
 
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('tenant.dashboard');
 
-        // Category management (with permission checks via middleware in controller)
-        Route::resource('categories', CategoryController::class)->names('tenant.categories');
+        // Category management (with permission checks)
+        // IMPORTANT: Order matters! Static routes MUST come before dynamic {category} routes
 
-        // Additional category routes (AJAX endpoints)
-        Route::post('/categories/{category}/move', [CategoryController::class, 'move'])
-            ->name('tenant.categories.move');
-        Route::post('/categories/{category}/toggle-active', [CategoryController::class, 'toggleActive'])
-            ->name('tenant.categories.toggle-active');
-        Route::post('/categories/{category}/toggle-featured', [CategoryController::class, 'toggleFeatured'])
-            ->name('tenant.categories.toggle-featured');
+        // Index route - accessible with VIEW permission
+        Route::get('/categories', [CategoryController::class, 'index'])
+            ->middleware('permission:' . \App\Enums\PermissionEnum::VIEW_CATEGORIES->value)
+            ->name('tenant.categories.index');
+
+        // Create routes - accessible with CREATE permission
+        Route::get('/categories/create', [CategoryController::class, 'create'])
+            ->middleware('permission:' . \App\Enums\PermissionEnum::CREATE_CATEGORIES->value)
+            ->name('tenant.categories.create');
+
+        Route::post('/categories', [CategoryController::class, 'store'])
+            ->middleware('permission:' . \App\Enums\PermissionEnum::CREATE_CATEGORIES->value)
+            ->name('tenant.categories.store');
+
+        // Tree endpoint - accessible with VIEW permission
         Route::get('/categories-tree', [CategoryController::class, 'tree'])
+            ->middleware('permission:' . \App\Enums\PermissionEnum::VIEW_CATEGORIES->value)
             ->name('tenant.categories.tree');
+
+        // Edit routes - accessible with EDIT permission
+        Route::get('/categories/{category}/edit', [CategoryController::class, 'edit'])
+            ->middleware('permission:' . \App\Enums\PermissionEnum::EDIT_CATEGORIES->value)
+            ->name('tenant.categories.edit');
+
+        Route::put('/categories/{category}', [CategoryController::class, 'update'])
+            ->middleware('permission:' . \App\Enums\PermissionEnum::EDIT_CATEGORIES->value)
+            ->name('tenant.categories.update');
+
+        Route::patch('/categories/{category}', [CategoryController::class, 'update'])
+            ->middleware('permission:' . \App\Enums\PermissionEnum::EDIT_CATEGORIES->value);
+
+        Route::post('/categories/{category}/move', [CategoryController::class, 'move'])
+            ->middleware('permission:' . \App\Enums\PermissionEnum::EDIT_CATEGORIES->value)
+            ->name('tenant.categories.move');
+
+        Route::post('/categories/{category}/toggle-active', [CategoryController::class, 'toggleActive'])
+            ->middleware('permission:' . \App\Enums\PermissionEnum::EDIT_CATEGORIES->value)
+            ->name('tenant.categories.toggle-active');
+
+        Route::post('/categories/{category}/toggle-featured', [CategoryController::class, 'toggleFeatured'])
+            ->middleware('permission:' . \App\Enums\PermissionEnum::EDIT_CATEGORIES->value)
+            ->name('tenant.categories.toggle-featured');
+
+        // Show route - accessible with VIEW permission (MUST come after /create and /{category}/edit)
+        Route::get('/categories/{category}', [CategoryController::class, 'show'])
+            ->middleware('permission:' . \App\Enums\PermissionEnum::VIEW_CATEGORIES->value)
+            ->name('tenant.categories.show');
+
+        // Delete route - accessible with DELETE permission
+        Route::delete('/categories/{category}', [CategoryController::class, 'destroy'])
+            ->middleware('permission:' . \App\Enums\PermissionEnum::DELETE_CATEGORIES->value)
+            ->name('tenant.categories.destroy');
 
         // Settings - Profile, Security, Preferences
         Route::prefix('settings')->name('tenant.settings.')->group(function () {

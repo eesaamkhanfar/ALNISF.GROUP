@@ -60,4 +60,17 @@ return [
     'no_notifications' => 'No notifications',
     'mark_as_read' => 'Mark as Read',
     'mark_all_as_read' => 'Mark All as Read',
+
+    // Categories
+    'category_created' => 'Category has been created successfully',
+    'category_updated' => 'Category has been updated successfully',
+    'category_deleted' => 'Category has been deleted successfully',
+    'category_moved' => 'Category has been moved successfully',
+    'category_move_failed' => 'Cannot move category to itself or its descendants',
+    'category_has_children' => 'Cannot delete category with subcategories. Please delete or move the subcategories first.',
+    'category_status_updated' => 'Category status has been updated successfully',
+    'name_required_for_language' => 'The name field is required for :language',
+    'description_max_for_language' => 'The description field for :language must not exceed :max characters',
+    'category_cannot_be_own_parent' => 'A category cannot be its own parent',
+    'cannot_set_descendant_as_parent' => 'Cannot set a descendant category as parent',
 ];
